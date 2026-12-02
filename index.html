@@ -1,766 +1,355 @@
 <!DOCTYPE html>
-<html lang="es" class="scroll-smooth" data-theme="light">
+<html lang="es">
   <head>
     <meta charset="UTF-8" />
-    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <title>Matemática sin miedo · Clases de matemática con Jaime Luckmann</title>
-    <meta name="description" content="Acompaño a estudiantes escolares y universitarios desde la calma, la claridad y el respeto por su proceso. Clases de matemática y física, online y presenciales, en Talcahuano y alrededores." />
-    <meta property="og:title" content="Matemática sin miedo · Jaime Luckmann" />
-    <meta property="og:description" content="La matemática es desafiante, pero aprenderla nunca debería ser doloroso." />
-    <meta property="og:image" content="assets/img/avatar-jaime.png" />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap"
-      rel="stylesheet"
-    />
-    <script src="https://cdn.tailwindcss.com"></script>
+    <title>Jaime Luckmann · Ingeniero Civil Matemático</title>
+    <meta name="description" content="Portafolio de Jaime Luckmann, Ingeniero Civil Matemático. Wurlitzer, Cuentas Claras, juegos de matemática y clases particulares." />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Jaime Luckmann · Ingeniero Civil Matemático" />
+    <meta property="og:description" content="Enseño matemática y creo aplicaciones web, desde la idea hasta el código." />
+    <meta property="og:image" content="https://jluckmann.netlify.app/assets/img/avatar-jaime.png" />
+    <meta name="theme-color" content="#f5f5f7" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)" />
+    <link rel="icon" href="assets/img/avatar-jaime.ico" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&display=swap" rel="stylesheet" />
+    <!-- Solo las letras de «Matemática sin miedo», con la tipografía de la página de clases -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&text=Matem%C3%A1ticasnido%20&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="assets/css/portafolio.css" />
     <script>
-      tailwind.config = {
-        darkMode: "class",
-        theme: {
-          extend: {
-            fontFamily: {
-              sans: ["Inter", "sans-serif"],
-            },
-            colors: {
-              terracotta: {
-                DEFAULT: "#C48A6A",
-                dark: "#A8735D",
-              },
-            },
-            boxShadow: {
-              soft: "0 10px 30px rgba(15, 23, 42, 0.08)",
-              softDark: "0 12px 30px rgba(2, 6, 23, 0.35)",
-            },
-          },
-        },
-      };
-    </script>
-    <style>
-      .fade-section {
-        opacity: 0;
-        transform: translateY(28px);
-        transition: opacity 0.7s ease, transform 0.7s ease;
-      }
-      .fade-section.visible {
-        opacity: 1;
-        transform: translateY(0);
-      }
-      h1, h2, button, span, a, img {
-        -webkit-user-select: none;
-        -ms-user-select: none;
-        user-select: none;
-      }
-    </style>
-    <meta name="theme-color" content="#f7f4ef" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#0f172a" media="(prefers-color-scheme: dark)" />
-    <link rel="stylesheet" href="assets/css/apple.css" />
-    <script>
-      // Aplica el tema antes de pintar para evitar un destello claro
-      try {
-        var t = localStorage.getItem("theme");
-        if (t === "dark" || (!t && matchMedia("(prefers-color-scheme: dark)").matches)) {
-          document.documentElement.classList.add("dark");
-        }
-      } catch (e) {}
+      // Mismo tema que la página de clases, aplicado antes de pintar
+      (function () {
+        var d = document.documentElement;
+        d.classList.add("js");
+        try {
+          var t = localStorage.getItem("theme");
+          if (t === "dark" || (!t && matchMedia("(prefers-color-scheme: dark)").matches)) d.classList.add("dark");
+        } catch (e) {}
+      })();
     </script>
   </head>
-  <body class="bg-slate-100 text-slate-900 dark:bg-slate-900 dark:text-slate-200 font-sans">
-    <header
-      id="navbar"
-      class="sticky top-0 z-50"
-    >
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="flex items-center justify-between h-16">
-          <a href="#inicio" class="flex items-center space-x-3 min-w-0">
-            <img
-              src="assets/img/avatar-jaime.png"
-              alt="Avatar de Jaime"
-              class="w-8 h-8 rounded-full flex-shrink-0"
-            />
-            <span class="brand-mark min-w-0"><span class="brand-name">Matemática sin miedo</span><span class="brand-sub">Jaime Luckmann</span></span>
-          </a>
+  <body>
+    <a class="skip" href="#proyectos">Saltar a los proyectos</a>
 
-          <nav class="hidden xl:flex items-center text-sm whitespace-nowrap">
-            <a href="#enfoque" class="hover:text-terracotta-dark transition-colors">Enfoque</a>
-            <a href="#testimonios" class="hover:text-terracotta-dark transition-colors">Testimonios</a>
-            <a href="#servicios" class="hover:text-terracotta-dark transition-colors">Servicios</a>
-            <a href="#sobre" class="hover:text-terracotta-dark transition-colors">Sobre mí</a>
-            <a href="#faq" class="hover:text-terracotta-dark transition-colors">FAQ</a>
-            <a href="#contacto" class="hover:text-terracotta-dark transition-colors">Contacto</a>
-            <a href="material.html" class="hover:text-terracotta-dark transition-colors">Material</a>
-            <a href="juegos.html" class="hover:text-terracotta-dark transition-colors">Juegos</a>
-          </nav>
-
-          <div class="flex items-center space-x-2 sm:space-x-3">
-            <a
-              href="https://wa.me/56958733947"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="btn-primary hidden xl:inline-flex items-center px-4 py-2 rounded-full text-white text-sm font-semibold"
-              >WhatsApp</a
-            >
-            <a id="nav-instagram" href="https://www.instagram.com/matematica.sin.miedo" target="_blank" rel="noopener noreferrer" class="icon-btn" aria-label="Instagram @matematica.sin.miedo" title="@matematica.sin.miedo"><svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd" aria-hidden="true"><path d="M12 2.2c3.2 0 3.6 0 4.8.07 3.25.15 4.77 1.69 4.92 4.92.06 1.27.07 1.65.07 4.85s0 3.58-.07 4.85c-.15 3.23-1.66 4.77-4.92 4.92-1.27.06-1.64.07-4.8.07s-3.58 0-4.85-.07c-3.26-.15-4.77-1.7-4.92-4.92C2.17 15.58 2.16 15.2 2.16 12s0-3.58.07-4.85C2.38 3.92 3.9 2.38 7.15 2.23 8.42 2.17 8.8 2.16 12 2.16ZM12 0C8.74 0 8.33 0 7.05.07 2.7.27.27 2.69.07 7.05 0 8.33 0 8.74 0 12s0 3.67.07 4.95c.2 4.36 2.62 6.78 6.98 6.98C8.33 24 8.74 24 12 24s3.67 0 4.95-.07c4.35-.2 6.78-2.62 6.98-6.98.06-1.28.07-1.69.07-4.95s0-3.67-.07-4.95c-.2-4.35-2.62-6.78-6.98-6.98C15.67 0 15.26 0 12 0Zm0 5.84a6.16 6.16 0 1 0 0 12.32 6.16 6.16 0 0 0 0-12.32ZM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8Zm6.4-11.85a1.44 1.44 0 1 0 0 2.88 1.44 1.44 0 0 0 0-2.88Z"/></svg></a>
-            <button
-              id="theme-toggle"
-              class="p-2 rounded-full hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors"
-              aria-label="Cambiar a modo oscuro"
-            >
-              <svg
-                id="icon-theme"
-                xmlns="http://www.w3.org/2000/svg"
-                class="h-6 w-6"
-                fill="none"
-                viewBox="0 0 24 24"
-                stroke="currentColor"
-              ></svg>
-            </button>
-            <button
-              id="mobile-menu-button"
-              class="xl:hidden p-2 rounded-md hover:bg-slate-200 dark:hover:bg-slate-700 focus:outline-none"
-              aria-label="Abrir menú"
-            >
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                class="h-6 w-6"
-                fill="none"
-                viewBox="0 0 24 24"
-                stroke="currentColor"
-              >
-                <path
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  stroke-width="2"
-                  d="M4 6h16M4 12h16M4 18h16"
-                />
-              </svg>
-            </button>
-          </div>
-        </div>
-      </div>
-
-      <div
-        id="mobile-menu"
-        class="xl:hidden hidden px-4 pb-4 backdrop-blur bg-white/95 dark:bg-slate-900/95 shadow-md"
-      >
-        <nav class="space-y-2 flex flex-col text-sm">
-          <a href="#inicio" class="block py-2 px-2 rounded hover:bg-slate-200 dark:hover:bg-slate-700">Inicio</a>
-          <a href="#enfoque" class="block py-2 px-2 rounded hover:bg-slate-200 dark:hover:bg-slate-700">Enfoque</a>
-          <a href="#testimonios" class="block py-2 px-2 rounded hover:bg-slate-200 dark:hover:bg-slate-700">Testimonios</a>
-          <a href="#servicios" class="block py-2 px-2 rounded hover:bg-slate-200 dark:hover:bg-slate-700">Servicios</a>
-          <a href="#sobre" class="block py-2 px-2 rounded hover:bg-slate-200 dark:hover:bg-slate-700">Sobre mí</a>
-          <a href="#faq" class="block py-2 px-2 rounded hover:bg-slate-200 dark:hover:bg-slate-700">FAQ</a>
-          <a href="#contacto" class="block py-2 px-2 rounded hover:bg-slate-200 dark:hover:bg-slate-700">Contacto</a>
-          <a href="material.html" class="block py-2 px-2 rounded hover:bg-slate-200 dark:hover:bg-slate-700">Material</a>
-          <a href="juegos.html" class="block py-2 px-2 rounded hover:bg-slate-200 dark:hover:bg-slate-700">Juegos</a>
-          <a id="menu-instagram" href="https://www.instagram.com/matematica.sin.miedo" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2 py-2 px-2 rounded hover:bg-slate-200 dark:hover:bg-slate-700"><svg class="w-5 h-5 text-terracotta-dark dark:text-terracotta" viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd" aria-hidden="true"><path d="M12 2.2c3.2 0 3.6 0 4.8.07 3.25.15 4.77 1.69 4.92 4.92.06 1.27.07 1.65.07 4.85s0 3.58-.07 4.85c-.15 3.23-1.66 4.77-4.92 4.92-1.27.06-1.64.07-4.8.07s-3.58 0-4.85-.07c-3.26-.15-4.77-1.7-4.92-4.92C2.17 15.58 2.16 15.2 2.16 12s0-3.58.07-4.85C2.38 3.92 3.9 2.38 7.15 2.23 8.42 2.17 8.8 2.16 12 2.16ZM12 0C8.74 0 8.33 0 7.05.07 2.7.27.27 2.69.07 7.05 0 8.33 0 8.74 0 12s0 3.67.07 4.95c.2 4.36 2.62 6.78 6.98 6.98C8.33 24 8.74 24 12 24s3.67 0 4.95-.07c4.35-.2 6.78-2.62 6.98-6.98.06-1.28.07-1.69.07-4.95s0-3.67-.07-4.95c-.2-4.35-2.62-6.78-6.98-6.98C15.67 0 15.26 0 12 0Zm0 5.84a6.16 6.16 0 1 0 0 12.32 6.16 6.16 0 0 0 0-12.32ZM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8Zm6.4-11.85a1.44 1.44 0 1 0 0 2.88 1.44 1.44 0 0 0 0-2.88Z"/></svg>Instagram<span class="ml-auto text-sm font-normal text-slate-500 dark:text-slate-400">@matematica.sin.miedo</span></a>
-          <a
-            href="https://wa.me/56958733947"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="block py-2.5 px-3 rounded-xl bg-terracotta text-white hover:bg-terracotta-dark shadow-md transition-all duration-300"
-            >WhatsApp</a
-          >
+    <header class="nav" id="nav">
+      <div class="nav-inner">
+        <a class="nav-brand" href="#top">Jaime Luckmann</a>
+        <nav class="nav-links" aria-label="Principal">
+          <a href="#proyectos" data-section="proyectos">Proyectos</a>
+          <a href="clases.html">Clases</a>
+          <a href="#sobre-mi" data-section="sobre-mi">Sobre mí</a>
+          <a href="#contacto" data-section="contacto">Contacto</a>
         </nav>
+        <button class="nav-menu-btn" type="button" aria-expanded="false" aria-controls="nav-sheet" aria-label="Abrir menú">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path class="l1" d="M4 8h16" /><path class="l2" d="M4 16h16" /></svg>
+        </button>
       </div>
     </header>
+    <!-- Fuera de la barra para que su desenfoque vea el contenido de la página -->
+    <div class="nav-sheet" id="nav-sheet" hidden>
+      <a href="#proyectos">Proyectos</a>
+      <a href="clases.html">Clases particulares</a>
+      <a href="#sobre-mi">Sobre mí</a>
+      <a href="#contacto">Contacto</a>
+    </div>
 
-    <main class="space-y-20 md:space-y-24">
-      <section id="inicio" class="hero-enter max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 md:pt-20">
-        <div class="grid lg:grid-cols-[1.1fr_0.9fr] gap-7 lg:gap-14 items-center">
-          
-          <div class="text-center lg:text-left order-2 lg:order-1">
-            <p class="inline-flex items-center gap-2 text-sm text-slate-600 dark:text-slate-300 px-3 py-1.5 rounded-full bg-white/80 dark:bg-slate-800/70 border border-slate-200/70 dark:border-slate-700/70">
-              <span class="live-dot" aria-hidden="true"></span>
-              <span id="cupos">Aún con algunos cupos disponibles.</span>
-            </p>
-
-            <h1 class="display-title mt-6 text-slate-900 dark:text-slate-50">
-              La matemática es desafiante, pero aprenderla nunca debería ser&nbsp;doloroso.
-            </h1>
-
-            <span class="hero-rule mt-6 mx-auto lg:mx-0" aria-hidden="true"></span>
-
-            <p class="mt-6 text-[1.0625rem] sm:text-xl text-slate-600 dark:text-slate-300 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
-              Acompaño a estudiantes escolares y universitarios desde la calma, la claridad y el respeto por su proceso. Mi objetivo no es solo ayudarte a resolver ejercicios, sino que vuelvas a sentirte capaz de aprender.
-            </p>
-
-            <div class="mt-8 flex flex-col sm:flex-row sm:justify-center lg:justify-start gap-3">
-              <a
-                id="hero-cta"
-                href="https://wa.me/56958733947"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="btn-primary inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full text-white font-semibold whitespace-nowrap"
-              >
-                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.66 15l-1.3 4.76 4.88-1.28A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.18-1.14l-.3-.18-2.9.76.78-2.83-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.14c-.25-.12-1.46-.72-1.69-.8-.22-.09-.39-.13-.55.12-.16.25-.63.8-.78.96-.14.17-.29.19-.53.07a6.7 6.7 0 0 1-3.32-2.9c-.25-.43.25-.4.71-1.33.08-.16.04-.3-.02-.42-.06-.12-.55-1.33-.76-1.82-.2-.48-.4-.41-.55-.42h-.47a.9.9 0 0 0-.65.3 2.74 2.74 0 0 0-.86 2.04 4.76 4.76 0 0 0 1 2.53 10.9 10.9 0 0 0 4.18 3.69c1.55.67 2.16.73 2.94.61.47-.07 1.46-.6 1.66-1.17.2-.58.2-1.07.15-1.17-.06-.1-.22-.17-.47-.29Z"/></svg>
-                Conversemos por WhatsApp
-              </a>
-
-              <a
-                href="#enfoque"
-                class="inline-flex items-center justify-center gap-1.5 px-7 py-3.5 whitespace-nowrap rounded-full bg-white/80 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-100 font-medium hover:bg-white dark:hover:bg-slate-800"
-              >
-                Conoce mi forma de enseñar
-              </a>
-            </div>
-
-            <p class="mt-4 text-sm text-slate-500 dark:text-slate-400 max-w-xl mx-auto lg:mx-0 leading-relaxed">
-              La primera conversación es breve y sin compromiso: entiendo tu situación, respondo dudas y vemos si puedo ayudarte.
-            </p>
-
-            <ul class="mt-6 flex flex-wrap gap-x-5 gap-y-2 justify-center lg:justify-start text-sm text-slate-600 dark:text-slate-300">
-              <li class="inline-flex items-center gap-1.5">
-                <svg class="w-4 h-4 text-terracotta-dark dark:text-terracotta" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M16.7 5.3a1 1 0 0 1 0 1.4l-8 8a1 1 0 0 1-1.4 0l-4-4a1 1 0 1 1 1.4-1.4L8 12.58l7.3-7.3a1 1 0 0 1 1.4 0Z" clip-rule="evenodd"/></svg>
-                Matemática y física
-              </li>
-              <li class="inline-flex items-center gap-1.5">
-                <svg class="w-4 h-4 text-terracotta-dark dark:text-terracotta" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M16.7 5.3a1 1 0 0 1 0 1.4l-8 8a1 1 0 0 1-1.4 0l-4-4a1 1 0 1 1 1.4-1.4L8 12.58l7.3-7.3a1 1 0 0 1 1.4 0Z" clip-rule="evenodd"/></svg>
-                Online y presencial
-              </li>
-              <li class="inline-flex items-center gap-1.5">
-                <svg class="w-4 h-4 text-terracotta-dark dark:text-terracotta" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M16.7 5.3a1 1 0 0 1 0 1.4l-8 8a1 1 0 0 1-1.4 0l-4-4a1 1 0 1 1 1.4-1.4L8 12.58l7.3-7.3a1 1 0 0 1 1.4 0Z" clip-rule="evenodd"/></svg>
-                Material personalizado
-              </li>
-              <li class="inline-flex items-center gap-1.5">
-                <svg class="w-4 h-4 text-terracotta-dark dark:text-terracotta" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M16.7 5.3a1 1 0 0 1 0 1.4l-8 8a1 1 0 0 1-1.4 0l-4-4a1 1 0 1 1 1.4-1.4L8 12.58l7.3-7.3a1 1 0 0 1 1.4 0Z" clip-rule="evenodd"/></svg>
-                Acompañamiento continuo
-              </li>
-            </ul>
-
-            <a
-              href="https://www.instagram.com/matematica.sin.miedo"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="press mt-8 inline-flex items-center gap-3 rounded-2xl pl-3 pr-5 py-3 bg-white/80 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700/70 text-left hover:bg-white dark:hover:bg-slate-800"
-            >
-              <span class="ig-badge" aria-hidden="true"><svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd" aria-hidden="true"><path d="M12 2.2c3.2 0 3.6 0 4.8.07 3.25.15 4.77 1.69 4.92 4.92.06 1.27.07 1.65.07 4.85s0 3.58-.07 4.85c-.15 3.23-1.66 4.77-4.92 4.92-1.27.06-1.64.07-4.8.07s-3.58 0-4.85-.07c-3.26-.15-4.77-1.7-4.92-4.92C2.17 15.58 2.16 15.2 2.16 12s0-3.58.07-4.85C2.38 3.92 3.9 2.38 7.15 2.23 8.42 2.17 8.8 2.16 12 2.16ZM12 0C8.74 0 8.33 0 7.05.07 2.7.27.27 2.69.07 7.05 0 8.33 0 8.74 0 12s0 3.67.07 4.95c.2 4.36 2.62 6.78 6.98 6.98C8.33 24 8.74 24 12 24s3.67 0 4.95-.07c4.35-.2 6.78-2.62 6.98-6.98.06-1.28.07-1.69.07-4.95s0-3.67-.07-4.95c-.2-4.35-2.62-6.78-6.98-6.98C15.67 0 15.26 0 12 0Zm0 5.84a6.16 6.16 0 1 0 0 12.32 6.16 6.16 0 0 0 0-12.32ZM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8Zm6.4-11.85a1.44 1.44 0 1 0 0 2.88 1.44 1.44 0 0 0 0-2.88Z"/></svg></span>
-              <span class="flex flex-col leading-tight">
-                <span class="text-sm text-slate-500 dark:text-slate-400">Sígueme en Instagram</span>
-                <span class="font-semibold text-slate-900 dark:text-slate-100">@matematica.sin.miedo</span>
-              </span>
-            </a>
+    <main id="top">
+      <!-- ============================================================ -->
+      <!-- Portada                                                        -->
+      <!-- ============================================================ -->
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-text">
+          <img class="hero-avatar" src="assets/portafolio/avatar.webp" alt="" width="480" height="480" />
+          <p class="eyebrow">Ingeniero Civil Matemático</p>
+          <h1 id="hero-title" class="t-display">Jaime Luckmann</h1>
+          <p class="t-lead hero-lead">Enseño matemática y creo aplicaciones web, desde la idea hasta el código.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#proyectos">Ver proyectos</a>
+            <a class="link-arrow" href="clases.html">Clases particulares<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5" /></svg></a>
           </div>
+        </div>
 
-          <div class="order-1 lg:order-2 flex justify-center">
-            <figure class="relative flex flex-col items-center">
-              <div class="absolute inset-0 flex items-center justify-center pointer-events-none" aria-hidden="true">
-                <div class="w-64 h-64 sm:w-72 sm:h-72 lg:w-96 lg:h-96 rounded-full bg-terracotta/25 dark:bg-terracotta-dark/25 blur-3xl"></div>
+        <div class="hero-devices">
+          <a class="hero-device hero-device--left" href="#cuentas-claras" aria-label="Ver Cuentas Claras">
+            <span class="phone"><span class="phone-frame"><img src="assets/portafolio/cuentas-claras/resultado.webp" alt="" width="600" height="1298" /></span></span>
+          </a>
+          <a class="hero-device hero-device--center" href="#wurlitzer" aria-label="Ver Wurlitzer">
+            <span class="phone"><span class="phone-frame"><img src="assets/portafolio/wurlitzer/movil.webp" alt="" width="600" height="1298" fetchpriority="high" /></span></span>
+          </a>
+          <a class="hero-device hero-device--right" href="#juegos" aria-label="Ver los juegos de matemática">
+            <span class="phone"><span class="phone-frame"><img src="assets/portafolio/juegos/carrera-de-perritos.webp" alt="" width="600" height="1298" /></span></span>
+          </a>
+        </div>
+      </section>
+
+      <!-- ============================================================ -->
+      <!-- Proyectos                                                      -->
+      <!-- ============================================================ -->
+      <section class="section" id="proyectos" aria-labelledby="proyectos-title">
+        <header class="section-head reveal">
+          <h2 id="proyectos-title" class="t-h2">Proyectos</h2>
+          <p class="t-lead">Tres aplicaciones que diseñé y programé de principio a fin.</p>
+        </header>
+
+        <!-- Wurlitzer -->
+        <article class="stage stage--wurlitzer reveal" id="wurlitzer" aria-labelledby="wurlitzer-title">
+          <div class="stage-head">
+            <div class="stage-intro">
+              <p class="stage-kicker">Plataforma web para eventos de baile</p>
+              <h3 id="wurlitzer-title" class="stage-title stage-title--logo">
+                <img src="assets/portafolio/wurlitzer/logotipo.svg" alt="Wurlitzer" width="1200" height="234" />
+              </h3>
+              <p class="stage-headline">Tu cabina musical. <span>La gente pide canciones desde el celular, el anfitrión decide qué suena y después todos votan lo que&nbsp;sonó.</span></p>
+            </div>
+            <div class="stage-aside">
+              <dl class="stage-facts">
+                <div><dt>Mi parte</dt><dd>Producto, diseño y desarrollo</dd></div>
+                <div><dt>Tecnología</dt><dd>Django, PostgreSQL, API de Spotify, app instalable</dd></div>
+              </dl>
+              <div class="stage-links">
+                <a class="btn btn-stage" href="https://wurlitzer.app" target="_blank" rel="noopener noreferrer">wurlitzer.app<svg class="ext" viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 10.5 10.5 5.5M6.5 5.5h4v4" /></svg></a>
+                <a class="link-arrow" href="https://www.instagram.com/wurlitzer.app/" target="_blank" rel="noopener noreferrer">@wurlitzer.app<svg class="ext" viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 10.5 10.5 5.5M6.5 5.5h4v4" /></svg></a>
               </div>
-
-              <img
-                src="assets/img/avatar-jaime.png"
-                alt="Ilustración de Jaime Luckmann"
-                class="relative w-36 h-36 sm:w-56 sm:h-56 lg:w-72 lg:h-72 rounded-full object-cover shadow-2xl ring-[6px] ring-white/80 dark:ring-slate-800/80"
-              />
-
-              <figcaption class="relative mt-4 text-center">
-                <span class="block font-semibold text-slate-900 dark:text-slate-100">Jaime Luckmann</span>
-                <span class="block text-sm text-slate-500 dark:text-slate-400">Ingeniero Civil Matemático · U. de Concepción</span>
-              </figcaption>
-            </figure>
+            </div>
           </div>
 
-        </div>
-      </section>
+          <figure class="browser">
+            <div class="browser-bar" aria-hidden="true"><i></i><i></i><i></i><span class="browser-url">wurlitzer.app</span></div>
+            <img src="assets/portafolio/wurlitzer/web.webp" alt="Portada de Wurlitzer: «Que tu gente no solo baile la noche. Que la sienta suya.», con el botón Crear mi espacio" width="1600" height="1000" loading="lazy" decoding="async" />
+          </figure>
 
-      <section class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 fade-section">
-        <div class="slide-card rounded-[2rem] px-6 sm:px-12 py-12 sm:py-16 text-center shadow-softDark">
-          <span class="inline-block rounded-full text-sm">
-            Para quienes han sentido distancia con la matemática
-          </span>
-          <h2 class="mt-4 text-[1.75rem] sm:text-4xl max-w-2xl mx-auto">
-            A veces no falta capacidad. Falta una forma más clara, humana y paciente de aprender.
-          </h2>
-          <p class="mt-6 text-slate-300 max-w-2xl mx-auto leading-relaxed">
-            Trabajo con estudiantes que llegan con ansiedad matemática, vacíos de base o malas experiencias previas. Mi acompañamiento busca ordenar, explicar con calma y construir confianza paso a paso.
-          </p>
-          <a href="https://www.instagram.com/matematica.sin.miedo" target="_blank" rel="noopener noreferrer" class="mt-8 inline-flex items-center gap-1.5 text-sm text-slate-400 hover:text-white transition-colors"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd" aria-hidden="true"><path d="M12 2.2c3.2 0 3.6 0 4.8.07 3.25.15 4.77 1.69 4.92 4.92.06 1.27.07 1.65.07 4.85s0 3.58-.07 4.85c-.15 3.23-1.66 4.77-4.92 4.92-1.27.06-1.64.07-4.8.07s-3.58 0-4.85-.07c-3.26-.15-4.77-1.7-4.92-4.92C2.17 15.58 2.16 15.2 2.16 12s0-3.58.07-4.85C2.38 3.92 3.9 2.38 7.15 2.23 8.42 2.17 8.8 2.16 12 2.16ZM12 0C8.74 0 8.33 0 7.05.07 2.7.27.27 2.69.07 7.05 0 8.33 0 8.74 0 12s0 3.67.07 4.95c.2 4.36 2.62 6.78 6.98 6.98C8.33 24 8.74 24 12 24s3.67 0 4.95-.07c4.35-.2 6.78-2.62 6.98-6.98.06-1.28.07-1.69.07-4.95s0-3.67-.07-4.95c-.2-4.35-2.62-6.78-6.98-6.98C15.67 0 15.26 0 12 0Zm0 5.84a6.16 6.16 0 1 0 0 12.32 6.16 6.16 0 0 0 0-12.32ZM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8Zm6.4-11.85a1.44 1.44 0 1 0 0 2.88 1.44 1.44 0 0 0 0-2.88Z"/></svg>@matematica.sin.miedo</a>
-        </div>
-      </section>
-
-      <section id="enfoque" class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8 fade-section">
-        <div class="text-center max-w-3xl mx-auto">
-          <span class="inline-block px-3 py-1 text-xs font-medium rounded-full bg-terracotta/20 text-terracotta-dark dark:bg-terracotta-dark/25 dark:text-terracotta">
-            Mi enfoque
-          </span>
-          <h2 class="mt-4 text-3xl sm:text-4xl font-semibold text-slate-900 dark:text-slate-100 leading-tight">
-            Una forma de enseñar que cuida tanto la comprensión como la experiencia de aprender.
-          </h2>
-          <p class="mt-4 text-slate-600 dark:text-slate-300 leading-relaxed">
-            Creo que muchas dificultades en matemáticas no nacen de una falta de capacidad, sino de haber aprendido con demasiada presión, demasiada rapidez o muy poca claridad. Por eso trabajo desde la paciencia, la comprensión profunda y un acompañamiento sostenido.
-          </p>
-        </div>
-
-        <div class="stagger grid gap-4 sm:gap-5 md:grid-cols-2 lg:grid-cols-3">
-          <article class="lift rounded-3xl border border-slate-200/70 dark:border-slate-700/60 bg-white dark:bg-slate-800/50 p-6 sm:p-7 shadow-soft dark:shadow-softDark">
-            <div class="w-11 h-11 rounded-[14px] bg-gradient-to-br from-terracotta/30 to-terracotta/10 dark:from-terracotta-dark/40 dark:to-terracotta-dark/10 flex items-center justify-center mb-5">
-              <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-terracotta-dark dark:text-terracotta" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14c3.314 0 6 2.015 6 4.5V20H6v-1.5C6 16.015 8.686 14 12 14zm0-2a4 4 0 100-8 4 4 0 000 8z"/>
-              </svg>
+          <div class="gallery" data-gallery>
+            <div class="gallery-track" tabindex="0" role="region" aria-label="Vistas de Wurlitzer" id="gal-wurlitzer">
+              <ul class="gallery-list">
+                <li class="gallery-item">
+                  <div class="shot shot--wz"><img src="assets/portafolio/wurlitzer/jornada.webp" alt="Generar la jornada: fecha y lugar, 48 canciones, nombre y tendencias, con el botón Generar la jornada" width="600" height="628" loading="lazy" decoding="async" /></div>
+                  <p class="cap"><strong>Generar la jornada</strong>La noche se arma con tu repertorio.</p>
+                </li>
+                <li class="gallery-item">
+                  <div class="shot shot--wz"><img src="assets/portafolio/wurlitzer/pide.webp" alt="Pide tu canción: buscador, filtros por estilo y canciones con el botón Pedir" width="600" height="1152" loading="lazy" decoding="async" /></div>
+                  <p class="cap"><strong>Pide tu canción</strong>Con un QR, sin instalar nada.</p>
+                </li>
+                <li class="gallery-item">
+                  <div class="shot shot--wz"><img src="assets/portafolio/wurlitzer/pedidos.webp" alt="Los pedidos de esta noche: 12 pedidas por 9 personas, agrupadas por estilo, con opciones para aceptarlas o excluirlas" width="600" height="970" loading="lazy" decoding="async" /></div>
+                  <p class="cap"><strong>Los pedidos de la noche</strong>Tú decides qué entra.</p>
+                </li>
+                <li class="gallery-item">
+                  <div class="shot shot--wz"><img src="assets/portafolio/wurlitzer/vota.webp" alt="Votación de una canción que sonó, con botones de me gusta y no me gusta" width="600" height="899" loading="lazy" decoding="async" /></div>
+                  <p class="cap"><strong>Vota lo que sonó</strong>Canción por canción, después del evento.</p>
+                </li>
+                <li class="gallery-item">
+                  <div class="shot shot--wz"><img src="assets/portafolio/wurlitzer/match.webp" alt="Match musical con Camila y las canciones que tienen en común" width="600" height="1003" loading="lazy" decoding="async" /></div>
+                  <p class="cap"><strong>Matches</strong>Quién siente la música igual que tú.</p>
+                </li>
+                <li class="gallery-item">
+                  <div class="shot shot--wz"><img src="assets/portafolio/wurlitzer/racha.webp" alt="Racha de cuatro participaciones seguidas en Tu Academia" width="600" height="609" loading="lazy" decoding="async" /></div>
+                  <p class="cap"><strong>Racha</strong>Para quienes vuelven cada semana.</p>
+                </li>
+              </ul>
             </div>
-            <h3 class="text-lg font-semibold text-slate-900 dark:text-slate-100">Aprender sin juicio</h3>
-            <p class="mt-2 text-slate-600 dark:text-slate-300 leading-relaxed">
-              Busco que puedas preguntar, equivocarte y volver a intentar sin sentir presión innecesaria.
-            </p>
-          </article>
-
-          <article class="lift rounded-3xl border border-slate-200/70 dark:border-slate-700/60 bg-white dark:bg-slate-800/50 p-6 sm:p-7 shadow-soft dark:shadow-softDark">
-            <div class="w-11 h-11 rounded-[14px] bg-gradient-to-br from-terracotta/30 to-terracotta/10 dark:from-terracotta-dark/40 dark:to-terracotta-dark/10 flex items-center justify-center mb-5">
-              <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-terracotta-dark dark:text-terracotta" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 18h6M10 22h4M8 10a4 4 0 118 0c0 1.657-.672 2.657-1.5 3.5-.56.57-1.02 1.14-1.25 1.75h-2.5c-.23-.61-.69-1.18-1.25-1.75C8.672 12.657 8 11.657 8 10z"/>
-              </svg>
+            <div class="gallery-controls">
+              <button type="button" class="gallery-btn" data-prev aria-controls="gal-wurlitzer" aria-label="Anterior"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3.5 5.5 8 10 12.5" /></svg></button>
+              <button type="button" class="gallery-btn" data-next aria-controls="gal-wurlitzer" aria-label="Siguiente"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5" /></svg></button>
             </div>
-            <h3 class="text-lg font-semibold text-slate-900 dark:text-slate-100">Comprensión profunda</h3>
-            <p class="mt-2 text-slate-600 dark:text-slate-300 leading-relaxed">
-              No me interesa que memorices fórmulas sin sentido. Buscamos entender la lógica detrás de lo que estás haciendo.
-            </p>
-          </article>
+          </div>
+        </article>
 
-          <article class="lift rounded-3xl border border-slate-200/70 dark:border-slate-700/60 bg-white dark:bg-slate-800/50 p-6 sm:p-7 shadow-soft dark:shadow-softDark">
-            <div class="w-11 h-11 rounded-[14px] bg-gradient-to-br from-terracotta/30 to-terracotta/10 dark:from-terracotta-dark/40 dark:to-terracotta-dark/10 flex items-center justify-center mb-5">
-              <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-terracotta-dark dark:text-terracotta" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6l4 2M5 12a7 7 0 1114 0 7 7 0 01-14 0z" />
-              </svg>              
+        <!-- Cuentas Claras -->
+        <article class="stage stage--cuentas reveal" id="cuentas-claras" aria-labelledby="cuentas-title">
+          <div class="stage-head">
+            <div class="stage-intro">
+              <p class="stage-kicker">Aplicación web para gastos compartidos</p>
+              <h3 id="cuentas-title" class="stage-title stage-title--mark">
+                <img src="assets/portafolio/cuentas-claras/logo.svg" alt="" width="578" height="524" />Cuentas Claras
+              </h3>
+              <p class="stage-headline">Quién le paga a quién, sin hacer cuentas. <span>Anotas quién pagó qué y calcula las transferencias, con la menor cantidad&nbsp;posible.</span></p>
             </div>
-            <h3 class="text-lg font-semibold text-slate-900 dark:text-slate-100">Respeto por tu ritmo</h3>
-            <p class="mt-2 text-slate-600 dark:text-slate-300 leading-relaxed">
-              Cada estudiante necesita tiempos distintos. Ajustamos el proceso para que puedas avanzar con más seguridad.
-            </p>
-          </article>
-
-          <article class="lift rounded-3xl border border-slate-200/70 dark:border-slate-700/60 bg-white dark:bg-slate-800/50 p-6 sm:p-7 shadow-soft dark:shadow-softDark">
-            <div class="w-11 h-11 rounded-[14px] bg-gradient-to-br from-terracotta/30 to-terracotta/10 dark:from-terracotta-dark/40 dark:to-terracotta-dark/10 flex items-center justify-center mb-5">
-              <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-terracotta-dark dark:text-terracotta" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7h8M8 12h5M8 17h8M5 7h.01M5 12h.01M5 17h.01"/>
-              </svg>
+            <div class="stage-aside">
+              <dl class="stage-facts">
+                <div><dt>Mi parte</dt><dd>Algoritmo, diseño y desarrollo</dd></div>
+                <div><dt>Tecnología</dt><dd>Django, JavaScript, Tailwind CSS, PDF con fpdf2</dd></div>
+              </dl>
+              <div class="stage-links">
+                <a class="btn btn-stage" href="https://cuentasclaras-x8u4.onrender.com/" target="_blank" rel="noopener noreferrer">Probar Cuentas Claras<svg class="ext" viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 10.5 10.5 5.5M6.5 5.5h4v4" /></svg></a>
+                <a class="link-arrow" href="https://cuentasclaras-x8u4.onrender.com/acerca-de/" target="_blank" rel="noopener noreferrer">Cómo nació<svg class="ext" viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 10.5 10.5 5.5M6.5 5.5h4v4" /></svg></a>
+              </div>
             </div>
-            <h3 class="text-lg font-semibold text-slate-900 dark:text-slate-100">Claridad conceptual</h3>
-            <p class="mt-2 text-slate-600 dark:text-slate-300 leading-relaxed">
-              Ordenamos ideas, conectamos conceptos y simplificamos lo complejo para que todo tenga más sentido.
-            </p>
-          </article>
-
-          <article class="lift rounded-3xl border border-slate-200/70 dark:border-slate-700/60 bg-white dark:bg-slate-800/50 p-6 sm:p-7 shadow-soft dark:shadow-softDark">
-            <div class="w-11 h-11 rounded-[14px] bg-gradient-to-br from-terracotta/30 to-terracotta/10 dark:from-terracotta-dark/40 dark:to-terracotta-dark/10 flex items-center justify-center mb-5">
-              <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-terracotta-dark dark:text-terracotta" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4l8 4-8 4-8-4 8-4zm0 8l8 4-8 4-8-4 8-4z"/>
-              </svg>
-            </div>
-            <h3 class="text-lg font-semibold text-slate-900 dark:text-slate-100">Acompañamiento sostenido</h3>
-            <p class="mt-2 text-slate-600 dark:text-slate-300 leading-relaxed">
-              Cuando hace falta, no trabajamos solo una duda puntual: construimos una base más estable en el tiempo.
-            </p>
-          </article>
-
-          <article class="lift rounded-3xl border border-slate-200/70 dark:border-slate-700/60 bg-white dark:bg-slate-800/50 p-6 sm:p-7 shadow-soft dark:shadow-softDark">
-            <div class="w-11 h-11 rounded-[14px] bg-gradient-to-br from-terracotta/30 to-terracotta/10 dark:from-terracotta-dark/40 dark:to-terracotta-dark/10 flex items-center justify-center mb-5">
-              <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-terracotta-dark dark:text-terracotta" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 5h16v10H4V5zm6 14h4M9 15h6"/>
-              </svg>          
-            </div>
-            <h3 class="text-lg font-semibold text-slate-900 dark:text-slate-100">Tecnología a favor</h3>
-            <p class="mt-2 text-slate-600 dark:text-slate-300 leading-relaxed">
-              Utilizo pizarra online, material personalizado y herramientas digitales para facilitar la comprensión.
-            </p>
-          </article>
-        </div>
-
-        <p class="text-center text-sm text-slate-500 dark:text-slate-400 max-w-3xl mx-auto">
-          La meta no es solo resolver ejercicios, sino ayudarte a pensar matemáticamente con más claridad y confianza.
-        </p>
-      </section>
-
-      <section id="testimonios" class="py-2 fade-section">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div class="text-center max-w-2xl mx-auto">
-            <span class="inline-block px-3 py-1 text-xs font-medium rounded-full bg-terracotta/20 text-terracotta-dark dark:bg-terracotta-dark/25 dark:text-terracotta">
-              Testimonios
-            </span>
-            <h2 class="mt-4 text-3xl sm:text-4xl font-semibold text-slate-900 dark:text-white leading-tight">
-              Experiencias de estudiantes que fueron recuperando claridad y confianza.
-            </h2>
-            <p class="mt-4 text-slate-600 dark:text-slate-400 leading-relaxed">
-              Distintas trayectorias, distintos ramos, pero una misma idea: entender mejor y sentirse acompañado en el proceso.
-            </p>
           </div>
 
-          <div
-            id="testimonials-container"
-            class="stagger mt-10 grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4 md:gap-5 items-stretch"
-          ></div>
+          <figure class="browser">
+            <div class="browser-bar" aria-hidden="true"><i></i><i></i><i></i><span class="browser-url">cuentasclaras-x8u4.onrender.com</span></div>
+            <img src="assets/portafolio/cuentas-claras/web.webp" alt="Portada de Cuentas Claras: «Divide los gastos del grupo de forma clara y justa», junto a un ejemplo de quién le paga a quién" width="1600" height="1000" loading="lazy" decoding="async" />
+          </figure>
 
-          <div class="mt-10 flex justify-center">
-            <a
-              href="testimonios.html"
-              class="inline-flex items-center gap-2 rounded-full border border-slate-300/70 dark:border-slate-600 px-6 py-3 text-sm font-medium text-slate-700 dark:text-slate-200 bg-white/70 dark:bg-slate-800/70 hover:bg-white dark:hover:bg-slate-800 hover:shadow-md transition-all duration-300"
-            >
-              Leer más experiencias de estudiantes
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                class="w-4 h-4"
-                viewBox="0 0 20 20"
-                fill="currentColor"
-                aria-hidden="true"
-              >
-                <path
-                  fill-rule="evenodd"
-                  d="M10.293 15.707a1 1 0 010-1.414L13.586 11H4a1 1 0 110-2h9.586l-3.293-3.293a1 1 0 111.414-1.414l5 5a1 1 0 010 1.414l-5 5a1 1 0 01-1.414 0z"
-                  clip-rule="evenodd"
-                />
-              </svg>
+          <div class="gallery" data-gallery>
+            <div class="gallery-track" tabindex="0" role="region" aria-label="Vistas de Cuentas Claras en el celular" id="gal-cuentas">
+              <ul class="gallery-list">
+                <li class="gallery-item">
+                  <div class="phone"><div class="phone-frame"><img src="assets/portafolio/cuentas-claras/gastos.webp" alt="Paso 2, Gastos: qué se pagó, el monto, quién pagó y entre quiénes se divide" width="600" height="1298" loading="lazy" decoding="async" /></div></div>
+                  <p class="cap"><strong>Gastos</strong>Quién pagó y entre quiénes se divide.</p>
+                </li>
+                <li class="gallery-item">
+                  <div class="phone"><div class="phone-frame"><img src="assets/portafolio/cuentas-claras/reparto.webp" alt="Paso 3, Reparto: cuánto le toca a cada persona, con un total de 57.700 pesos" width="600" height="1298" loading="lazy" decoding="async" /></div></div>
+                  <p class="cap"><strong>Reparto</strong>Cuánto le toca a cada uno.</p>
+                </li>
+                <li class="gallery-item">
+                  <div class="phone"><div class="phone-frame"><img src="assets/portafolio/cuentas-claras/resultado.webp" alt="Paso 4, Resultado: quién le paga a quién, con botones para descargar el PDF, la imagen o copiar" width="600" height="1298" loading="lazy" decoding="async" /></div></div>
+                  <p class="cap"><strong>Resultado</strong>Quién le paga a quién, en PDF o imagen.</p>
+                </li>
+                <li class="gallery-item">
+                  <div class="phone"><div class="phone-frame"><img src="assets/portafolio/cuentas-claras/movil.webp" alt="Portada de Cuentas Claras en el celular, con el botón Dividir una cuenta" width="600" height="1298" loading="lazy" decoding="async" /></div></div>
+                  <p class="cap"><strong>Inicio</strong>Gratis y sin crear cuenta.</p>
+                </li>
+              </ul>
+            </div>
+            <div class="gallery-controls">
+              <button type="button" class="gallery-btn" data-prev aria-controls="gal-cuentas" aria-label="Anterior"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3.5 5.5 8 10 12.5" /></svg></button>
+              <button type="button" class="gallery-btn" data-next aria-controls="gal-cuentas" aria-label="Siguiente"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5" /></svg></button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Juegos de matemática -->
+        <article class="stage stage--juegos reveal" id="juegos" aria-labelledby="juegos-title">
+          <div class="stage-head">
+            <div class="stage-intro">
+              <p class="stage-kicker">Juegos educativos para mis alumnos</p>
+              <h3 id="juegos-title" class="stage-title">Juegos de matemática</h3>
+              <p class="stage-headline">En estos juegos nadie te apura. <span>Si te equivocas, la pregunta vuelve a salir hasta que la respondes&nbsp;bien.</span></p>
+            </div>
+            <div class="stage-aside">
+              <dl class="stage-facts">
+                <div><dt>Mi parte</dt><dd>Diseño de los juegos y desarrollo</dd></div>
+                <div><dt>Tecnología</dt><dd>HTML, CSS y JavaScript, en el navegador del celular</dd></div>
+              </dl>
+              <div class="stage-links">
+                <a class="btn btn-stage" href="juegos.html">Jugar</a>
+                <a class="link-arrow" href="material.html">Guías imprimibles<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5" /></svg></a>
+              </div>
+            </div>
+          </div>
+
+          <div class="gallery" data-gallery>
+            <div class="gallery-track" tabindex="0" role="region" aria-label="Pantallas de los juegos" id="gal-juegos">
+              <ul class="gallery-list">
+                <li class="gallery-item">
+                  <div class="phone"><div class="phone-frame"><img src="assets/portafolio/juegos/carrera-de-perritos.webp" alt="Carrera de perritos: cuatro perritos en la pista y la pregunta (−2) + 1 con cuatro alternativas" width="600" height="1298" loading="lazy" decoding="async" /></div></div>
+                  <p class="cap"><strong>Carrera de perritos</strong>Suma de números positivos y negativos.</p>
+                </li>
+                <li class="gallery-item">
+                  <div class="phone"><div class="phone-frame"><img src="assets/portafolio/juegos/signo-ninja.webp" alt="Signo Ninja: etapas de sumas y restas con signo" width="600" height="1298" loading="lazy" decoding="async" /></div></div>
+                  <p class="cap"><strong>Signo Ninja</strong>Sumas y restas con signo, por etapas.</p>
+                </li>
+                <li class="gallery-item">
+                  <div class="phone"><div class="phone-frame"><img src="assets/portafolio/juegos/la-cafeteria.webp" alt="La Cafetería: juegos de fracciones en el mesón del chocolate, la barra y el estanque" width="600" height="1298" loading="lazy" decoding="async" /></div></div>
+                  <p class="cap"><strong>La Cafetería</strong>Fracciones, decimales y mínimo común múltiplo.</p>
+                </li>
+                <li class="gallery-item">
+                  <div class="phone"><div class="phone-frame"><img src="assets/portafolio/juegos/la-cafeteria-juego.webp" alt="Nivel Partes iguales: tres barras de chocolate y la pregunta ¿Cuál es justa?" width="600" height="1298" loading="lazy" decoding="async" /></div></div>
+                  <p class="cap"><strong>Partes iguales</strong>Un nivel de La Cafetería.</p>
+                </li>
+                <li class="gallery-item">
+                  <div class="phone"><div class="phone-frame"><img src="assets/portafolio/juegos/tablas-al-vuelo.webp" alt="Tablas al vuelo: cartas de multiplicar, repaso del día y juegos para practicar" width="600" height="1298" loading="lazy" decoding="async" /></div></div>
+                  <p class="cap"><strong>Tablas al vuelo</strong>Tablas de multiplicar del 1 al 10.</p>
+                </li>
+                <li class="gallery-item">
+                  <div class="phone"><div class="phone-frame"><img src="assets/portafolio/juegos/guirnalda-embrujada.webp" alt="La guirnalda embrujada: niveles para completar patrones que se repiten" width="600" height="1298" loading="lazy" decoding="async" /></div></div>
+                  <p class="cap"><strong>La guirnalda embrujada</strong>Patrones que se repiten.</p>
+                </li>
+              </ul>
+            </div>
+            <div class="gallery-controls">
+              <button type="button" class="gallery-btn" data-prev aria-controls="gal-juegos" aria-label="Anterior"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3.5 5.5 8 10 12.5" /></svg></button>
+              <button type="button" class="gallery-btn" data-next aria-controls="gal-juegos" aria-label="Siguiente"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5" /></svg></button>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- ============================================================ -->
+      <!-- Clases particulares                                            -->
+      <!-- ============================================================ -->
+      <section class="section" id="clases" aria-labelledby="clases-title">
+        <header class="section-head reveal">
+          <h2 id="clases-title" class="t-h2">Clases particulares</h2>
+          <p class="t-lead">Matemática y física, para estudiantes escolares y universitarios.</p>
+        </header>
+
+        <article class="stage stage--clases reveal" aria-labelledby="clases-stage-title">
+          <div class="stage-head">
+            <div class="stage-intro">
+              <p class="stage-kicker">Online y presencial en Talcahuano y alrededores</p>
+              <h3 id="clases-stage-title" class="stage-title stage-title--serif">Matemática sin miedo</h3>
+              <p class="stage-headline">A tu ritmo, con calma y claridad. <span>Preparo el material y los juegos que usamos en&nbsp;clase.</span></p>
+            </div>
+            <div class="stage-aside">
+              <dl class="stage-facts">
+                <div><dt>Niveles</dt><dd>Básica, media y universidad</dd></div>
+                <div><dt>Ramos</dt><dd>Álgebra, cálculo, métodos numéricos, lógica y física</dd></div>
+              </dl>
+              <div class="stage-links">
+                <a class="btn btn-stage" href="clases.html">Ver clases particulares</a>
+                <a class="link-arrow" href="testimonios.html">Testimonios<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5" /></svg></a>
+              </div>
+            </div>
+          </div>
+
+          <div class="clases-visual">
+            <a class="browser browser--link" href="clases.html" aria-label="Ir a la página de clases particulares">
+              <span class="browser-bar" aria-hidden="true"><i></i><i></i><i></i><span class="browser-url">jluckmann.netlify.app/clases</span></span>
+              <img src="assets/portafolio/clases/web.webp" alt="" width="1600" height="1000" loading="lazy" decoding="async" />
+            </a>
+            <a class="guides" href="material.html" aria-label="Ver el material de clases">
+              <img class="guide guide--1" src="assets/img/material/vaso-lleno-1.webp" alt="" width="600" height="776" loading="lazy" decoding="async" />
+              <img class="guide guide--2" src="assets/img/material/solidos-revolucion-1.webp" alt="" width="600" height="849" loading="lazy" decoding="async" />
+              <img class="guide guide--3" src="assets/img/material/gran-carrera-enteros-1.webp" alt="" width="600" height="776" loading="lazy" decoding="async" />
+              <span class="guides-cap">Guías que preparo para cada nivel</span>
             </a>
           </div>
-        </div>
+        </article>
       </section>
 
-      <section id="servicios" class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10 fade-section">
-        <div class="text-center max-w-3xl mx-auto">
-          <span class="inline-block px-3 py-1 text-xs font-medium rounded-full bg-terracotta/20 text-terracotta-dark dark:bg-terracotta-dark/25 dark:text-terracotta">
-            Servicios
-          </span>
-          <h2 class="mt-4 text-3xl sm:text-4xl font-semibold text-slate-900 dark:text-slate-100 leading-tight">
-            Modalidades de acompañamiento según lo que hoy necesites.
-          </h2>
-          <p class="mt-4 text-slate-600 dark:text-slate-300 leading-relaxed">
-            No se trata solo de "hacer clases", sino de encontrar la forma de apoyo que mejor responda a tu momento y a tus objetivos.
-          </p>
-        </div>
-
-        <div class="stagger grid gap-4 sm:gap-5 md:grid-cols-3">
-          <article class="lift relative flex flex-col bg-white dark:bg-slate-800/80 border-2 border-terracotta/60 dark:border-terracotta-dark/70 rounded-3xl shadow-soft dark:shadow-softDark p-6 sm:p-8 space-y-4">
-            <span class="self-start px-2.5 py-1 text-xs font-semibold rounded-full bg-[#9f6a56] text-white">Mi enfoque principal</span>
-            <h3 class="text-[1.375rem] sm:text-2xl font-semibold text-slate-900 dark:text-slate-100">Acompañamiento continuo</h3>
-            <p class="text-slate-600 dark:text-slate-300 leading-relaxed">
-              Ideal si necesitas ordenar bases, sostener un proceso y avanzar con más seguridad a lo largo de varias semanas.
-            </p>
-            <ul class="pt-4 border-t border-slate-200/80 dark:border-slate-700/70 space-y-2.5 text-slate-700 dark:text-slate-300 text-sm sm:text-[0.9375rem]">
-              <li class="flex gap-2.5"><svg class="mt-0.5 w-5 h-5 flex-shrink-0 text-terracotta-dark dark:text-terracotta" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M10 18a8 8 0 1 0 0-16 8 8 0 0 0 0 16Zm3.7-9.3a1 1 0 0 0-1.4-1.4L9 10.58 7.7 9.3a1 1 0 0 0-1.4 1.4l2 2a1 1 0 0 0 1.4 0l4-4Z" clip-rule="evenodd"/></svg><span>4 clases por mes — <span class="font-medium">5 % de descuento</span></span></li>
-              <li class="flex gap-2.5"><svg class="mt-0.5 w-5 h-5 flex-shrink-0 text-terracotta-dark dark:text-terracotta" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M10 18a8 8 0 1 0 0-16 8 8 0 0 0 0 16Zm3.7-9.3a1 1 0 0 0-1.4-1.4L9 10.58 7.7 9.3a1 1 0 0 0-1.4 1.4l2 2a1 1 0 0 0 1.4 0l4-4Z" clip-rule="evenodd"/></svg><span>6 clases por mes — <span class="font-medium">10 % de descuento</span></span></li>
-              <li class="flex gap-2.5"><svg class="mt-0.5 w-5 h-5 flex-shrink-0 text-terracotta-dark dark:text-terracotta" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M10 18a8 8 0 1 0 0-16 8 8 0 0 0 0 16Zm3.7-9.3a1 1 0 0 0-1.4-1.4L9 10.58 7.7 9.3a1 1 0 0 0-1.4 1.4l2 2a1 1 0 0 0 1.4 0l4-4Z" clip-rule="evenodd"/></svg><span>8 clases por mes — <span class="font-medium">15 % de descuento</span></span></li>
-            </ul>
-          </article>
-
-          <article class="lift flex flex-col bg-white dark:bg-slate-800/80 border border-slate-200/70 dark:border-slate-700/70 rounded-3xl shadow-soft dark:shadow-softDark p-6 sm:p-8 space-y-4">
-            <h3 class="text-[1.375rem] sm:text-2xl font-semibold text-slate-900 dark:text-slate-100">Apoyo puntual</h3>
-            <p class="text-slate-600 dark:text-slate-300 leading-relaxed">
-              Para dudas específicas, preparación de pruebas o contenidos que hoy te están costando especialmente.
-            </p>
-            <ul class="pt-4 border-t border-slate-200/80 dark:border-slate-700/70 space-y-2.5 text-slate-700 dark:text-slate-300 text-sm sm:text-[0.9375rem]">
-              <li class="flex gap-2.5"><svg class="mt-0.5 w-5 h-5 flex-shrink-0 text-terracotta-dark dark:text-terracotta" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M10 18a8 8 0 1 0 0-16 8 8 0 0 0 0 16Zm3.7-9.3a1 1 0 0 0-1.4-1.4L9 10.58 7.7 9.3a1 1 0 0 0-1.4 1.4l2 2a1 1 0 0 0 1.4 0l4-4Z" clip-rule="evenodd"/></svg><span>Clases escolares disponibles</span></li>
-              <li class="flex gap-2.5"><svg class="mt-0.5 w-5 h-5 flex-shrink-0 text-terracotta-dark dark:text-terracotta" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M10 18a8 8 0 1 0 0-16 8 8 0 0 0 0 16Zm3.7-9.3a1 1 0 0 0-1.4-1.4L9 10.58 7.7 9.3a1 1 0 0 0-1.4 1.4l2 2a1 1 0 0 0 1.4 0l4-4Z" clip-rule="evenodd"/></svg><span>Ideal para evaluaciones cercanas</span></li>
-              <li class="flex gap-2.5"><svg class="mt-0.5 w-5 h-5 flex-shrink-0 text-terracotta-dark dark:text-terracotta" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M10 18a8 8 0 1 0 0-16 8 8 0 0 0 0 16Zm3.7-9.3a1 1 0 0 0-1.4-1.4L9 10.58 7.7 9.3a1 1 0 0 0-1.4 1.4l2 2a1 1 0 0 0 1.4 0l4-4Z" clip-rule="evenodd"/></svg><span>Enfoque claro y práctico</span></li>
-              <li class="flex gap-2.5"><svg class="mt-0.5 w-5 h-5 flex-shrink-0 text-terracotta-dark dark:text-terracotta" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M10 18a8 8 0 1 0 0-16 8 8 0 0 0 0 16Zm3.7-9.3a1 1 0 0 0-1.4-1.4L9 10.58 7.7 9.3a1 1 0 0 0-1.4 1.4l2 2a1 1 0 0 0 1.4 0l4-4Z" clip-rule="evenodd"/></svg><span>También física, en enseñanza media y universidad</span></li>
-            </ul>
-          </article>
-
-          <article class="lift flex flex-col bg-white dark:bg-slate-800/80 border border-slate-200/70 dark:border-slate-700/70 rounded-3xl shadow-soft dark:shadow-softDark p-6 sm:p-8 space-y-4">
-            <h3 class="text-[1.375rem] sm:text-2xl font-semibold text-slate-900 dark:text-slate-100">Nivelación de bases</h3>
-            <p class="text-slate-600 dark:text-slate-300 leading-relaxed">
-              Si sientes que vienes arrastrando vacíos desde hace tiempo, trabajamos desde una base más clara y segura.
-            </p>
-            <ul class="pt-4 border-t border-slate-200/80 dark:border-slate-700/70 space-y-2.5 text-slate-700 dark:text-slate-300 text-sm sm:text-[0.9375rem]">
-              <li class="flex gap-2.5"><svg class="mt-0.5 w-5 h-5 flex-shrink-0 text-terracotta-dark dark:text-terracotta" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M10 18a8 8 0 1 0 0-16 8 8 0 0 0 0 16Zm3.7-9.3a1 1 0 0 0-1.4-1.4L9 10.58 7.7 9.3a1 1 0 0 0-1.4 1.4l2 2a1 1 0 0 0 1.4 0l4-4Z" clip-rule="evenodd"/></svg><span>Escolar y enseñanza media</span></li>
-              <li class="flex gap-2.5"><svg class="mt-0.5 w-5 h-5 flex-shrink-0 text-terracotta-dark dark:text-terracotta" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M10 18a8 8 0 1 0 0-16 8 8 0 0 0 0 16Zm3.7-9.3a1 1 0 0 0-1.4-1.4L9 10.58 7.7 9.3a1 1 0 0 0-1.4 1.4l2 2a1 1 0 0 0 1.4 0l4-4Z" clip-rule="evenodd"/></svg><span>Universitario: álgebra, cálculo, lógica y más</span></li>
-              <li class="flex gap-2.5"><svg class="mt-0.5 w-5 h-5 flex-shrink-0 text-terracotta-dark dark:text-terracotta" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M10 18a8 8 0 1 0 0-16 8 8 0 0 0 0 16Zm3.7-9.3a1 1 0 0 0-1.4-1.4L9 10.58 7.7 9.3a1 1 0 0 0-1.4 1.4l2 2a1 1 0 0 0 1.4 0l4-4Z" clip-rule="evenodd"/></svg><span>Reconstrucción sin frustración</span></li>
-            </ul>
-          </article>
-        </div>
-      </section>
-
-      <section id="material" class="fade-section">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div class="text-center max-w-3xl mx-auto">
-            <span class="inline-block rounded-full text-xs">Material</span>
-            <h2 class="mt-4 text-3xl sm:text-4xl font-semibold text-slate-900 dark:text-slate-100">
-              Material que preparo para mis clases
-            </h2>
-            <p class="mt-5 text-slate-600 dark:text-slate-300 leading-relaxed">
-              No son solo apuntes: buscan explicar con claridad, ordenar ideas y hacer que el proceso se sienta más amable.
-            </p>
-          </div>
-
-          <div class="mt-8" data-material>
-            <div class="seg" role="tablist" aria-label="Nivel"></div>
-            <p class="mat-intro"></p>
-            <div class="mat-desktop">
-              <div class="mat-feature"></div>
-              <ul class="mat-list" aria-label="Otras guías de este nivel"></ul>
-            </div>
-            <div class="snap-row mat-carousel"></div>
+      <!-- ============================================================ -->
+      <!-- Sobre mí                                                       -->
+      <!-- ============================================================ -->
+      <section class="section about" id="sobre-mi" aria-labelledby="sobre-title">
+        <div class="about-grid reveal">
+          <img class="about-avatar" src="assets/portafolio/avatar.webp" alt="Ilustración de Jaime Luckmann" width="480" height="480" loading="lazy" decoding="async" />
+          <div>
+            <h2 id="sobre-title" class="t-h2">Sobre mí</h2>
+            <p class="t-lead about-lead">Soy Ingeniero Civil Matemático de la Universidad de Concepción. He sido ayudante, tutor y docente en educación superior. Hoy hago clases particulares y diseño y programo mis propias aplicaciones.</p>
+            <dl class="facts">
+              <div><dt>Formación</dt><dd>Ingeniería Civil Matemática, Universidad de Concepción</dd></div>
+              <div><dt>Enseñanza</dt><dd>Matemática escolar y universitaria, y física</dd></div>
+              <div><dt>Desarrollo</dt><dd>Python, Django, JavaScript y PostgreSQL</dd></div>
+            </dl>
           </div>
         </div>
       </section>
 
-      <section id="juegos" class="fade-section">
-        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div class="text-center max-w-3xl mx-auto">
-            <span class="inline-block rounded-full text-xs">Juegos para practicar</span>
-            <h2 class="mt-4 text-3xl sm:text-4xl font-semibold text-slate-900 dark:text-slate-100">
-              Juegos que hago para mis alumnos
-            </h2>
-            <p class="mt-5 text-slate-600 dark:text-slate-300 leading-relaxed">
-              En estos juegos nadie te apura. Te puedes demorar todo lo que quieras en contestar, y si te equivocas no pasa nada: la pregunta vuelve a salir hasta que la respondes bien.
-            </p>
+      <!-- ============================================================ -->
+      <!-- Contacto                                                       -->
+      <!-- ============================================================ -->
+      <section class="section contact" id="contacto" aria-labelledby="contacto-title">
+        <div class="contact-card reveal">
+          <h2 id="contacto-title" class="t-h2">Conversemos.</h2>
+          <p class="t-lead">Para un proyecto, una colaboración o clases.</p>
+          <div class="contact-actions">
+            <a class="btn btn-primary" href="mailto:jluckmann.math@gmail.com">Escríbeme un correo</a>
+            <a class="btn btn-secondary" href="https://www.linkedin.com/in/jluckmannc/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            <a class="btn btn-secondary" href="https://wa.me/56958733947" target="_blank" rel="noopener noreferrer">WhatsApp</a>
           </div>
-        </div>
-        <div class="max-w-5xl mx-auto md:px-6 lg:px-8 mt-8">
-          <div class="snap-row stagger">
-            <a href="juegos/tablas-al-vuelo.html" class="tile group">
-              <div class="phone"><img src="assets/img/juegos/tablas-al-vuelo.webp" alt="Pantalla de inicio del juego Tablas al vuelo" loading="lazy" width="560" height="1212" /></div>
-              <h3 class="mt-4 text-lg font-semibold text-slate-900 dark:text-slate-100">Tablas al vuelo</h3>
-              <p class="text-sm text-slate-600 dark:text-slate-400">Tablas de multiplicar del 1 al 10</p>
-            </a>
-            <a href="juegos/carrera-de-perritos.html" class="tile group">
-              <div class="phone"><img src="assets/img/juegos/carrera-de-perritos.webp" alt="Pantalla de inicio del juego Carrera de perritos" loading="lazy" width="560" height="1212" /></div>
-              <h3 class="mt-4 text-lg font-semibold text-slate-900 dark:text-slate-100">Carrera de perritos</h3>
-              <p class="text-sm text-slate-600 dark:text-slate-400">Suma de números positivos y negativos</p>
-            </a>
-            <a href="juegos/la-chocolateria.html" class="tile group">
-              <div class="phone"><img src="assets/img/juegos/la-chocolateria.webp" alt="Pantalla de inicio del juego La Cafetería" loading="lazy" width="560" height="1212" /></div>
-              <h3 class="mt-4 text-lg font-semibold text-slate-900 dark:text-slate-100">La Cafetería</h3>
-              <p class="text-sm text-slate-600 dark:text-slate-400">Fracciones, decimales y mínimo común múltiplo</p>
-            </a>
-          </div>
-        </div>
-        <div class="mt-4 text-center">
-          <a href="juegos.html" class="inline-flex items-center gap-1.5 rounded-full px-5 py-2.5 text-sm font-medium text-slate-700 dark:text-slate-200 bg-white/80 dark:bg-slate-800/70 border border-slate-200/70 dark:border-slate-700/70 hover:bg-white dark:hover:bg-slate-800">Por qué los hice y cómo se juegan <span aria-hidden="true">→</span></a>
-        </div>
-      </section>
-
-      <section id="sobre" class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8 fade-section">
-        <div class="text-center max-w-3xl mx-auto">
-          
-          <h2 class="text-3xl sm:text-4xl font-semibold text-slate-900 dark:text-slate-100">
-            Sobre mí
-          </h2>
-
-          <p class="mt-4 text-xl sm:text-2xl font-medium text-terracotta-dark dark:text-terracotta tracking-tight">
-            “Enseñar desde la comprensión, no desde la presión.”
-          </p>
-
-          <div class="mt-6 space-y-4 text-slate-700 dark:text-slate-300 leading-relaxed text-left sm:text-center">
-
-            <p>
-              Soy Jaime Luckmann, Ingeniero Civil Matemático titulado de la Universidad de Concepción. 
-              He sido ayudante universitario, tutor y docente en educación superior, acompañando a 
-              estudiantes de distintas edades y niveles en su aprendizaje matemático.
-            </p>
-
-            <p>
-              Con el tiempo he visto que muchas dificultades en matemáticas no tienen que ver con falta 
-              de capacidad, sino con experiencias de aprendizaje poco cuidadas, vacíos acumulados o 
-              procesos de enseñanza demasiado rápidos. Por eso mi trabajo busca fortalecer la comprensión 
-              conceptual y, al mismo tiempo, cuidar la experiencia de aprendizaje de cada estudiante.
-            </p>
-
-            <p>
-              He acompañado a estudiantes en asignaturas como álgebra, cálculo, métodos numéricos, lógica 
-              y nivelación de bases. Esta experiencia me ha llevado a desarrollar una forma de enseñar 
-              centrada en la comprensión, la paciencia y la compasión por el proceso de aprender.
-            </p>
-
-          </div>
-        </div>
-      </section>
-
-      <section class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 fade-section">
-        <div class="rounded-[2rem] border border-slate-200/80 dark:border-slate-700/70 bg-white/60 dark:bg-slate-800/40 backdrop-blur-sm p-6 sm:p-8 md:p-10 shadow-soft dark:shadow-softDark">
-          <div class="text-center max-w-2xl mx-auto">
-            <span class="inline-block px-3 py-1 text-xs font-medium rounded-full bg-terracotta/20 text-terracotta-dark dark:bg-terracotta-dark/25 dark:text-terracotta">
-              Cómo funciona el primer contacto
-            </span>
-            <h2 class="mt-4 text-2xl sm:text-3xl font-semibold text-slate-900 dark:text-slate-100">
-              Un primer paso simple y sin presión.
-            </h2>
-          </div>
-
-          <ol class="stagger mt-8 grid gap-3 sm:gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            <li class="grid grid-cols-[auto_1fr] gap-x-4 sm:block rounded-2xl border border-slate-200/70 dark:border-slate-700/70 bg-white dark:bg-slate-800/60 p-4 sm:p-5">
-              <span class="inline-flex w-8 h-8 items-center justify-center rounded-full bg-[#9f6a56] text-white text-sm font-semibold tabular-nums row-span-2" aria-hidden="true">1</span>
-              <p class="sm:mt-3 font-semibold text-slate-900 dark:text-slate-100">Me escribes</p>
-              <p class="mt-1 sm:mt-2 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-                Me cuentas brevemente qué te está costando o en qué necesitas apoyo.
-              </p>
-            </li>
-            <li class="grid grid-cols-[auto_1fr] gap-x-4 sm:block rounded-2xl border border-slate-200/70 dark:border-slate-700/70 bg-white dark:bg-slate-800/60 p-4 sm:p-5">
-              <span class="inline-flex w-8 h-8 items-center justify-center rounded-full bg-[#9f6a56] text-white text-sm font-semibold tabular-nums row-span-2" aria-hidden="true">2</span>
-              <p class="sm:mt-3 font-semibold text-slate-900 dark:text-slate-100">Entiendo tu caso</p>
-              <p class="mt-1 sm:mt-2 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-                Conversamos tu contexto, tus objetivos y el tipo de apoyo que podría servirte mejor.
-              </p>
-            </li>
-            <li class="grid grid-cols-[auto_1fr] gap-x-4 sm:block rounded-2xl border border-slate-200/70 dark:border-slate-700/70 bg-white dark:bg-slate-800/60 p-4 sm:p-5">
-              <span class="inline-flex w-8 h-8 items-center justify-center rounded-full bg-[#9f6a56] text-white text-sm font-semibold tabular-nums row-span-2" aria-hidden="true">3</span>
-              <p class="sm:mt-3 font-semibold text-slate-900 dark:text-slate-100">Lo revisamos juntos</p>
-              <p class="mt-1 sm:mt-2 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-                Vemos si te conviene un apoyo puntual o un acompañamiento más continuo.
-              </p>
-            </li>
-            <li class="grid grid-cols-[auto_1fr] gap-x-4 sm:block rounded-2xl border border-slate-200/70 dark:border-slate-700/70 bg-white dark:bg-slate-800/60 p-4 sm:p-5">
-              <span class="inline-flex w-8 h-8 items-center justify-center rounded-full bg-[#9f6a56] text-white text-sm font-semibold tabular-nums row-span-2" aria-hidden="true">4</span>
-              <p class="sm:mt-3 font-semibold text-slate-900 dark:text-slate-100">Coordinamos</p>
-              <p class="mt-1 sm:mt-2 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-                Acordamos modalidad, horario y la mejor forma de empezar con calma.
-              </p>
-            </li>
-          </ol>
-        </div>
-      </section>
-
-      <section id="faq" class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8 fade-section">
-        <h2 class="text-3xl sm:text-4xl font-semibold text-center text-slate-900 dark:text-slate-100">Preguntas frecuentes</h2>
-
-        <div class="space-y-3">
-          <div class="faq-item border border-slate-200/70 dark:border-slate-700/70 rounded-2xl bg-white/70 dark:bg-slate-800/40 transition-[background-color,box-shadow] duration-300">
-            <button class="faq-question w-full text-left px-5 py-[1.1rem] flex justify-between items-center gap-4">
-              <span class="font-medium text-slate-800 dark:text-slate-100">¿Cuánto dura cada clase?</span>
-              <svg class="w-5 h-5 text-slate-500 dark:text-slate-400 transition-transform duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
-            </button>
-            <div class="faq-answer grid grid-rows-[0fr] opacity-0 px-5 transition-all duration-500 ease-[cubic-bezier(0.32,0.72,0,1)]">
-              <div class="overflow-hidden"><div class="pb-4 text-slate-600 dark:text-slate-400 leading-7">Generalmente 1 hora. A veces, si lo considero necesario para cerrar bien una idea, me quedo un poquito más sin problema.</div></div>
-            </div>
-          </div>
-
-          <div class="faq-item border border-slate-200/70 dark:border-slate-700/70 rounded-2xl bg-white/70 dark:bg-slate-800/40 transition-[background-color,box-shadow] duration-300">
-            <button class="faq-question w-full text-left px-5 py-[1.1rem] flex justify-between items-center gap-4">
-              <span class="font-medium text-slate-800 dark:text-slate-100">¿Trabajas con alumnos universitarios?</span>
-              <svg class="w-5 h-5 text-slate-500 dark:text-slate-400 transition-transform duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
-            </button>
-            <div class="faq-answer grid grid-rows-[0fr] opacity-0 px-5 transition-all duration-500 ease-[cubic-bezier(0.32,0.72,0,1)]">
-              <div class="overflow-hidden"><div class="pb-4 text-slate-600 dark:text-slate-400 leading-7">Claro que sí. He acompañado a muchos estudiantes en asignaturas como álgebra, cálculo, métodos, lógica y otras áreas más aplicadas. También hago clases de física.</div></div>
-            </div>
-          </div>
-
-          <div class="faq-item border border-slate-200/70 dark:border-slate-700/70 rounded-2xl bg-white/70 dark:bg-slate-800/40 transition-[background-color,box-shadow] duration-300">
-            <button class="faq-question w-full text-left px-5 py-[1.1rem] flex justify-between items-center gap-4">
-              <span class="font-medium text-slate-800 dark:text-slate-100">¿Necesito ser bueno en matemáticas para tomar clases?</span>
-              <svg class="w-5 h-5 text-slate-500 dark:text-slate-400 transition-transform duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
-            </button>
-            <div class="faq-answer grid grid-rows-[0fr] opacity-0 px-5 transition-all duration-500 ease-[cubic-bezier(0.32,0.72,0,1)]">
-              <div class="overflow-hidden"><div class="pb-4 text-slate-600 dark:text-slate-400 leading-7">No. De hecho, muchos estudiantes llegan convencidos de que “no son buenos para matemáticas”. Parte importante de mi trabajo es reconstruir esa relación con la materia desde la comprensión y la calma.</div></div>
-            </div>
-          </div>
-
-          <div class="faq-item border border-slate-200/70 dark:border-slate-700/70 rounded-2xl bg-white/70 dark:bg-slate-800/40 transition-[background-color,box-shadow] duration-300">
-            <button class="faq-question w-full text-left px-5 py-[1.1rem] flex justify-between items-center gap-4">
-              <span class="font-medium text-slate-800 dark:text-slate-100">¿Qué pasa si solo necesito una clase suelta?</span>
-              <svg class="w-5 h-5 text-slate-500 dark:text-slate-400 transition-transform duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
-            </button>
-            <div class="faq-answer grid grid-rows-[0fr] opacity-0 px-5 transition-all duration-500 ease-[cubic-bezier(0.32,0.72,0,1)]">
-              <div class="overflow-hidden"><div class="pb-4 text-slate-600 dark:text-slate-400 leading-7">No hay ningún problema. Aunque mi enfoque principal es el acompañamiento sostenido, también hago clases puntuales.</div></div>
-            </div>
-          </div>
-
-          <div class="faq-item border border-slate-200/70 dark:border-slate-700/70 rounded-2xl bg-white/70 dark:bg-slate-800/40 transition-[background-color,box-shadow] duration-300">
-            <button class="faq-question w-full text-left px-5 py-[1.1rem] flex justify-between items-center gap-4">
-              <span class="font-medium text-slate-800 dark:text-slate-100">¿Cómo se coordinan horarios?</span>
-              <svg class="w-5 h-5 text-slate-500 dark:text-slate-400 transition-transform duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
-            </button>
-            <div class="faq-answer grid grid-rows-[0fr] opacity-0 px-5 transition-all duration-500 ease-[cubic-bezier(0.32,0.72,0,1)]">
-              <div class="overflow-hidden"><div class="pb-4 text-slate-600 dark:text-slate-400 leading-7">Muy simple: me escribes por WhatsApp y acordamos un horario en conjunto según tu disponibilidad.</div></div>
-            </div>
-          </div>
-
-          <div class="faq-item border border-slate-200/70 dark:border-slate-700/70 rounded-2xl bg-white/70 dark:bg-slate-800/40 transition-[background-color,box-shadow] duration-300">
-            <button class="faq-question w-full text-left px-5 py-[1.1rem] flex justify-between items-center gap-4">
-              <span class="font-medium text-slate-800 dark:text-slate-100">¿Qué herramientas utilizas en clase?</span>
-              <svg class="w-5 h-5 text-slate-500 dark:text-slate-400 transition-transform duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
-            </button>
-            <div class="faq-answer grid grid-rows-[0fr] opacity-0 px-5 transition-all duration-500 ease-[cubic-bezier(0.32,0.72,0,1)]">
-              <div class="overflow-hidden"><div class="pb-4 text-slate-600 dark:text-slate-400 leading-7">Utilizo Miro para clases online, además de material personalizado y distintos recursos digitales. Hago clases tanto online como presenciales.</div></div>
-            </div>
-          </div>
-
-          <div class="faq-item border border-slate-200/70 dark:border-slate-700/70 rounded-2xl bg-white/70 dark:bg-slate-800/40 transition-[background-color,box-shadow] duration-300">
-            <button class="faq-question w-full text-left px-5 py-[1.1rem] flex justify-between items-center gap-4">
-              <span class="font-medium text-slate-800 dark:text-slate-100">¿Cómo se paga?</span>
-              <svg class="w-5 h-5 text-slate-500 dark:text-slate-400 transition-transform duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
-            </button>
-            <div class="faq-answer grid grid-rows-[0fr] opacity-0 px-5 transition-all duration-500 ease-[cubic-bezier(0.32,0.72,0,1)]">
-              <div class="overflow-hidden"><div class="pb-4 text-slate-600 dark:text-slate-400 leading-7">Vía transferencia a mi cuenta Mercado Pago. Si tomas un plan mensual, puedes pagar durante las primeras dos semanas.</div></div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section id="contacto" class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 fade-section pb-24">
-        <div class="relative overflow-hidden rounded-[2rem] bg-white dark:bg-slate-800/70 border border-slate-200/70 dark:border-slate-700/70 shadow-soft dark:shadow-softDark px-6 py-10 sm:px-12 sm:py-14 text-center">
-          <div class="absolute -top-40 left-1/2 -translate-x-1/2 w-[28rem] h-[28rem] rounded-full bg-terracotta/20 dark:bg-terracotta-dark/20 blur-3xl pointer-events-none" aria-hidden="true"></div>
-          <div class="relative space-y-5">
-            <h2 class="text-3xl sm:text-4xl font-semibold text-slate-900 dark:text-slate-100">Conversemos</h2>
-            <p class="text-slate-700 dark:text-slate-300 max-w-2xl mx-auto leading-relaxed sm:text-lg">
-              Si sientes que las matemáticas se te han hecho pesadas, frustrantes o confusas, no tienes que enfrentarlo solo. Podemos trabajarlo paso a paso, con claridad y calma.
-            </p>
-            <p class="text-slate-500 dark:text-slate-400 max-w-2xl mx-auto leading-relaxed">
-              Escríbeme y conversemos brevemente sobre tu situación para encontrar la mejor forma de ayudarte.
-            </p>
-            <div class="pt-3 flex flex-col sm:flex-row justify-center items-center gap-3">
-              <a
-                href="https://wa.me/56958733947"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="btn-primary inline-flex items-center justify-center gap-2 w-full sm:w-auto px-7 py-3.5 rounded-full text-white font-semibold"
-                ><svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.66 15l-1.3 4.76 4.88-1.28A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.18-1.14l-.3-.18-2.9.76.78-2.83-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.14c-.25-.12-1.46-.72-1.69-.8-.22-.09-.39-.13-.55.12-.16.25-.63.8-.78.96-.14.17-.29.19-.53.07a6.7 6.7 0 0 1-3.32-2.9c-.25-.43.25-.4.71-1.33.08-.16.04-.3-.02-.42-.06-.12-.55-1.33-.76-1.82-.2-.48-.4-.41-.55-.42h-.47a.9.9 0 0 0-.65.3 2.74 2.74 0 0 0-.86 2.04 4.76 4.76 0 0 0 1 2.53 10.9 10.9 0 0 0 4.18 3.69c1.55.67 2.16.73 2.94.61.47-.07 1.46-.6 1.66-1.17.2-.58.2-1.07.15-1.17-.06-.1-.22-.17-.47-.29Z"/></svg>Escríbeme por WhatsApp</a
-              >
-              <a
-                href="mailto:jluckmann.math@gmail.com"
-                class="inline-flex items-center justify-center w-full sm:w-auto px-7 py-3.5 rounded-full bg-slate-100 dark:bg-slate-700/60 text-slate-800 dark:text-slate-100 font-medium hover:bg-slate-200 dark:hover:bg-slate-700"
-                >Enviar correo</a
-              >
-            </div>
-            <a
-              href="https://www.instagram.com/matematica.sin.miedo"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="inline-flex items-center gap-2 text-sm font-medium text-terracotta-dark dark:text-terracotta hover:underline underline-offset-4"
-              ><svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd" aria-hidden="true"><path d="M12 2.2c3.2 0 3.6 0 4.8.07 3.25.15 4.77 1.69 4.92 4.92.06 1.27.07 1.65.07 4.85s0 3.58-.07 4.85c-.15 3.23-1.66 4.77-4.92 4.92-1.27.06-1.64.07-4.8.07s-3.58 0-4.85-.07c-3.26-.15-4.77-1.7-4.92-4.92C2.17 15.58 2.16 15.2 2.16 12s0-3.58.07-4.85C2.38 3.92 3.9 2.38 7.15 2.23 8.42 2.17 8.8 2.16 12 2.16ZM12 0C8.74 0 8.33 0 7.05.07 2.7.27.27 2.69.07 7.05 0 8.33 0 8.74 0 12s0 3.67.07 4.95c.2 4.36 2.62 6.78 6.98 6.98C8.33 24 8.74 24 12 24s3.67 0 4.95-.07c4.35-.2 6.78-2.62 6.98-6.98.06-1.28.07-1.69.07-4.95s0-3.67-.07-4.95c-.2-4.35-2.62-6.78-6.98-6.98C15.67 0 15.26 0 12 0Zm0 5.84a6.16 6.16 0 1 0 0 12.32 6.16 6.16 0 0 0 0-12.32ZM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8Zm6.4-11.85a1.44 1.44 0 1 0 0 2.88 1.44 1.44 0 0 0 0-2.88Z"/></svg>También puedes escribirme por Instagram: @matematica.sin.miedo</a
-            >
-          </div>
+          <p class="contact-mail">jluckmann.math@gmail.com</p>
         </div>
       </section>
     </main>
 
-    <footer class="py-6 text-center text-sm text-slate-500 dark:text-slate-400 bg-slate-200 dark:bg-slate-800">
-      <p class="px-4 leading-6">
-        © <span id="year"></span> Jaime Luckmann
-        <span class="hidden sm:inline"> · </span>
-        <span class="block sm:inline">Talcahuano, Chile</span>
-        <span class="hidden sm:inline"> · </span>
-        <span class="block sm:inline">Diseñado y desarrollado con ♥ por Jaime Luckmann</span>
-      </p>
-      <a
-        href="https://www.instagram.com/matematica.sin.miedo"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="press mt-3 inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-200/60 dark:hover:bg-slate-800"
-      >
-        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd" aria-hidden="true"><path d="M12 2.2c3.2 0 3.6 0 4.8.07 3.25.15 4.77 1.69 4.92 4.92.06 1.27.07 1.65.07 4.85s0 3.58-.07 4.85c-.15 3.23-1.66 4.77-4.92 4.92-1.27.06-1.64.07-4.8.07s-3.58 0-4.85-.07c-3.26-.15-4.77-1.7-4.92-4.92C2.17 15.58 2.16 15.2 2.16 12s0-3.58.07-4.85C2.38 3.92 3.9 2.38 7.15 2.23 8.42 2.17 8.8 2.16 12 2.16ZM12 0C8.74 0 8.33 0 7.05.07 2.7.27.27 2.69.07 7.05 0 8.33 0 8.74 0 12s0 3.67.07 4.95c.2 4.36 2.62 6.78 6.98 6.98C8.33 24 8.74 24 12 24s3.67 0 4.95-.07c4.35-.2 6.78-2.62 6.98-6.98.06-1.28.07-1.69.07-4.95s0-3.67-.07-4.95c-.2-4.35-2.62-6.78-6.98-6.98C15.67 0 15.26 0 12 0Zm0 5.84a6.16 6.16 0 1 0 0 12.32 6.16 6.16 0 0 0 0-12.32ZM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8Zm6.4-11.85a1.44 1.44 0 1 0 0 2.88 1.44 1.44 0 0 0 0-2.88Z"/></svg>
-        @matematica.sin.miedo
-      </a>
+    <footer class="footer">
+      <p>© <span id="year">2026</span> Jaime Luckmann · Talcahuano, Chile</p>
     </footer>
 
-    <a
-      id="float-cta"
-      href="https://wa.me/56958733947"
-      target="_blank"
-      rel="noopener noreferrer"
-      class="float-cta"
-    >
-      <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.66 15l-1.3 4.76 4.88-1.28A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.18-1.14l-.3-.18-2.9.76.78-2.83-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.14c-.25-.12-1.46-.72-1.69-.8-.22-.09-.39-.13-.55.12-.16.25-.63.8-.78.96-.14.17-.29.19-.53.07a6.7 6.7 0 0 1-3.32-2.9c-.25-.43.25-.4.71-1.33.08-.16.04-.3-.02-.42-.06-.12-.55-1.33-.76-1.82-.2-.48-.4-.41-.55-.42h-.47a.9.9 0 0 0-.65.3 2.74 2.74 0 0 0-.86 2.04 4.76 4.76 0 0 0 1 2.53 10.9 10.9 0 0 0 4.18 3.69c1.55.67 2.16.73 2.94.61.47-.07 1.46-.6 1.66-1.17.2-.58.2-1.07.15-1.17-.06-.1-.22-.17-.47-.29Z"/></svg>
-      Escríbeme por WhatsApp
-    </a>
-
-    <script src="assets/js/main.js"></script>
-    <script src="assets/js/material.js"></script>
-    <script>
-      document.getElementById('year').textContent = new Date().getFullYear();
-
-      // El aviso de cupos dice siempre el mes en curso
-      const hoy = new Date();
-      const meses = ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'];
-      document.getElementById('cupos').textContent =
-        meses[hoy.getMonth()] + ' ' + hoy.getFullYear() + ' · Quedan algunos cupos';
-    </script>
+    <script src="assets/js/portafolio.js" defer></script>
   </body>
 </html>

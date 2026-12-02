@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024" role="img" aria-labelledby="title desc">
+  <title id="title">Ícono de aplicación Wurlitzer</title>
+  <desc id="desc">Fondo negro sala e isotipo cobre, sin esquinas dibujadas para permitir máscaras del sistema.</desc>
+  <metadata>Wurlitzer Brand Kit 2.0.1 · 2026-09-02 · Geometría aprobada</metadata>
+  
+  <rect width="1024" height="1024" fill="#090909"/>
+  <g transform="translate(152 140) scale(6)"><g transform="translate(0 7.5)">
+    <path d="M24 95V39C24 21.879 39.67 10 60 10C80.33 10 96 21.879 96 39V95" fill="none" stroke="#B86A4F" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M53.5 10H66.5A4.5 4.5 0 0 1 71 14.5A4.5 4.5 0 0 1 66.5 19H53.5A4.5 4.5 0 0 1 49 14.5A4.5 4.5 0 0 1 53.5 10Z" fill="#B86A4F"/>
+    <path d="M33 40L47.5 84L60 57L72.5 84L87 40" fill="none" stroke="#B86A4F" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </g></g>
+</svg>
