@@ -1,5 +1,6 @@
 /* Portafolio · Jaime Luckmann
    - Barra: borde al bajar, sección activa y menú en el celular.
+   - «Copiar enlace»: copia la dirección directa de cada caso.
    - Aparición suave de las secciones.
    - Galerías: el desplazamiento nativo manda (dedo, trackpad, teclado). Con el
      mouse se puede arrastrar: sigue 1:1, al soltar proyecta la inercia, elige la
@@ -10,6 +11,11 @@
   "use strict";
 
   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+  function onMedia(mq, fn) {
+    if (mq.addEventListener) mq.addEventListener("change", fn);
+    else if (mq.addListener) mq.addListener(fn);
+  }
 
   var year = document.getElementById("year");
   if (year) year.textContent = new Date().getFullYear();
@@ -48,14 +54,50 @@
   document.addEventListener("pointerdown", function (e) {
     if (!sheet.hidden && !nav.contains(e.target) && !sheet.contains(e.target)) setMenu(false);
   });
-  window.matchMedia("(min-width: 40.0625rem)").addEventListener("change", function (e) {
+  // Si el foco sale del menú (por ejemplo con Tab), se cierra
+  sheet.addEventListener("focusout", function (e) {
+    if (e.relatedTarget && !sheet.contains(e.relatedTarget) && e.relatedTarget !== menuBtn) setMenu(false);
+  });
+  onMedia(window.matchMedia("(min-width: 40.0625rem)"), function (e) {
     if (e.matches) setMenu(false);
   });
 
-  // Sección activa en la barra
-  var navLinks = Array.prototype.slice.call(nav.querySelectorAll("[data-section]"));
+  // Sin un tema guardado, el sitio sigue al sistema también si cambia en vivo
+  onMedia(window.matchMedia("(prefers-color-scheme: dark)"), function (e) {
+    var stored = null;
+    try {
+      stored = localStorage.getItem("theme");
+    } catch (err) {}
+    if (!stored) document.documentElement.classList.toggle("dark", e.matches);
+  });
+
+  // Sobre un escenario oscuro, la barra también se oscurece
+  var darkStages = document.querySelectorAll('[data-tone="dark"]');
+  if ("IntersectionObserver" in window && darkStages.length) {
+    var under = new Set();
+    var toneObserver = new IntersectionObserver(
+      function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) under.add(entry.target);
+          else under.delete(entry.target);
+        });
+        nav.classList.toggle("is-on-dark", under.size > 0);
+      },
+      { rootMargin: "0px 0px -94% 0px" }
+    );
+    darkStages.forEach(function (el) {
+      toneObserver.observe(el);
+    });
+  }
+
+  // Sección activa en la barra. Un enlace puede cubrir varias secciones
+  // (data-section="proyectos mas-proyectos").
+  var navLinks = Array.prototype.slice.call(document.querySelectorAll("a[data-section]"));
   if ("IntersectionObserver" in window && navLinks.length) {
     var visible = {};
+    var idsOf = function (a) {
+      return a.dataset.section.split(/\s+/);
+    };
     var sectionObserver = new IntersectionObserver(
       function (entries) {
         entries.forEach(function (entry) {
@@ -63,7 +105,7 @@
         });
         var current = null;
         navLinks.forEach(function (a) {
-          if (visible[a.dataset.section]) current = a.dataset.section;
+          if (idsOf(a).some(function (id) { return visible[id]; })) current = a.dataset.section;
         });
         navLinks.forEach(function (a) {
           if (a.dataset.section === current) a.setAttribute("aria-current", "true");
@@ -72,11 +114,81 @@
       },
       { rootMargin: "-45% 0px -50% 0px" }
     );
+    var observed = {};
     navLinks.forEach(function (a) {
-      var section = document.getElementById(a.dataset.section);
-      if (section) sectionObserver.observe(section);
+      idsOf(a).forEach(function (id) {
+        var section = document.getElementById(id);
+        if (section && !observed[id]) {
+          observed[id] = true;
+          sectionObserver.observe(section);
+        }
+      });
     });
   }
+
+  /* ------------------------------------------------------------------ */
+  /* Copiar el enlace directo de un caso                                 */
+  /* ------------------------------------------------------------------ */
+
+  // Copia la dirección publicada (la canónica), lista para mandarla según la vacante
+  var canonical = document.querySelector('link[rel="canonical"]');
+  var base = canonical ? canonical.href.split("#")[0] : location.href.split("#")[0];
+  var shareStatus = document.createElement("p");
+  shareStatus.className = "visually-hidden";
+  shareStatus.setAttribute("aria-live", "polite");
+  document.body.appendChild(shareStatus);
+
+  // El método clásico: sirve donde el portapapeles moderno no está o se niega
+  var copyLegacy = function (text) {
+    var area = document.createElement("textarea");
+    area.value = text;
+    area.setAttribute("readonly", "");
+    area.style.position = "fixed";
+    area.style.opacity = "0";
+    document.body.appendChild(area);
+    area.select();
+    var ok = false;
+    try {
+      ok = document.execCommand("copy");
+    } catch (err) {}
+    document.body.removeChild(area);
+    return ok ? Promise.resolve() : Promise.reject();
+  };
+  var copyText = function (text) {
+    if (navigator.clipboard && window.isSecureContext) {
+      return navigator.clipboard.writeText(text).catch(function () {
+        return copyLegacy(text);
+      });
+    }
+    return copyLegacy(text);
+  };
+
+  document.addEventListener("click", function (e) {
+    var btn = e.target.closest && e.target.closest("[data-share]");
+    if (!btn) return;
+    var url = base + "#" + btn.getAttribute("data-share");
+    var label = btn.querySelector(".case-share-label");
+    var settle = function (text, copied) {
+      btn.classList.toggle("is-copied", copied);
+      if (label) label.textContent = text;
+      shareStatus.textContent = copied ? "Enlace copiado: " + url : text;
+      clearTimeout(btn._shareTimer);
+      btn._shareTimer = setTimeout(function () {
+        btn.classList.remove("is-copied");
+        if (label) label.textContent = "Copiar enlace";
+      }, 2400);
+    };
+    copyText(url).then(
+      function () {
+        settle("Enlace copiado", true);
+      },
+      function () {
+        // Sin portapapeles: el enlace queda al menos en la barra de direcciones
+        history.replaceState(null, "", "#" + btn.getAttribute("data-share"));
+        settle("Copia la dirección", false);
+      }
+    );
+  });
 
   /* ------------------------------------------------------------------ */
   /* Aparición al bajar                                                  */
@@ -84,6 +196,8 @@
 
   var reveals = document.querySelectorAll(".reveal");
   if ("IntersectionObserver" in window) {
+    // Recién aquí se ocultan: sin script, o si algo falla antes, todo queda visible
+    document.documentElement.classList.add("reveal-ready");
     var revealObserver = new IntersectionObserver(
       function (entries) {
         entries.forEach(function (entry) {
@@ -119,7 +233,8 @@
     this.onUpdate = opts.onUpdate;
     this.onDone = opts.onDone;
     this.last = 0;
-    this.raf = requestAnimationFrame(this.step.bind(this));
+    this.frame = this.step.bind(this);
+    this.raf = requestAnimationFrame(this.frame);
   }
   Spring.prototype.step = function (now) {
     var dt = this.last ? Math.min((now - this.last) / 1000, 1 / 30) : 1 / 60;
@@ -140,7 +255,7 @@
       return;
     }
     this.onUpdate(this.x);
-    this.raf = requestAnimationFrame(this.step.bind(this));
+    this.raf = requestAnimationFrame(this.frame);
   };
   Spring.prototype.stop = function () {
     if (this.raf) cancelAnimationFrame(this.raf);
@@ -237,9 +352,6 @@
         self.updateControls();
       }).observe(this.track);
     }
-    window.addEventListener("load", function () {
-      self.updateControls();
-    });
     this.updateControls();
   }
 
@@ -282,8 +394,8 @@
     var x = this.track.scrollLeft;
     if (max > 4) this.root.setAttribute("data-overflow", "");
     else this.root.removeAttribute("data-overflow");
-    this.prevBtn.disabled = x <= 2;
-    this.nextBtn.disabled = x >= max - 2;
+    this.prevBtn.setAttribute("aria-disabled", String(x <= 2));
+    this.nextBtn.setAttribute("aria-disabled", String(x >= max - 2));
   };
 
   Gallery.prototype.stopScroll = function () {
@@ -327,6 +439,8 @@
   };
 
   Gallery.prototype.step = function (dir) {
+    var btn = dir > 0 ? this.nextBtn : this.prevBtn;
+    if (btn.getAttribute("aria-disabled") === "true") return;
     var base = this.scrollSpring && this.scrollSpring.raf ? this.scrollSpring.to : this.track.scrollLeft;
     var points = this.snapPoints();
     var target = base;
@@ -350,6 +464,7 @@
 
   Gallery.prototype.onDown = function (e) {
     if (e.pointerType !== "mouse" || e.button !== 0 || this.max() <= 4) return;
+    e.preventDefault();
     // Tomar en pleno vuelo: se detiene donde está, sin saltos
     var grabbedMoving = !!(this.scrollSpring && this.scrollSpring.raf);
     this.stopScroll();
@@ -372,6 +487,8 @@
       this.track.setPointerCapture(e.pointerId);
     } catch (err) {}
     this.root.classList.add("is-dragging");
+    var sel = window.getSelection && window.getSelection();
+    if (sel && sel.removeAllRanges) sel.removeAllRanges();
   };
 
   Gallery.prototype.onMove = function (e) {
@@ -440,4 +557,211 @@
   Array.prototype.forEach.call(document.querySelectorAll("[data-gallery]"), function (root) {
     new Gallery(root);
   });
+
+  /* ------------------------------------------------------------------ */
+  /* Demos jugables (los juegos de verdad, dentro del celular)           */
+  /* ------------------------------------------------------------------ */
+
+  // El iframe mide lo que un celular (375 px de ancho) y se escala al ancho
+  // de la pantalla. Se carga recién cuando la demo se acerca a la vista.
+  var demos = document.querySelectorAll("[data-demo]");
+  if (demos.length) {
+    var fit = function (demo) {
+      var w = demo.clientWidth;
+      if (w) demo.style.setProperty("--demo-k", String(w / 375));
+    };
+    var load = function (demo) {
+      var frame = demo.querySelector("iframe");
+      if (!frame || frame.src) return;
+      frame.addEventListener("load", function () {
+        demo.classList.add("is-ready");
+      });
+      frame.src = frame.getAttribute("data-src");
+    };
+    var ro =
+      "ResizeObserver" in window
+        ? new ResizeObserver(function (entries) {
+            entries.forEach(function (en) {
+              fit(en.target);
+            });
+          })
+        : null;
+    var io =
+      "IntersectionObserver" in window
+        ? new IntersectionObserver(
+            function (entries) {
+              entries.forEach(function (en) {
+                if (!en.isIntersecting) return;
+                io.unobserve(en.target);
+                load(en.target);
+              });
+            },
+            { rootMargin: "600px" }
+          )
+        : null;
+    Array.prototype.forEach.call(demos, function (demo) {
+      fit(demo);
+      if (ro) ro.observe(demo);
+      if (io) io.observe(demo);
+      else load(demo);
+    });
+  }
+
+  /* ------------------------------------------------------------------ */
+  /* Videos                                                               */
+  /* ------------------------------------------------------------------ */
+
+  // El reproductor nace del póster que se tocó y vuelve a él al cerrar. Todo
+  // el recorrido es un solo resorte (0 = en el póster, 1000 = abierto): si se
+  // cierra mientras se abre, da la vuelta desde donde está, con su velocidad.
+  var film = document.getElementById("film");
+  if (film && typeof film.showModal === "function") {
+    var root = document.documentElement;
+    var frame = film.querySelector(".film-frame");
+    var video = film.querySelector("video");
+    var scrim = film.querySelector(".film-scrim");
+    var closeBtn = film.querySelector(".film-close");
+    var trigger = null;
+    var spring = null;
+    var progress = 0;
+    var closing = false;
+    var geo = null;
+
+    // El póster de donde nace el video: el del propio botón o, si el botón no
+    // tiene (por ejemplo «Ver el video» junto al resumen), el de la galería
+    // indicado en data-film-origin, siempre que esté a la vista.
+    var posterOf = function (btn) {
+      if (!btn) return null;
+      var poster = btn.querySelector(".film-poster");
+      if (!poster && btn.getAttribute("data-film-origin")) {
+        var origin = document.getElementById(btn.getAttribute("data-film-origin"));
+        poster = origin && origin.querySelector(".film-poster");
+        if (poster) {
+          var r = poster.getBoundingClientRect();
+          if (!r.width || r.bottom < 0 || r.top > window.innerHeight || r.right < 0 || r.left > window.innerWidth) poster = null;
+        }
+      }
+      return poster;
+    };
+
+    // Cómo llevar el marco abierto hasta el póster: traslado, escala y radio
+    var measure = function () {
+      var finalRadius = parseFloat(getComputedStyle(frame).borderTopLeftRadius) || 0;
+      var poster = posterOf(trigger);
+      if (reduceMotion.matches) return { dx: 0, dy: 0, s: 1, r0: finalRadius, r1: finalRadius };
+      // Sin póster a la vista, el video crece apenas desde su lugar final
+      if (!poster) return { dx: 0, dy: 24, s: 0.9, r0: finalRadius, r1: finalRadius };
+      var saved = frame.style.transform;
+      frame.style.transform = "none";
+      var b = frame.getBoundingClientRect();
+      frame.style.transform = saved;
+      var a = poster.getBoundingClientRect();
+      var s = a.width / b.width;
+      var posterRadius = parseFloat(getComputedStyle(poster).borderTopLeftRadius) || 0;
+      return {
+        dx: a.left + a.width / 2 - (b.left + b.width / 2),
+        dy: a.top + a.height / 2 - (b.top + b.height / 2),
+        s: s,
+        r0: posterRadius / s,
+        r1: finalRadius,
+      };
+    };
+
+    var render = function (p) {
+      progress = p;
+      var t = p / 1000;
+      var u = 1 - t;
+      frame.style.transform =
+        "translate(" + geo.dx * u + "px," + geo.dy * u + "px) scale(" + (geo.s + (1 - geo.s) * t) + ")";
+      frame.style.borderRadius = geo.r0 + (geo.r1 - geo.r0) * t + "px";
+      // El marco aparece enseguida; el fondo acompaña todo el recorrido
+      frame.style.opacity = clamp(t * 5, 0, 1);
+      scrim.style.opacity = clamp(t, 0, 1);
+      closeBtn.style.opacity = clamp((t - 0.5) * 2, 0, 1);
+    };
+
+    var animate = function (to, done) {
+      var v = spring ? spring.v : 0;
+      if (spring) spring.stop();
+      spring = new Spring({
+        from: progress,
+        to: to,
+        velocity: v,
+        response: reduceMotion.matches ? 0.3 : 0.42,
+        damping: 1,
+        onUpdate: render,
+        onDone: function () {
+          spring = null;
+          if (done) done();
+        },
+      });
+    };
+
+    var reset = function () {
+      if (spring) spring.stop();
+      spring = null;
+      closing = false;
+      progress = 0;
+      video.pause();
+      root.classList.remove("film-open");
+      frame.removeAttribute("style");
+      scrim.removeAttribute("style");
+      closeBtn.removeAttribute("style");
+    };
+
+    var open = function (btn) {
+      if (film.open) return;
+      closing = false;
+      trigger = btn;
+      var src = btn.getAttribute("data-film");
+      if (video.getAttribute("src") !== src) {
+        video.setAttribute("poster", btn.getAttribute("data-poster"));
+        video.setAttribute("src", src);
+      }
+      film.setAttribute("aria-label", btn.getAttribute("data-title") || "Video");
+      root.classList.add("film-open");
+      film.showModal();
+      closeBtn.focus();
+      geo = measure();
+      render(0);
+      animate(1000);
+      // Suena porque el gesto de la persona lo pidió
+      var playing = video.play();
+      if (playing && playing.catch) playing.catch(function () {});
+    };
+
+    var close = function () {
+      if (!film.open || closing) return;
+      closing = true;
+      video.pause();
+      geo = measure();
+      animate(0, finish);
+    };
+
+    // Al terminar: ordenar, cerrar y devolver el foco al póster
+    var finish = function () {
+      reset();
+      if (film.open) film.close();
+      if (trigger) trigger.focus({ preventScroll: true });
+    };
+
+    document.addEventListener("click", function (e) {
+      var btn = e.target.closest && e.target.closest("[data-film]");
+      if (btn) open(btn);
+    });
+    closeBtn.addEventListener("click", close);
+    // Tocar fuera del video cierra; tocar el video no
+    film.addEventListener("click", function (e) {
+      if (!frame.contains(e.target) && !closeBtn.contains(e.target)) close();
+    });
+    film.addEventListener("cancel", function (e) {
+      e.preventDefault();
+      close();
+    });
+    // Por si el navegador lo cierra por su cuenta (por ejemplo, Escape dos veces)
+    film.addEventListener("close", function () {
+      if (film.open || !root.classList.contains("film-open")) return;
+      finish();
+    });
+  }
 })();
