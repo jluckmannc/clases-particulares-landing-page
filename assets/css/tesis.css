@@ -1,0 +1,1497 @@
+/* Tesis: el simulador de los ensayos, los resultados de los 12 conjuntos, el
+   método y dónde se usa. Mismo lenguaje que el gráfico de la portada: panel
+   neutro con borde fino, Vesilind en bermellón, Michaels y Bolger en gris,
+   las mediciones en tinta y el sólido de la columna en bermellón, más intenso
+   donde está más concentrado. Los números van en Geist Mono. Sirve en tema
+   oscuro y claro, porque todo sale de las variables del sitio. */
+
+.tz {
+  --m-ves: var(--accent);
+  --m-mb: var(--ink-3);
+  --ease: cubic-bezier(0.32, 0.72, 0, 1);
+  padding-bottom: 0;
+}
+
+/* Cada bloque abre como las secciones de la ficha: línea fina, título a la
+   izquierda y el texto a la derecha; el gráfico ocupa todo el ancho. */
+.tz-block {
+  padding-block: clamp(2.25rem, 5vw, 3.75rem);
+  border-top: 1px solid var(--hair);
+  scroll-margin-top: calc(var(--nav-h, 3.5rem) + 0.5rem);
+}
+.tz-head {
+  display: grid;
+  gap: 1rem clamp(2rem, 5vw, 4rem);
+  margin-bottom: clamp(1.5rem, 3.5vw, 2.5rem);
+}
+.tz-head .t-body {
+  font-size: 1.0625rem;
+}
+@media (min-width: 60rem) {
+  .tz-head {
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    align-items: start;
+  }
+}
+.tz-panel {
+  margin: 0;
+  padding: clamp(1rem, 2.6vw, 1.75rem);
+  border-radius: 0.75rem;
+  background: var(--surface);
+  box-shadow: 0 0 0 1px var(--hair);
+}
+
+/* Etiquetas de procedencia: «Tesis» lleno, «Página» solo con borde */
+.src {
+  display: inline-block;
+  padding: 0.12rem 0.45rem;
+  border-radius: 0.3rem;
+  font-family: var(--mono);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+.src--thesis {
+  background: var(--hair-2);
+  box-shadow: inset 0 0 0 1px var(--hair);
+  color: var(--ink);
+}
+.src--page {
+  box-shadow: inset 0 0 0 1px var(--hair);
+  color: var(--ink-2);
+}
+
+/* --------------------------------------------------------------------------
+   Simulador
+   -------------------------------------------------------------------------- */
+
+.sim {
+  margin: 0;
+}
+.sim-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+  padding-bottom: clamp(1rem, 2.4vw, 1.5rem);
+  margin-bottom: clamp(1rem, 2.4vw, 1.5rem);
+  border-bottom: 1px solid var(--hair);
+}
+.sim-control {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  min-width: 0;
+}
+.sim-label {
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--ink-3);
+}
+
+/* Control segmentado: una pieza elevada se desliza bajo la opción elegida */
+.seg {
+  position: relative;
+  display: inline-flex;
+  max-width: 100%;
+  padding: 3px;
+  border-radius: 999px;
+  background: var(--hair-2);
+  box-shadow: inset 0 0 0 1px var(--hair-2);
+  isolation: isolate;
+}
+.seg-thumb {
+  position: absolute;
+  z-index: -1;
+  top: 3px;
+  left: 0;
+  bottom: 3px;
+  width: 0;
+  border-radius: 999px;
+  background: var(--elev);
+  box-shadow: 0 0 0 1px var(--hair), 0 1px 3px rgba(0, 0, 0, 0.28);
+  opacity: 0;
+}
+.seg.is-ready .seg-thumb {
+  opacity: 1;
+  transition: transform 0.5s var(--ease), width 0.5s var(--ease);
+}
+.seg.is-snap .seg-thumb {
+  transition: none;
+}
+.seg button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  min-height: 2.25rem;
+  padding: 0 1rem;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink-2);
+  font: 550 0.9375rem/1 var(--sans);
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color 0.2s ease, transform 0.35s var(--spring);
+  -webkit-tap-highlight-color: transparent;
+}
+.sim-concs button {
+  min-width: 3.4rem;
+  padding: 0 0.8rem;
+  font-family: var(--mono);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+.seg button:hover,
+.seg button[aria-checked="true"] {
+  color: var(--ink);
+}
+/* Si la pieza aún no está (o el script falló), la opción se marca con un fondo */
+.seg:not(.is-ready) button[aria-checked="true"] {
+  background: var(--elev);
+  box-shadow: 0 0 0 1px var(--hair);
+}
+.seg button:active {
+  transform: scale(0.96);
+  transition-duration: 0.08s;
+}
+
+.sim-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(15rem, 17rem);
+  gap: clamp(1.25rem, 3vw, 2.5rem);
+  align-items: start;
+}
+.sim-main {
+  min-width: 0;
+}
+
+/* Gráfico, con la letra y los colores del de la portada */
+.sim-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  font-family: var(--sans);
+  touch-action: pan-y;
+  cursor: ew-resize;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.sim-plot {
+  animation: sim-in 0.4s ease both;
+}
+@keyframes sim-in {
+  from {
+    opacity: 0;
+  }
+}
+.sim-grid {
+  stroke: var(--hair);
+  stroke-width: 1;
+}
+.sim-tick {
+  fill: var(--ink-3);
+  font-family: var(--mono);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.sim-axis-title {
+  fill: var(--ink-3);
+  font-size: 12.5px;
+}
+.sim-key {
+  fill: var(--ink-2);
+  font-size: 12.5px;
+}
+.sim-key-dot {
+  fill: var(--ink);
+}
+.sim-key-ves,
+.sim-key-mb {
+  stroke-linecap: round;
+}
+.sim-key-ves {
+  stroke: var(--m-ves);
+  stroke-width: 2.4;
+}
+.sim-key-mb {
+  stroke: var(--m-mb);
+  stroke-width: 1.8;
+}
+.sim-clock {
+  fill: var(--ink);
+  font-family: var(--mono);
+  font-size: 12.5px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+.sim-svg.is-compact .sim-tick,
+.sim-svg.is-compact .sim-clock {
+  font-size: 14px;
+}
+.sim-svg.is-compact .sim-axis-title,
+.sim-svg.is-compact .sim-key {
+  font-size: 14.5px;
+}
+.sim-col-label {
+  fill: var(--ink-2);
+}
+
+/* Zona lineal: el tramo donde la tesis mide el error */
+.sim-zone {
+  fill: var(--ink);
+  fill-opacity: 0.04;
+}
+.sim-zone-edge {
+  stroke: var(--ink-3);
+  stroke-opacity: 0.5;
+  stroke-width: 1;
+  stroke-dasharray: 2 4;
+}
+.sim-zone-label {
+  fill: var(--ink-3);
+  font-family: var(--mono);
+  font-size: 11px;
+}
+.sim-svg.is-compact .sim-zone-label {
+  font-size: 13px;
+}
+
+/* La columna: vidrio fino, agua clarificada casi transparente y el sólido en
+   bermellón, con la opacidad según la concentración (la pone tesis.js) */
+.sim-col-glass {
+  fill: none;
+  stroke: var(--ink-3);
+  stroke-opacity: 0.55;
+  stroke-width: 1.2;
+}
+.sim-col-water {
+  fill: var(--ink);
+  fill-opacity: 0.06;
+}
+.sim-col-grad stop {
+  stop-color: var(--accent);
+}
+.sim-iface {
+  stroke: var(--mine, var(--accent));
+  stroke-width: 2;
+}
+.sim-obs-tick {
+  fill: var(--ink);
+  stroke: var(--surface);
+  stroke-width: 2;
+}
+.sim-link {
+  stroke: var(--ink-3);
+  stroke-opacity: 0.6;
+  stroke-width: 1;
+  stroke-dasharray: 2 4;
+}
+.sim-cursor {
+  stroke: var(--ink);
+  stroke-opacity: 0.22;
+  stroke-width: 1;
+}
+
+.sim-model {
+  fill: none;
+  stroke-width: 1.8;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  opacity: 0.5;
+  transition: opacity 0.3s ease, stroke-width 0.3s ease;
+}
+.sim-model--ves {
+  stroke: var(--m-ves);
+}
+.sim-model--mb {
+  stroke: var(--m-mb);
+}
+.sim-model.is-active {
+  opacity: 1;
+  stroke-width: 2.4;
+}
+/* Las mediciones: llenas hasta el instante que se muestra, tenues después */
+.sim-pts circle {
+  fill: var(--ink);
+}
+.sim-pts--ghost circle {
+  fill-opacity: 0.16;
+}
+.sim-marker {
+  stroke: var(--surface);
+  stroke-width: 2;
+  opacity: 0.55;
+  transition: opacity 0.3s ease;
+}
+.sim-marker--ves {
+  fill: var(--m-ves);
+}
+.sim-marker--mb {
+  fill: var(--m-mb);
+}
+.sim-marker.is-active {
+  opacity: 1;
+}
+.sim-obs-marker {
+  fill: var(--ink);
+  stroke: var(--surface);
+  stroke-width: 2;
+}
+
+/* Línea de tiempo bajo el gráfico, alineada con su eje (tesis.js pone
+   --x0 y --x1 según el ancho del gráfico) */
+.sim-bar {
+  display: grid;
+  grid-template-columns: var(--x0, 20%) minmax(0, 1fr) var(--x1, 2%);
+  align-items: center;
+  margin-top: 0.5rem;
+}
+.sim-play {
+  justify-self: center;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 0;
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--paper);
+  cursor: pointer;
+  transition: transform 0.35s var(--spring), opacity 0.2s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.sim-play:active {
+  transform: scale(0.92);
+  transition-duration: 0.08s;
+}
+@media (hover: hover) {
+  .sim-play:hover {
+    transform: scale(1.05);
+  }
+}
+.sim-play svg {
+  width: 1rem;
+  height: 1rem;
+  fill: currentColor;
+}
+.sim-play .i-play {
+  margin-left: 2px;
+}
+.sim-play .i-pause,
+.sim-play.is-playing .i-play {
+  display: none;
+}
+.sim-play.is-playing .i-pause {
+  display: block;
+}
+
+.sim-range {
+  --p: 0%;
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 2.75rem;
+  margin: 0;
+  background: transparent;
+  cursor: pointer;
+}
+.sim-range::-webkit-slider-runnable-track {
+  height: 3px;
+  border-radius: 3px;
+  background: linear-gradient(to right, var(--ink) var(--p), var(--hair) var(--p));
+}
+.sim-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 18px;
+  height: 18px;
+  margin-top: -7.5px;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.12), 0 2px 6px rgba(0, 0, 0, 0.4);
+  transition: transform 0.3s var(--spring);
+}
+.sim-range:active::-webkit-slider-thumb {
+  transform: scale(1.2);
+}
+.sim-range::-moz-range-track {
+  height: 3px;
+  border-radius: 3px;
+  background: var(--hair);
+}
+.sim-range::-moz-range-progress {
+  height: 3px;
+  border-radius: 3px;
+  background: var(--ink);
+}
+.sim-range::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border: 0;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.12), 0 2px 6px rgba(0, 0, 0, 0.4);
+}
+
+/* Errores de la tesis para el ensayo elegido. Cada fila es también el
+   botón que elige qué modelo muestra la columna. */
+.sim-result {
+  padding-left: clamp(1.25rem, 2.4vw, 2rem);
+  border-left: 1px solid var(--hair);
+}
+.sim-result-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.3rem 0.5rem;
+  font-size: 0.875rem;
+  font-weight: 550;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+.sim-result-sub {
+  margin-top: 0.2rem;
+  font-size: 0.8125rem;
+  color: var(--ink-3);
+}
+.sim-rows {
+  display: grid;
+  gap: 0.4rem;
+  margin: 1rem -0.75rem 0;
+}
+.sim-row {
+  display: block;
+  width: 100%;
+  padding: 0.75rem 0.75rem 0.85rem;
+  border: 0;
+  border-radius: 0.6rem;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.25s ease, box-shadow 0.25s ease, transform 0.35s var(--spring);
+  -webkit-tap-highlight-color: transparent;
+}
+.sim-row[aria-checked="true"] {
+  background: var(--elev);
+  box-shadow: 0 0 0 1px var(--hair);
+}
+@media (hover: hover) {
+  .sim-row[aria-checked="false"]:hover {
+    background: var(--hair-2);
+  }
+}
+.sim-row:active {
+  transform: scale(0.98);
+  transition-duration: 0.08s;
+}
+.sim-name {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.9375rem;
+  font-weight: 550;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+.key {
+  flex-shrink: 0;
+  width: 1rem;
+  height: 0;
+  border-top: 2.4px solid var(--m-ves);
+  border-radius: 2px;
+}
+.key--mb {
+  border-top-width: 1.8px;
+  border-color: var(--m-mb);
+}
+/* «Menor error» aparece en la fila ganadora */
+.sim-best {
+  margin-left: auto;
+  padding: 0.2rem 0.5rem;
+  border-radius: 999px;
+  box-shadow: inset 0 0 0 1px var(--hair);
+  color: var(--ink-2);
+  font-size: 0.6875rem;
+  font-weight: 550;
+  letter-spacing: 0;
+  white-space: nowrap;
+  transition: opacity 0.25s ease, transform 0.45s var(--spring), visibility 0s;
+}
+.sim-row[data-row="ves"] .sim-best {
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 55%, transparent);
+  color: var(--ink);
+}
+.sim-row:not(.is-best) .sim-best {
+  opacity: 0;
+  transform: scale(0.8);
+  visibility: hidden;
+  transition: opacity 0.2s ease, transform 0.2s ease, visibility 0s 0.2s;
+}
+.sim-num {
+  display: block;
+  margin-top: 0.35rem;
+  color: var(--ink-3);
+  font-variant-numeric: tabular-nums;
+  transition: color 0.3s ease;
+}
+.sim-row.is-best .sim-num {
+  color: var(--ink);
+}
+.sim-val {
+  font-size: clamp(2rem, 3.4vw, 2.5rem);
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  line-height: 1.05;
+}
+.sim-unit {
+  margin-left: 0.2rem;
+  font-size: 0.9375rem;
+  font-weight: 500;
+}
+.sim-track {
+  display: block;
+  margin-top: 0.6rem;
+  height: 4px;
+  border-radius: 999px;
+  background: var(--hair-2);
+  overflow: hidden;
+}
+.sim-fill {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  transform-origin: left center;
+  transform: scaleX(0);
+  transition: transform 0.6s var(--ease);
+}
+.sim-row[data-row="ves"] .sim-fill {
+  background: var(--m-ves);
+}
+.sim-row[data-row="mb"] .sim-fill {
+  background: var(--m-mb);
+}
+.sim-row:not(.is-best) .sim-fill {
+  opacity: 0.45;
+}
+.sim-hint {
+  margin-top: 0.6rem;
+  font-size: 0.75rem;
+  color: var(--ink-3);
+}
+.sim-set {
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--hair);
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+.sim-verdict {
+  margin-top: 0.5rem;
+  font-family: var(--serif);
+  font-size: 1.3125rem;
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+.sim-note {
+  margin-top: 1.25rem;
+  font-size: 0.875rem;
+  color: var(--ink-2);
+}
+.sim-source {
+  max-width: 48rem;
+  margin-top: 0.9rem;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  color: var(--ink-2);
+  text-wrap: pretty;
+}
+
+/* De dónde viene cada dato */
+.provenance {
+  display: grid;
+  gap: 0.75rem clamp(1.5rem, 4vw, 3rem);
+  margin-top: 1.25rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--hair-2);
+}
+@media (min-width: 48rem) {
+  .provenance {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.provenance li {
+  display: grid;
+  grid-template-columns: 3.6rem minmax(0, 1fr);
+  gap: 0.75rem;
+  align-items: start;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--ink-3);
+  text-wrap: pretty;
+}
+.provenance .src {
+  justify-self: start;
+  margin-top: 0.1rem;
+}
+.provenance b {
+  color: var(--ink-2);
+  font-weight: 550;
+}
+
+/* --------------------------------------------------------------------------
+   Resultados: dos puntos por conjunto, uno por modelo, sobre el mismo eje
+   -------------------------------------------------------------------------- */
+
+.res-chart {
+  position: relative;
+}
+.res-legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1.25rem;
+  padding-bottom: 1rem;
+  margin-bottom: 0.5rem;
+  border-bottom: 1px solid var(--hair);
+  font-size: 0.875rem;
+  color: var(--ink-2);
+}
+.res-legend > span:not(.src) {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.res-legend .src {
+  margin-left: auto;
+}
+.dot {
+  display: inline-block;
+  flex-shrink: 0;
+  width: 0.7rem;
+  height: 0.7rem;
+  border-radius: 50%;
+}
+.dot--ves {
+  background: var(--m-ves);
+}
+.dot--mb {
+  background: var(--m-mb);
+}
+.res-group {
+  margin-top: 1.35rem;
+  padding: 0 0.5rem 0.4rem;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--ink-3);
+}
+.res-plot > .res-group:first-child {
+  margin-top: 0.75rem;
+}
+.res-row,
+.res-axis {
+  display: grid;
+  grid-template-columns: minmax(10rem, 15rem) minmax(0, 1fr);
+  align-items: center;
+  gap: 1.25rem;
+}
+.res-row {
+  min-height: 2.25rem;
+  border-radius: 0.5rem;
+  transition: background-color 0.2s ease;
+}
+.res-row.is-hover {
+  background: var(--hair-2);
+}
+.res-label {
+  padding-left: 0.5rem;
+  font-size: 0.9375rem;
+  line-height: 1.3;
+  color: var(--ink-2);
+}
+.res-row.is-mine .res-label {
+  color: var(--ink);
+  font-weight: 550;
+}
+.res-label em {
+  font-style: normal;
+  color: var(--accent);
+}
+.res-track {
+  position: relative;
+  height: 2.25rem;
+  margin-right: 1rem;
+  /* Grilla fina cada 5 % */
+  background-image: linear-gradient(to right, var(--hair) 1px, transparent 1px);
+  background-size: 25% 100%;
+  background-position: -0.5px 0;
+}
+.res-span {
+  position: absolute;
+  top: 50%;
+  height: 2px;
+  margin-top: -1px;
+  border-radius: 2px;
+  background: var(--ink-3);
+  opacity: 0.45;
+  transform-origin: left center;
+}
+.res-dot {
+  position: absolute;
+  top: 50%;
+  width: 11px;
+  height: 11px;
+  margin: -5.5px 0 0 -5.5px;
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px var(--surface);
+}
+.res-dot--ves {
+  z-index: 1;
+  background: var(--m-ves);
+}
+.res-dot--mb {
+  background: var(--m-mb);
+}
+.res-axis .res-track {
+  height: 1.75rem;
+  background: none;
+}
+.res-tick {
+  position: absolute;
+  top: 0.5rem;
+  transform: translateX(-50%);
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-3);
+  white-space: nowrap;
+}
+/* Al aparecer, los puntos llegan desde cero y la línea entre ellos se dibuja */
+.res-chart.is-armed:not(.is-in) .res-dot {
+  left: 0 !important;
+  opacity: 0;
+}
+.res-chart.is-armed:not(.is-in) .res-span {
+  transform: scaleX(0);
+}
+.res-chart.is-in .res-dot {
+  transition: left 0.9s var(--ease) var(--d, 0s), opacity 0.25s ease var(--d, 0s);
+}
+.res-chart.is-in .res-span {
+  transition: transform 0.6s var(--ease) calc(var(--d, 0s) + 0.45s);
+}
+.res-tip {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 0.6rem 0.75rem;
+  border-radius: 0.6rem;
+  background: var(--elev);
+  box-shadow: 0 0 0 1px var(--hair), 0 12px 30px -12px rgba(0, 0, 0, 0.6);
+  font-size: 0.8125rem;
+  line-height: 1.35;
+  color: var(--ink);
+  pointer-events: none;
+  white-space: nowrap;
+}
+.res-tip[hidden] {
+  display: none;
+}
+.res-tip strong {
+  font-weight: 550;
+}
+.res-tip span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: var(--ink-2);
+  font-variant-numeric: tabular-nums;
+}
+.res-tip b {
+  margin-left: auto;
+  padding-left: 0.75rem;
+  color: var(--ink);
+  font-family: var(--mono);
+  font-weight: 500;
+}
+
+/* --------------------------------------------------------------------------
+   Método: cuatro etapas
+   -------------------------------------------------------------------------- */
+
+.pipeline {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem clamp(1.25rem, 3vw, 2.25rem);
+  margin-top: 2rem;
+  counter-reset: none;
+}
+.pipeline li {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--hair);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  color: var(--ink-2);
+  text-wrap: pretty;
+}
+.pipeline-n {
+  margin-bottom: 0.35rem;
+  color: var(--accent);
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+.pipeline strong {
+  font-size: 1rem;
+  font-weight: 550;
+  letter-spacing: -0.012em;
+  color: var(--ink);
+}
+
+/* --------------------------------------------------------------------------
+   Por qué importa: minería, el tanque, aguas servidas
+   -------------------------------------------------------------------------- */
+
+.ctx > .ctx-grid,
+.case-sec > .tesis-foot,
+.ctx > .tesis-foot {
+  grid-column: 1 / -1;
+}
+.ctx-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: clamp(1rem, 2.4vw, 1.75rem);
+  align-items: stretch;
+  margin-top: clamp(1rem, 3vw, 2rem);
+}
+.ctx-card {
+  display: flex;
+  flex-direction: column;
+  padding: clamp(1.25rem, 2.6vw, 1.75rem);
+  border-radius: 0.75rem;
+  background: var(--surface);
+  box-shadow: 0 0 0 1px var(--hair);
+}
+.ctx-label {
+  margin: 0;
+  font-size: 0.9375rem;
+  font-weight: 550;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+.ctx-figure {
+  margin-top: 1.25rem;
+  font-family: var(--serif);
+  font-size: clamp(3rem, 5.4vw, 4rem);
+  font-optical-sizing: auto;
+  font-weight: 500;
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+}
+.ctx-unit {
+  font-family: var(--sans);
+  font-size: 0.34em;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: var(--ink-2);
+}
+.ctx-figure-cap {
+  margin-top: 0.75rem;
+  font-size: 0.9375rem;
+  line-height: 1.45;
+  color: var(--ink-2);
+  text-wrap: pretty;
+}
+.ctx-text {
+  margin-top: auto;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--hair);
+  margin-block-start: 1.25rem;
+  font-size: 1rem;
+  line-height: 1.55;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  text-wrap: pretty;
+}
+/* El tanque va primero en la página; en pantallas anchas queda al medio de
+   las dos tarjetas, que se acomodan solas a los lados */
+.ctx-cards {
+  display: contents;
+}
+.ctx-tank {
+  grid-column: 2;
+  grid-row: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  margin: 0;
+  padding: clamp(1rem, 2vw, 1.5rem) 0;
+}
+.ctx-tank svg {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.ctx-tank figcaption {
+  margin-top: 1.1rem;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  text-align: center;
+  color: var(--ink-2);
+  text-wrap: balance;
+}
+.ctx-tank em {
+  font-style: normal;
+  color: var(--ink);
+  font-weight: 550;
+}
+.tank-water {
+  fill: var(--ink);
+  fill-opacity: 0.06;
+}
+.ctx-tank stop {
+  stop-color: var(--accent);
+}
+.tank-level {
+  stroke: var(--accent);
+  stroke-width: 1.6;
+}
+.tank-wall {
+  fill: none;
+  stroke: var(--ink-3);
+  stroke-width: 1.6;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.tank-feedwell {
+  fill: var(--paper);
+  stroke: var(--ink-3);
+  stroke-width: 1.4;
+}
+.tank-arrow {
+  fill: none;
+  stroke: var(--ink-2);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.tank-arrow--solid {
+  stroke: var(--accent);
+}
+.tank-label {
+  fill: var(--ink);
+  font-family: var(--sans);
+  font-size: 12.5px;
+  font-weight: 500;
+}
+.tank-label--soft {
+  fill: var(--ink-3);
+}
+
+.tesis-foot {
+  max-width: 50rem;
+  margin-top: clamp(1.5rem, 3vw, 2.25rem);
+  font-size: 0.8125rem;
+  line-height: 1.6;
+  color: var(--ink-3);
+}
+.tesis-foot a {
+  color: var(--ink-2);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-decoration-color: color-mix(in srgb, var(--accent) 55%, transparent);
+  text-underline-offset: 3px;
+  transition: text-decoration-color 0.2s ease, color 0.2s ease;
+}
+.tesis-foot a:hover {
+  color: var(--ink);
+  text-decoration-color: var(--accent);
+}
+
+/* --------------------------------------------------------------------------
+   Anchos
+   -------------------------------------------------------------------------- */
+
+@media (max-width: 64rem) {
+  .ctx-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+  .ctx-tank {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    width: 100%;
+    max-width: 30rem;
+    margin: 0 auto;
+  }
+}
+@media (max-width: 60rem) {
+  .sim-body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .sim-result {
+    padding: 1.25rem 0 0;
+    border-left: 0;
+    border-top: 1px solid var(--hair);
+  }
+  /* Los dos modelos lado a lado */
+  .sim-rows {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin-inline: 0;
+  }
+}
+@media (max-width: 40rem) {
+  .ctx-grid,
+  .pipeline {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ctx-tank {
+    grid-row: auto;
+  }
+  .res-row,
+  .res-axis {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+  .res-row {
+    padding-top: 0.4rem;
+  }
+  .res-axis .res-label {
+    display: none;
+  }
+  .res-track {
+    margin-inline: 0.5rem;
+  }
+  .sim-top {
+    gap: 0.9rem;
+  }
+  .sim-control,
+  .seg {
+    width: 100%;
+  }
+  .seg button {
+    flex: 1 1 0;
+    min-width: 0;
+    padding: 0 0.5rem;
+  }
+  /* En el celular, una fila por modelo: nombre y cifra en la misma línea */
+  .sim-rows {
+    grid-template-columns: minmax(0, 1fr);
+    margin-inline: -0.5rem;
+  }
+  .sim-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    column-gap: 0.75rem;
+    padding: 0.65rem 0.5rem 0.75rem;
+  }
+  .sim-name {
+    gap: 0.45rem;
+  }
+  .sim-best {
+    margin-left: 0.15rem;
+  }
+  .sim-num {
+    margin-top: 0;
+  }
+  .sim-val {
+    font-size: 1.625rem;
+  }
+  .sim-track {
+    grid-column: 1 / -1;
+    margin-top: 0.5rem;
+  }
+}
+@media (pointer: coarse) {
+  .seg button {
+    min-height: 2.75rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sim-plot {
+    animation: none;
+  }
+  .seg.is-ready .seg-thumb,
+  .sim-fill,
+  .sim-best,
+  .res-chart.is-in .res-dot,
+  .res-chart.is-in .res-span {
+    transition: none;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Los modelos: la función de flujo, Vesilind y Michaels y Bolger, y cómo se
+   ajustan. Las fórmulas van en MathML.
+   -------------------------------------------------------------------------- */
+
+.eqs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin-top: 1.75rem;
+}
+.eq {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 1rem 1.125rem 1.125rem;
+  border-radius: 0.75rem;
+  background: var(--surface);
+  box-shadow: 0 0 0 1px var(--hair);
+  min-width: 0;
+}
+.eq--main {
+  grid-column: 1 / -1;
+}
+.eqs--fit .eq {
+  grid-column: 1 / -1;
+}
+.eq-name {
+  color: var(--ink-3);
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+.eq-name span {
+  opacity: 0.75;
+}
+/* La fórmula, centrada en el alto que sobra: así las dos tarjetas de los
+   modelos quedan parejas aunque una fórmula sea más alta que la otra */
+.eq-f {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  min-height: 4.75rem;
+  padding: 0.75rem 0 0.25rem;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+.eq--main .eq-f {
+  min-height: 0;
+}
+.eq math {
+  font-family: "Cambria Math", "STIX Two Math", "Latin Modern Math", math;
+  color: var(--ink);
+}
+.eq-f math {
+  margin: 0;
+  font-size: 1.3rem;
+}
+.eq--main .eq-f math {
+  font-size: 1.45rem;
+}
+/* Las restricciones, en la misma letra de las fórmulas, abajo y separadas */
+.eq-cond {
+  margin-top: 0.75rem;
+  padding-top: 0.625rem;
+  border-top: 1px solid var(--hair);
+  text-align: center;
+}
+.eq-cond math {
+  color: var(--ink-2);
+  font-size: 1rem;
+}
+.eq-params {
+  display: grid;
+  gap: 0.25rem;
+  margin-top: 1.5rem;
+}
+.eq-params div {
+  display: grid;
+  grid-template-columns: 3.25rem minmax(0, 1fr);
+  gap: 1rem;
+  padding: 0.75rem 0;
+  border-top: 1px solid var(--hair);
+}
+.eq-params dt {
+  color: var(--accent);
+  font-family: var(--serif);
+  font-size: 1.125rem;
+  line-height: 1.3;
+}
+.eq-params dd {
+  color: var(--ink-2);
+  font-size: 0.9375rem;
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+.eq-sub {
+  margin-top: 2.25rem;
+  margin-bottom: 0.75rem;
+  color: var(--ink);
+  font-size: 1.0625rem;
+  font-weight: 550;
+  letter-spacing: -0.012em;
+}
+.eq-after {
+  margin-top: 1.5rem;
+}
+#modelos var {
+  font-family: var(--serif);
+  font-style: italic;
+}
+@media (max-width: 40rem) {
+  .eqs {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .eq-f math {
+    font-size: 1.1rem;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Celular: la misma página, menos alta. Cada bloque se compacta sin quitar
+   contenido: los resultados ponen el nombre y los puntos en una línea, las
+   etapas del método y las fórmulas se aprietan, y las dos tarjetas de «Dónde
+   se usa» se deslizan de lado bajo el tanque. El escritorio no cambia.
+   -------------------------------------------------------------------------- */
+
+@media (max-width: 40rem) {
+  /* Menos aire entre secciones */
+  .case-sec,
+  .tz-block {
+    padding-block: 1.75rem 2rem;
+  }
+  .case-sec {
+    gap: 0.75rem;
+  }
+  .tz-head {
+    gap: 0.6rem;
+    margin-bottom: 1.25rem;
+  }
+
+  /* Cabecera: los dos botones en una fila; el peso del PDF se omite */
+  .case-actions {
+    gap: 0.5rem;
+  }
+  .case-actions .btn {
+    flex: 1 1 auto;
+    padding-inline: 0.85rem;
+  }
+  .btn-size {
+    display: none;
+  }
+  .brief > div {
+    padding: 0.75rem 0;
+  }
+
+  /* Simulador: controles y veredicto más juntos */
+  .tz-panel {
+    padding: 1rem;
+  }
+  .sim-top {
+    gap: 0.75rem;
+    padding-bottom: 1rem;
+    margin-bottom: 0.75rem;
+  }
+  .sim-control {
+    gap: 0.4rem;
+  }
+  .sim-result {
+    padding-top: 1rem;
+  }
+  .sim-rows {
+    margin-top: 0.75rem;
+    gap: 0.25rem;
+  }
+  .sim-hint {
+    margin-top: 0.4rem;
+  }
+  .sim-set {
+    margin-top: 0.75rem;
+    padding-top: 0.75rem;
+  }
+  .sim-verdict {
+    font-size: 1.1875rem;
+  }
+
+  /* Resultados: el nombre a la izquierda y los puntos a la derecha, en la
+     misma línea, como en el escritorio */
+  .res-legend {
+    padding-bottom: 0.75rem;
+  }
+  .res-group {
+    margin-top: 1rem;
+    padding: 0 0 0.25rem;
+    font-size: 0.75rem;
+  }
+  .res-row,
+  .res-axis {
+    grid-template-columns: minmax(0, 7.25rem) minmax(0, 1fr);
+    gap: 0.75rem;
+  }
+  .res-row {
+    min-height: 2.25rem;
+    padding: 0.2rem 0;
+  }
+  .res-label {
+    padding-left: 0;
+    font-size: 0.8125rem;
+    line-height: 1.25;
+  }
+  .res-label em {
+    display: block;
+  }
+  .res-track {
+    height: 1.75rem;
+    margin: 0 0.6rem 0 0;
+  }
+  .res-axis .res-label {
+    display: block;
+  }
+  .res-axis .res-track {
+    height: 1.5rem;
+  }
+  .res-tick {
+    top: 0.35rem;
+    font-size: 0.6875rem;
+  }
+
+  /* Método: el número al costado de cada etapa */
+  .pipeline {
+    gap: 0;
+    margin-top: 1.25rem;
+  }
+  .pipeline li {
+    display: grid;
+    grid-template-columns: 1.75rem minmax(0, 1fr);
+    column-gap: 0.4rem;
+    row-gap: 0.15rem;
+    padding: 0.8rem 0;
+  }
+  .pipeline li > :not(.pipeline-n) {
+    grid-column: 2;
+  }
+  .pipeline-n {
+    grid-row: 1 / span 2;
+    margin: 0;
+    padding-top: 0.2rem;
+  }
+
+  /* Los modelos: las restricciones van en la línea del nombre */
+  .eqs {
+    gap: 0.5rem;
+    margin-top: 1.25rem;
+  }
+  .eq {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas: "name cond" "f f";
+    align-items: center;
+    column-gap: 0.75rem;
+    padding: 0.8rem 1rem 0.9rem;
+  }
+  .eq-name {
+    grid-area: name;
+  }
+  .eq-f {
+    grid-area: f;
+    min-height: 0;
+    padding: 0.6rem 0 0;
+  }
+  .eq-cond {
+    grid-area: cond;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+  .eq-cond math {
+    font-size: 0.9375rem;
+  }
+  .eq-params {
+    margin-top: 1rem;
+  }
+  .eq-params div {
+    grid-template-columns: 2.5rem minmax(0, 1fr);
+    gap: 0.75rem;
+    padding: 0.6rem 0;
+  }
+  .eq-params dd {
+    font-size: 0.875rem;
+    line-height: 1.5;
+  }
+  .eq-after {
+    margin-top: 1rem;
+  }
+
+  /* Por qué importa: el tanque arriba y las dos tarjetas se deslizan de lado;
+     se asoma la siguiente para que se note que hay más */
+  .ctx-grid {
+    gap: 1rem;
+    margin-top: 0.25rem;
+  }
+  .ctx-tank {
+    padding: 0.25rem 0 0;
+  }
+  .ctx-tank figcaption {
+    margin-top: 0.85rem;
+    font-size: 0.875rem;
+  }
+  .ctx-cards {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: min(84%, 19rem);
+    gap: 0.75rem;
+    margin-inline: calc(var(--gutter) * -1);
+    padding: 0.25rem var(--gutter);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--gutter);
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .ctx-cards::-webkit-scrollbar {
+    display: none;
+  }
+  .ctx-card {
+    scroll-snap-align: start;
+    padding: 1.1rem 1.1rem 1.25rem;
+  }
+  .ctx-figure {
+    margin-top: 0.85rem;
+    font-size: 2.75rem;
+  }
+  .ctx-figure-cap {
+    margin-top: 0.5rem;
+    font-size: 0.875rem;
+  }
+  .ctx-text {
+    padding-top: 1rem;
+    margin-block-start: 1rem;
+    font-size: 0.9375rem;
+  }
+  .tesis-foot {
+    margin-top: 1.25rem;
+  }
+}
+
+/* Celulares angostos: las siete concentraciones del relave caben sin
+   toparse */
+@media (max-width: 23rem) {
+  .sim-concs button {
+    padding: 0 0.15rem;
+    font-size: 0.75rem;
+  }
+}

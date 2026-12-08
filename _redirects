@@ -1,0 +1,23 @@
+# Enlaces cortos a cada proyecto (para el CV o una postulación).
+# Los enlaces antiguos con ancla (/#tesis, /#wurlitzer…) los redirige un script en index.html,
+# porque el servidor no ve lo que va después del #.
+/wurlitzer        /proyectos/wurlitzer.html             301
+/paz-moreno       /proyectos/paz-moreno.html            301
+/tesis            /proyectos/tesis.html                 301
+/simulacion       /proyectos/tesis.html#simulacion      301
+/cuentas-claras   https://cuentasclaras-x8u4.onrender.com/  301
+
+# La ficha de Cuentas Claras se retiró: su dirección antigua lleva a la app
+/proyectos/cuentas-claras.html  https://cuentasclaras-x8u4.onrender.com/  301!
+/proyectos/cuentas-claras       https://cuentasclaras-x8u4.onrender.com/  301!
+/symo             /proyectos/symo.html                  301
+/juegos-de-matematica  /proyectos/juegos-de-matematica.html  301
+/proyectos        /#proyectos                           301
+/proyectos/       /#proyectos                           301
+
+# Archivos de trabajo que no deben quedar públicos
+/.claude/*                   /404.html  404!
+/desktop.ini                 /404.html  404!
+/assets/portafolio/og.html   /404.html  404!
+/proyectos/_plantilla.html   /404.html  404!
+/proyectos/_plantilla        /404.html  404!

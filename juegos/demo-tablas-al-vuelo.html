@@ -1,0 +1,1446 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a1330">
+<title>Demo · Tablas al vuelo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* =====================================================================
+   TABLAS AL VUELO  ·  tablas de multiplicar con cartas
+   Un solo archivo. Sin dependencias. Sin reloj.
+
+   Se saca una carta del mazo, se dice cuanto da, y:
+   - si esta bien, la carta pasa a la pila de las listas;
+   - si esta mal, se revuelve en lo que queda del mazo y vuelve a salir.
+
+   Dos formas de jugar:
+   - Solo: escribe el resultado y el juego revisa. Sirve para practicar
+     con el celular en cualquier momento, sin nadie al lado.
+   - Con profe: lo dice en voz alta y el profe marca bien o mal.
+   ===================================================================== */
+
+:root{
+  --fuente: "Fredoka", "Trebuchet MS", "Segoe UI", system-ui, sans-serif;
+  --noche1:#0a1330; --noche2:#142a5c; --noche3:#0d4f5e;
+  --tinta:#1d2440; --papel:#fffdf6;
+  --oro:#ffd43b; --coral:#ff6b6b; --menta:#38d9a9; --cielo:#74c0fc;
+  --bien:#12b886; --mal:#fa5252;
+  --vidrio:rgba(255,255,255,.08); --vidrio-borde:rgba(255,255,255,.16);
+}
+*{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+html{height:100%; background:var(--noche1)}
+body{margin:0; min-height:100%; font-family:var(--fuente); color:#fff; overflow-x:hidden}
+/* el fondo va en una capa fija: en iPhone background-attachment:fixed no funciona */
+body::before{
+  content:""; position:fixed; inset:0; z-index:-1; pointer-events:none;
+  background:
+    radial-gradient(70vmax 45vmax at 50% 42%, rgba(56,217,169,.13), transparent 70%),
+    radial-gradient(55vmax 38vmax at -5% -5%, rgba(255,107,107,.22), transparent 60%),
+    radial-gradient(55vmax 38vmax at 105% 0%, rgba(255,212,59,.13), transparent 60%),
+    linear-gradient(165deg, var(--noche1), var(--noche2) 55%, var(--noche3));
+}
+button{font-family:inherit; touch-action:manipulation; cursor:pointer; -webkit-user-select:none; user-select:none}
+button:focus{outline:none}
+button:focus-visible{outline:3px solid var(--oro); outline-offset:3px}
+.oculto{display:none !important}
+
+/* simbolos flotando de fondo */
+.fondo{position:fixed; inset:0; pointer-events:none; z-index:0; overflow:hidden}
+.fondo span{position:absolute; bottom:-70px; font-weight:700; color:#fff; opacity:.07; animation:flota linear infinite}
+@keyframes flota{from{transform:translateY(0) rotate(0)} to{transform:translateY(-130vh) rotate(300deg)}}
+
+.app{
+  position:relative; z-index:1; max-width:560px; margin:0 auto;
+  min-height:100vh; min-height:100dvh; display:flex; flex-direction:column;
+  padding:max(12px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right))
+          max(12px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+}
+.pantalla{display:none}
+.pantalla.activa{display:flex; flex-direction:column; flex:1; animation:entra .4s cubic-bezier(.2,.8,.3,1)}
+@keyframes entra{from{opacity:0; transform:translateY(14px)} to{opacity:1; transform:none}}
+
+/* ---------- tipografia ---------- */
+h1{font-size:clamp(36px, 10vw, 54px); margin:4px 0 0; line-height:1; letter-spacing:-.5px; font-weight:700}
+h2{font-size:clamp(26px, 7vw, 36px); margin:6px 0 4px; font-weight:700; line-height:1.1}
+h3{font-size:15px; font-weight:600; margin:18px 0 10px; color:rgba(255,255,255,.85); letter-spacing:.02em}
+.brillo{
+  background:linear-gradient(100deg,#fff 20%,var(--oro) 45%,var(--coral) 70%,#fff 92%);
+  -webkit-background-clip:text; background-clip:text; color:transparent;
+  background-size:220% auto; animation:barrido 6s linear infinite;
+  filter:drop-shadow(0 3px 10px rgba(0,0,0,.35));
+}
+@keyframes barrido{to{background-position:220% center}}
+.lead{color:rgba(255,255,255,.74); font-size:15.5px; margin:10px auto 16px; max-width:400px; line-height:1.4}
+
+/* ---------- botones generales ---------- */
+.ico{
+  flex:none; width:42px; height:42px; border-radius:14px; padding:0;
+  border:1px solid var(--vidrio-borde); background:var(--vidrio); color:#fff; font-size:19px;
+  display:grid; place-items:center;
+}
+.btn{
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:1px;
+  width:100%; border:0; border-radius:20px; padding:14px 18px; margin-top:18px;
+  font-size:20px; font-weight:600; color:#3b2c00;
+  background:linear-gradient(180deg,#ffe066,#fcc419);
+  box-shadow:0 5px 0 #d99a00, 0 14px 24px rgba(0,0,0,.3);
+  transition:transform .1s, box-shadow .1s, filter .15s;
+}
+.btn small{font-size:13px; font-weight:500; opacity:.75}
+.btn:not(:disabled):active{transform:translateY(4px); box-shadow:0 1px 0 #d99a00, 0 6px 12px rgba(0,0,0,.3)}
+.btn:disabled{filter:grayscale(1) opacity(.5); cursor:not-allowed}
+.btn.sec{background:rgba(255,255,255,.1); color:#fff; border:1px solid rgba(255,255,255,.2); box-shadow:0 5px 0 rgba(0,0,0,.28)}
+.btn.sec:not(:disabled):active{box-shadow:0 1px 0 rgba(0,0,0,.28)}
+.btn.coral{background:linear-gradient(180deg,#ff8787,#fa5252); color:#fff; box-shadow:0 5px 0 #c92a2a, 0 14px 24px rgba(0,0,0,.3)}
+.btn.coral:not(:disabled):active{box-shadow:0 1px 0 #c92a2a}
+.link{background:none; border:0; color:var(--cielo); font-size:14px; font-weight:500; padding:4px 2px;
+  text-decoration:underline; text-underline-offset:3px}
+
+/* =====================================================================
+   LA CARTA
+   Todo se mide en --cw (el ancho de la carta), asi la misma carta sirve
+   en grande sobre la mesa, chiquita en las pilas y en el logo.
+   .carta  -> se traslada y escala (vuela de una pila a otra)
+   .giro   -> gira sobre si misma (boca arriba / boca abajo)
+   ===================================================================== */
+.carta{
+  position:absolute; left:0; top:0; width:var(--cw); height:calc(var(--cw)*1.4);
+  perspective:calc(var(--cw)*6); transform-origin:50% 50%;
+}
+.giro{position:absolute; inset:0; transform-style:preserve-3d; -webkit-transform-style:preserve-3d}
+.cara{
+  position:absolute; inset:0; border-radius:calc(var(--cw)*.09); overflow:hidden;
+  backface-visibility:hidden; -webkit-backface-visibility:hidden;
+}
+.frente{
+  background:radial-gradient(circle at 30% 18%, #fff, var(--papel) 55%, #f6efdf);
+  box-shadow:0 calc(var(--cw)*.05) calc(var(--cw)*.12) rgba(5,10,30,.42), inset 0 0 0 1px rgba(0,0,0,.05);
+  color:var(--tinta); display:flex; flex-direction:column; align-items:center; justify-content:center;
+  padding-top:calc(var(--cw)*.15); transition:box-shadow .25s;
+}
+/* marco interior del color de la tabla */
+.frente::before{
+  content:""; position:absolute; inset:calc(var(--cw)*.045); border-radius:calc(var(--cw)*.06);
+  border:calc(var(--cw)*.012 + 1px) solid var(--c); opacity:.42; pointer-events:none;
+}
+.indice{position:absolute; font-weight:700; color:var(--c); font-size:calc(var(--cw)*.15); line-height:1}
+.indice.arr{top:calc(var(--cw)*.085); left:calc(var(--cw)*.1)}
+/* sin el indice de abajo al reves: un 9 girado se lee 6 */
+.indice.aba{display:none}
+.etiq{
+  position:absolute; top:calc(var(--cw)*.27); left:0; right:0; text-align:center;
+  font-size:calc(var(--cw)*.06); letter-spacing:.14em; font-weight:600; color:var(--c);
+  text-transform:uppercase; opacity:.85;
+}
+.op{font-size:calc(var(--cw)*.215); font-weight:700; white-space:nowrap; line-height:1}
+.op .a{color:var(--c)}
+.op .x{color:#a3a8c3; margin:0 .1em; font-weight:500}
+.nota{
+  height:calc(var(--cw)*.13); margin:calc(var(--cw)*.03) 0 calc(var(--cw)*.005);
+  font-size:calc(var(--cw)*.105); line-height:calc(var(--cw)*.13); font-weight:600; color:var(--mal);
+  text-decoration:line-through; text-decoration-thickness:.12em; text-decoration-color:#c92a2a; opacity:0; transition:opacity .2s;
+}
+.nota.ver{opacity:1}
+.resp{display:flex; align-items:center; gap:calc(var(--cw)*.04); font-size:calc(var(--cw)*.17); font-weight:700}
+.resp .igual{color:#a3a8c3}
+.valor{
+  display:inline-flex; align-items:center; justify-content:center;
+  min-width:calc(var(--cw)*.46); height:calc(var(--cw)*.27); padding:0 calc(var(--cw)*.05);
+  border-radius:calc(var(--cw)*.07); background:#f1effa;
+  border:calc(var(--cw)*.01 + 1px) dashed #c9cbe3; color:#b4b7d0; font-variant-numeric:tabular-nums;
+}
+.valor.lleno{background:#fff; border-style:solid; border-color:var(--c); color:var(--tinta)}
+.valor.lleno:not(.bien):not(.mal):not(.corrige)::after{
+  content:""; width:2px; height:.75em; margin-left:2px; background:var(--c); animation:parpadeo 1s steps(1) infinite;
+}
+@keyframes parpadeo{50%{opacity:0}}
+.valor.bien{background:#d3f9e8; border-style:solid; border-color:var(--bien); color:#087f5b}
+.valor.mal{background:#ffe3e3; border-style:solid; border-color:var(--mal); color:#c92a2a}
+/* el resultado correcto despues de un fallo: ni verde (no lo acerto) ni rojo (no esta mal) */
+.valor.corrige{background:#fff3bf; border-style:solid; border-color:#f59f00; color:#7a4b00}
+.valor.revela{animation:revela .38s cubic-bezier(.2,.9,.3,1.4)}
+@keyframes revela{from{transform:scale(.4); opacity:0} to{transform:none; opacity:1}}
+.carta.bien .frente{box-shadow:0 0 0 calc(var(--cw)*.025) var(--bien), 0 0 calc(var(--cw)*.28) rgba(18,184,134,.8)}
+.carta.mal  .frente{box-shadow:0 0 0 calc(var(--cw)*.025) var(--mal),  0 0 calc(var(--cw)*.28) rgba(250,82,82,.75)}
+
+/* dorso: rombos crema sobre coral, con una x al centro */
+.dorso{
+  transform:rotateY(180deg);
+  background:
+    radial-gradient(circle at 50% 50%, #fff3e0 0 calc(var(--cw)*.17), transparent calc(var(--cw)*.17 + .5px)),
+    repeating-linear-gradient(45deg, rgba(255,243,224,.2) 0 calc(var(--cw)*.022), transparent 0 calc(var(--cw)*.075)),
+    repeating-linear-gradient(-45deg, rgba(255,243,224,.2) 0 calc(var(--cw)*.022), transparent 0 calc(var(--cw)*.075)),
+    linear-gradient(155deg, #ff8a5b, #f0476b 55%, #c2255c);
+  border:calc(var(--cw)*.045) solid #fff3e0;
+  box-shadow:0 calc(var(--cw)*.04) calc(var(--cw)*.1) rgba(5,10,30,.4);
+}
+.dorso::after{
+  content:"×"; position:absolute; inset:0; display:grid; place-items:center;
+  font-size:calc(var(--cw)*.27); font-weight:700; color:#e8436a; line-height:1; padding-bottom:calc(var(--cw)*.02);
+}
+.dorso.plana{transform:none}
+
+/* =====================================================================
+   PANTALLA DE INICIO
+   ===================================================================== */
+.portada{text-align:center; position:relative; padding-top:6px}
+.portada > .ico{position:absolute; top:0; right:0}
+.logo{position:relative; width:220px; height:128px; margin:2px auto 0; animation:flotar 4.5s ease-in-out infinite}
+@keyframes flotar{50%{transform:translateY(-7px)}}
+.logo .carta{--cw:74px; left:73px; top:6px}
+.logo .l1{transform:translate(-50px, 12px) rotate(-17deg)}
+.logo .l3{transform:translate(50px, 12px) rotate(17deg)}
+.logo .l2 .giro{animation:logoGiro 6s cubic-bezier(.5,0,.3,1) infinite}
+@keyframes logoGiro{0%,70%{transform:rotateY(0)} 80%,90%{transform:rotateY(180deg)} 100%{transform:rotateY(360deg)}}
+
+.panel{
+  background:var(--vidrio); border:1px solid var(--vidrio-borde); border-radius:26px; padding:4px 16px 18px;
+  backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); box-shadow:0 20px 40px rgba(0,0,0,.25);
+}
+.modos{display:grid; grid-template-columns:1fr 1fr; gap:10px}
+.modo{
+  position:relative; display:flex; flex-direction:column; align-items:center; gap:3px;
+  padding:14px 10px 12px; border-radius:20px; border:2px solid rgba(255,255,255,.14);
+  background:rgba(255,255,255,.05); color:#fff; text-align:center;
+  transition:transform .15s, border-color .15s, background .15s;
+}
+.modo .emo{font-size:30px; line-height:1.15}
+.modo b{font-size:18px; font-weight:600}
+.modo small{font-size:12.5px; color:rgba(255,255,255,.66); line-height:1.25}
+.modo.on{border-color:var(--oro); background:rgba(255,212,59,.12); transform:translateY(-2px)}
+.modo.on::after{
+  content:"✓"; position:absolute; top:8px; right:9px; width:22px; height:22px; border-radius:50%;
+  background:var(--oro); color:#3b2c00; font-size:13px; font-weight:700; display:grid; place-items:center;
+}
+.fila-tit{display:flex; align-items:baseline; justify-content:space-between}
+.chips{display:grid; grid-template-columns:repeat(5,1fr); gap:9px}
+.chip{
+  position:relative; aspect-ratio:5/6; min-height:56px; padding:0; border-radius:14px;
+  border:2px solid rgba(255,255,255,.14); background:rgba(255,255,255,.05); color:rgba(255,255,255,.72);
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px;
+  transition:transform .2s cubic-bezier(.2,.9,.3,1.4), background .15s, border-color .15s, color .15s;
+}
+.chip .num{font-size:clamp(22px, 6.4vw, 28px); font-weight:700; line-height:1}
+.chip .est{font-size:10.5px; letter-spacing:1px; line-height:1}
+.chip .est i{font-style:normal; color:rgba(255,255,255,.22)}
+.chip .est i.si{color:var(--oro)}
+.chip.on{background:var(--papel); border-color:var(--c); color:var(--c); transform:translateY(-3px) rotate(-3deg);
+  box-shadow:0 8px 16px rgba(0,0,0,.3)}
+.chip.on:nth-child(even){transform:translateY(-3px) rotate(3deg)}
+.chip.on .est i{color:#e3dccb}
+.chip.on .est i.si{color:#f59f00}
+.ordenes{display:grid; grid-template-columns:repeat(3,1fr); gap:8px}
+.orden{
+  padding:10px 4px; border-radius:16px; border:2px solid rgba(255,255,255,.14); background:rgba(255,255,255,.05);
+  color:#fff; display:flex; flex-direction:column; align-items:center; gap:2px; transition:border-color .15s, background .15s;
+}
+.orden b{font-size:14.5px; font-weight:600}
+.orden small{font-size:13px; color:rgba(255,255,255,.66)}
+.orden.on{border-color:var(--cielo); background:rgba(116,192,252,.15)}
+
+.dificiles{
+  margin-top:14px; width:100%; border-radius:20px; border:2px dashed rgba(255,135,135,.55);
+  background:rgba(255,107,107,.1); color:#fff; padding:12px 14px; text-align:left;
+  display:flex; align-items:center; gap:12px; transition:transform .1s;
+}
+.dificiles:active{transform:scale(.98)}
+.dificiles .emo{font-size:30px}
+.dificiles b{display:block; font-size:16.5px; font-weight:600}
+.dificiles .mini{display:flex; flex-wrap:wrap; gap:5px; margin-top:6px}
+.dificiles .mini span{font-size:12.5px; background:var(--papel); color:var(--c); border-radius:7px; padding:1px 7px; font-weight:600}
+.pie{margin-top:auto; padding-top:20px; text-align:center; font-size:13px; color:rgba(255,255,255,.5)}
+.pie .link{font-size:13px; color:rgba(255,255,255,.6)}
+
+/* =====================================================================
+   PANTALLA DE JUEGO
+   --reserva es el alto que se llevan la barra, el aviso y los botones:
+   la carta crece con lo que sobra, para que nunca haya que bajar.
+   ===================================================================== */
+#p-juego{--kh:clamp(44px, 7vh, 58px); --reserva:calc(var(--kh)*4 + 232px)}
+#p-juego.profe{--mh:clamp(66px, 11vh, 92px); --reserva:calc(var(--mh) + 210px)}
+.barra{display:flex; align-items:center; gap:9px}
+.progreso{flex:1; height:12px; border-radius:99px; background:rgba(255,255,255,.12); overflow:hidden; position:relative}
+.progreso i{position:absolute; left:0; top:0; bottom:0; width:0; border-radius:99px;
+  background:linear-gradient(90deg,var(--menta),var(--oro)); transition:width .5s cubic-bezier(.2,.8,.2,1)}
+.cuenta{font-weight:600; font-size:15px; font-variant-numeric:tabular-nums; white-space:nowrap}
+.racha{display:none; font-weight:600; font-size:15px; padding:4px 9px; border-radius:99px;
+  background:rgba(255,146,43,.2); color:#ffc078; white-space:nowrap}
+.racha.ver{display:inline-block}
+
+.zona{flex:1; display:flex; flex-direction:column; min-height:0}
+.mesa-wrap{flex:1; display:flex; align-items:center; justify-content:center; padding:10px 0 4px}
+.mesa{
+  --cw:clamp(112px, min(calc((100vw - 60px) / 1.74), calc((100vh - var(--reserva)) / 1.4)), 240px);
+  --pw:calc(var(--cw) * .37);
+  position:relative; width:100%; display:grid; grid-template-columns:1fr auto 1fr; align-items:center;
+  gap:10px; padding:14px 4px; -webkit-user-select:none; user-select:none; -webkit-touch-callout:none;
+}
+@supports (height:100dvh){
+  .mesa{--cw:clamp(112px, min(calc((100vw - 60px) / 1.74), calc((100dvh - var(--reserva)) / 1.4)), 240px)}
+}
+/* el tapete */
+.mesa::before{
+  content:""; position:absolute; inset:0 -6px; border-radius:30px; pointer-events:none;
+  background:radial-gradient(ellipse at 50% 45%, rgba(255,255,255,.07), rgba(0,0,0,.14) 75%);
+  border:1px solid rgba(255,255,255,.07); box-shadow:inset 0 2px 30px rgba(0,0,0,.25);
+}
+.pila{position:relative; z-index:1; display:flex; flex-direction:column; align-items:center; gap:8px}
+.pila.izq{justify-self:end}
+.pila.der{justify-self:start}
+.base{--cw:var(--pw); position:relative; width:var(--pw); height:calc(var(--pw)*1.4)}
+.base::before, .hueco::before{
+  content:""; position:absolute; inset:0; border-radius:calc(var(--cw)*.09); border:2px dashed rgba(255,255,255,.15);
+}
+.base.barajando > .capa{visibility:hidden}
+.pila-et{font-size:12.5px; color:rgba(255,255,255,.62); text-align:center; line-height:1.1}
+.pila-et b{display:block; font-size:21px; color:#fff; font-weight:600; font-variant-numeric:tabular-nums}
+.hueco{position:relative; z-index:2; width:var(--cw); height:calc(var(--cw)*1.4)}
+.abanico{position:absolute; inset:0; transform-origin:50% 115%}
+
+.mando{display:flex; flex-direction:column; gap:8px; padding-bottom:2px}
+.aviso{
+  min-height:68px; display:flex; align-items:center; justify-content:center; text-align:center;
+  font-size:16px; color:rgba(255,255,255,.9); line-height:1.3; padding:0 4px;
+}
+.aviso .tenue{color:rgba(255,255,255,.55); font-size:14.5px}
+.aviso .elogio{font-size:20px; font-weight:600; color:#96f2d7; animation:surge2 .35s cubic-bezier(.2,.9,.3,1.3)}
+.aviso .ups{font-size:17px; color:#ffc9c9; animation:surge .3s}
+.aviso .ups b{color:#fff}
+.aviso .ups b.res{font-size:22px; color:var(--oro)}
+.aviso .ups s{text-decoration-thickness:2px}
+.duda{
+  background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.2); color:rgba(255,255,255,.88);
+  border-radius:99px; padding:9px 18px; font-size:15px; font-weight:500; animation:surge .3s;
+}
+.duda:active{background:rgba(255,255,255,.14)}
+@keyframes surge{from{opacity:0} to{opacity:1}}
+@keyframes surge2{from{opacity:0; transform:translateY(8px) scale(.92)} to{opacity:1; transform:none}}
+
+.teclado{display:grid; grid-template-columns:repeat(3,1fr); gap:8px; width:min(100%, 360px); margin:0 auto}
+.tecla{
+  height:var(--kh); border:0; border-radius:16px; padding:0;
+  font-size:26px; font-weight:600; color:var(--tinta);
+  background:linear-gradient(180deg,#fff,#eceefa);
+  box-shadow:0 4px 0 #aeb4d6, 0 8px 16px rgba(0,0,0,.25);
+  transition:transform .06s, box-shadow .06s, filter .15s;
+}
+.tecla:active, .tecla.pulsa{transform:translateY(3px); box-shadow:0 1px 0 #aeb4d6, 0 3px 8px rgba(0,0,0,.25)}
+.tecla.borra{background:rgba(255,255,255,.14); color:#fff; box-shadow:0 4px 0 rgba(0,0,0,.28)}
+.tecla.borra:active, .tecla.borra.pulsa{box-shadow:0 1px 0 rgba(0,0,0,.28)}
+.tecla.ok{background:linear-gradient(180deg,#63e6be,#20c997); color:#063b2c; box-shadow:0 4px 0 #0f9f75, 0 8px 16px rgba(0,0,0,.25)}
+.tecla.ok:active, .tecla.ok.pulsa{box-shadow:0 1px 0 #0f9f75}
+.tecla.ok:disabled{filter:grayscale(.7) opacity(.5); cursor:default; transform:none; box-shadow:0 4px 0 #0f9f75}
+
+.profe{display:grid; grid-template-columns:1fr 1fr; gap:12px; width:min(100%, 440px); margin:0 auto}
+.marca{
+  height:var(--mh); border:0; border-radius:22px; font-size:21px; font-weight:600;
+  display:flex; align-items:center; justify-content:center; gap:10px; transition:transform .08s, box-shadow .08s;
+}
+.marca .g{font-size:32px; font-weight:700; line-height:1}
+.marca.no{background:linear-gradient(180deg,#ff8787,#fa5252); color:#fff; box-shadow:0 5px 0 #c92a2a, 0 12px 22px rgba(0,0,0,.28)}
+.marca.si{background:linear-gradient(180deg,#63e6be,#20c997); color:#063b2c; box-shadow:0 5px 0 #0f9f75, 0 12px 22px rgba(0,0,0,.28)}
+.marca:active, .marca.pulsa{transform:translateY(4px)}
+.marca.no:active, .marca.no.pulsa{box-shadow:0 1px 0 #c92a2a}
+.marca.si:active, .marca.si.pulsa{box-shadow:0 1px 0 #0f9f75}
+.atajos{margin:4px 0 0; text-align:center; font-size:12.5px; color:rgba(255,255,255,.45)}
+@media (hover:none){ .atajos{display:none} }
+#p-juego:not(.profe) .profe, #p-juego:not(.profe) .atajos{display:none}
+#p-juego.profe .teclado{display:none}
+
+/* telefono acostado o ventana baja: la mesa a la izquierda, los botones a la derecha */
+@media (orientation:landscape) and (max-height:700px) and (min-width:600px){
+  .app{max-width:960px}
+  .zona{flex-direction:row; align-items:center; gap:22px}
+  .mesa-wrap{padding:6px 0}
+  .mando{width:min(42vw, 360px); flex:none}
+  #p-juego{--kh:clamp(36px, 11vh, 54px)}
+  #p-juego.profe{--mh:clamp(60px, 18vh, 92px)}
+  .mesa{--cw:clamp(96px, min(calc((100vw - 460px) / 1.74), calc((100vh - 130px) / 1.4)), 240px)}
+  @supports (height:100dvh){
+    .mesa{--cw:clamp(96px, min(calc((100vw - 460px) / 1.74), calc((100dvh - 130px) / 1.4)), 240px)}
+  }
+}
+
+/* =====================================================================
+   FIN DE RONDA
+   ===================================================================== */
+.fin{text-align:center; margin:auto 0; padding:8px 0 4px}
+.trofeo{font-size:62px; line-height:1; display:inline-block; animation:salta 1s cubic-bezier(.2,.9,.3,1.4)}
+@keyframes salta{0%{transform:scale(0) rotate(-30deg)} 60%{transform:scale(1.2) rotate(8deg)} 100%{transform:none}}
+.fin-sub{color:rgba(255,255,255,.74); margin:4px 0 0; font-size:15.5px}
+.cifras{display:grid; grid-template-columns:repeat(3,1fr); gap:9px; margin:16px 0 6px}
+.cifra{background:var(--vidrio); border:1px solid var(--vidrio-borde); border-radius:18px; padding:12px 4px}
+.cifra b{display:block; font-size:28px; font-weight:700; line-height:1.1}
+.cifra span{font-size:12.5px; color:rgba(255,255,255,.66)}
+.bloque-fin{background:var(--vidrio); border:1px solid var(--vidrio-borde); border-radius:20px; padding:12px 14px 14px; margin-top:12px}
+.bloque-fin h3{margin:0 0 10px}
+.fila-est{display:flex; align-items:center; justify-content:space-between; gap:10px; padding:5px 2px; font-size:15.5px}
+.fila-est + .fila-est{border-top:1px solid rgba(255,255,255,.08)}
+.fila-est .t{font-weight:600; color:var(--c2)}
+.fila-est .e{font-size:20px; letter-spacing:2px; color:rgba(255,255,255,.2)}
+.fila-est .e i{font-style:normal}
+.fila-est .e i.si{color:var(--oro)}
+.nueva{font-size:11.5px; font-weight:600; color:#3b2c00; background:var(--oro); border-radius:99px; padding:2px 8px; margin-left:6px}
+.costaron{display:flex; flex-wrap:wrap; justify-content:center; gap:12px 10px}
+.mini-carta{position:relative; width:62px; height:86.8px}
+.mini-carta .carta{--cw:62px}
+.veces{position:absolute; top:-7px; right:-7px; z-index:2; background:var(--mal); color:#fff; font-size:12px; font-weight:700;
+  border-radius:99px; padding:2px 6px; box-shadow:0 2px 6px rgba(0,0,0,.3)}
+
+/* ---------- capas sueltas ---------- */
+#chispas{position:fixed; inset:0; pointer-events:none; z-index:50; overflow:hidden}
+.chispa{position:fixed; font-weight:700; line-height:1; will-change:transform, opacity}
+.papel{position:fixed; top:0; border-radius:2px; will-change:transform}
+#toast{
+  position:fixed; left:50%; top:max(14px, env(safe-area-inset-top)); z-index:60; pointer-events:none;
+  transform:translate(-50%, calc(-100% - 40px)); padding:10px 18px; border-radius:99px;
+  background:linear-gradient(180deg,#ffe066,#fcc419); color:#3b2c00; font-weight:600; font-size:17px;
+  box-shadow:0 10px 24px rgba(0,0,0,.35); white-space:nowrap; visibility:hidden;
+  transition:transform .4s cubic-bezier(.2,.9,.3,1.3), visibility 0s .4s;
+}
+#toast.ver{transform:translate(-50%, 0); visibility:visible; transition:transform .4s cubic-bezier(.2,.9,.3,1.3)}
+.velo{position:fixed; inset:0; z-index:70; background:rgba(5,10,30,.6); display:grid; place-items:center; padding:20px;
+  backdrop-filter:blur(4px); -webkit-backdrop-filter:blur(4px); animation:surge .2s}
+.dialogo{width:min(100%, 360px); background:#1b2c5c; border:1px solid var(--vidrio-borde); border-radius:24px;
+  padding:20px 18px 18px; text-align:center; box-shadow:0 24px 50px rgba(0,0,0,.45); animation:surge2 .3s cubic-bezier(.2,.9,.3,1.3)}
+.dialogo h3{margin:0 0 6px; font-size:21px; color:#fff}
+.dialogo p{margin:0; color:rgba(255,255,255,.75); font-size:15px; line-height:1.4}
+.m-btns{display:grid; grid-template-columns:1fr 1fr; gap:10px}
+.m-btns .btn{font-size:17px; padding:12px 10px}
+
+@media (prefers-reduced-motion: reduce){
+  .fondo span, .logo, .logo .l2 .giro, .brillo{animation:none !important}
+}
+</style>
+</head>
+<body>
+<div class="fondo" id="fondo" aria-hidden="true"></div>
+<div id="chispas" aria-hidden="true"></div>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<div class="app">
+
+<!-- ==================== INICIO ==================== -->
+<section id="p-inicio" class="pantalla activa">
+  <header class="portada">
+    <button class="ico" style="position:absolute; top:0; left:0" aria-label="Volver" onclick="aLaMesa()">←</button>
+    <button class="ico" id="btn-sonido-ini" aria-label="Sonido">🔊</button>
+    <div class="logo" id="logo" aria-hidden="true"></div>
+    <h1 class="brillo">Tablas al vuelo</h1>
+    <p class="lead">Saca una carta y di cuánto da. Las que fallas se revuelven en el mazo y vuelven a salir.</p>
+  </header>
+
+  <div class="panel">
+    <h3>¿Cómo vas a jugar?</h3>
+    <div class="modos" id="sel-modo">
+      <button class="modo" data-modo="solo"><span class="emo">✍️</span><b>Solo</b><small>Escribo el resultado y el juego revisa</small></button>
+      <button class="modo" data-modo="profe"><span class="emo">🗣️</span><b>Con profe</b><small>Lo digo en voz alta y el profe marca</small></button>
+    </div>
+
+    <div class="fila-tit"><h3>Tablas</h3><button class="link" id="btn-todas">Todas</button></div>
+    <div class="chips" id="sel-tablas"></div>
+
+    <h3>Orden</h3>
+    <div class="ordenes" id="sel-orden">
+      <button class="orden" data-orden="asc"><b>Ascendente</b><small>1 → 10</small></button>
+      <button class="orden" data-orden="desc"><b>Descendente</b><small>10 → 1</small></button>
+      <button class="orden" data-orden="azar"><b>Aleatorio</b><small>4 · 9 · 2</small></button>
+    </div>
+
+    <button class="btn" id="btn-jugar"><span id="jugar-txt">Barajar y jugar</span><small id="jugar-sub"></small></button>
+  </div>
+
+  <button class="dificiles oculto" id="btn-dificiles"></button>
+
+  <footer class="pie">
+    Tu avance se guarda en este aparato · <button class="link" id="btn-borrar">Borrar</button>
+  </footer>
+</section>
+
+<!-- ==================== JUEGO ==================== -->
+<section id="p-juego" class="pantalla">
+  <div class="barra">
+    <button class="ico" id="btn-salir" aria-label="Salir">←</button>
+    <div class="progreso" aria-hidden="true"><i id="prog-i"></i></div>
+    <span class="cuenta" id="prog-n">0 / 0</span>
+    <span class="racha" id="racha"></span>
+    <button class="ico" id="btn-sonido" aria-label="Sonido">🔊</button>
+  </div>
+
+  <div class="zona">
+    <div class="mesa-wrap">
+      <div class="mesa" id="mesa">
+        <div class="pila izq">
+          <div class="base" id="mazo-base"></div>
+          <div class="pila-et"><b id="mazo-n">0</b>en el mazo</div>
+        </div>
+        <div class="hueco" id="hueco"></div>
+        <div class="pila der">
+          <div class="base" id="listas-base"></div>
+          <div class="pila-et"><b id="listas-n">0</b>listas</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="mando">
+      <div class="aviso" id="aviso" aria-live="polite"></div>
+      <div class="teclado" id="teclado">
+        <button class="tecla" data-d="1">1</button><button class="tecla" data-d="2">2</button><button class="tecla" data-d="3">3</button>
+        <button class="tecla" data-d="4">4</button><button class="tecla" data-d="5">5</button><button class="tecla" data-d="6">6</button>
+        <button class="tecla" data-d="7">7</button><button class="tecla" data-d="8">8</button><button class="tecla" data-d="9">9</button>
+        <button class="tecla borra" id="t-borra" aria-label="Borrar">⌫</button>
+        <button class="tecla" data-d="0">0</button>
+        <button class="tecla ok" id="t-ok" aria-label="Listo" disabled>✓</button>
+      </div>
+      <div class="profe" id="profe">
+        <button class="marca no" id="btn-mal"><span class="g">✗</span>Otra vez</button>
+        <button class="marca si" id="btn-bien"><span class="g">✓</span>¡Bien!</button>
+      </div>
+      <p class="atajos">Teclado: ← otra vez · → bien</p>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== FIN DE RONDA ==================== -->
+<section id="p-fin" class="pantalla">
+  <div class="fin">
+    <div class="trofeo" id="fin-emo">🏆</div>
+    <h2 class="brillo" id="fin-tit">¡Mazo terminado!</h2>
+    <p class="fin-sub" id="fin-sub"></p>
+    <div class="cifras" id="fin-cifras"></div>
+    <div id="fin-estrellas"></div>
+    <div id="fin-costaron"></div>
+    <div id="fin-btns"></div>
+  </div>
+</section>
+
+</div>
+
+<div class="velo oculto" id="modal" role="dialog" aria-modal="true" aria-labelledby="m-tit">
+  <div class="dialogo">
+    <h3 id="m-tit"></h3>
+    <p id="m-txt"></p>
+    <div class="m-btns"><button class="btn sec" id="m-no"></button><button class="btn" id="m-si"></button></div>
+  </div>
+</div>
+
+<script>
+"use strict";
+/* =====================================================================
+   UTILIDADES
+   ===================================================================== */
+const $ = id => document.getElementById(id);
+const CLAVE = "tablasAlVuelo";
+const RAPIDO = !!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches);
+let VEL = RAPIDO ? .35 : 1;                       /* multiplica todas las duraciones */
+const T = ms => Math.max(1, ms * VEL);
+const espera = ms => new Promise(r => setTimeout(r, T(ms)));
+const azar = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+function barajar(a){
+  for(let i = a.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); const x = a[i]; a[i] = a[j]; a[j] = x; }
+  return a;
+}
+function leer(k, def){
+  try{ const v = JSON.parse(localStorage.getItem(CLAVE + "." + k)); return v == null ? def : v; }catch(e){ return def; }
+}
+function guardar(k, v){ try{ localStorage.setItem(CLAVE + "." + k, JSON.stringify(v)); }catch(e){} }
+
+/* cada tabla tiene su color: en las cartas y en los botones */
+const COLOR = {1:"#e03131", 2:"#e8590c", 3:"#a87900", 4:"#5c940d", 5:"#2b8a3e",
+               6:"#0c8599", 7:"#1971c2", 8:"#6741d9", 9:"#ae3ec9", 10:"#d6336c"};
+/* los mismos tonos, mas claros, para escribir sobre fondo oscuro */
+const CLARO = {1:"#ffa8a8", 2:"#ffc078", 3:"#ffe066", 4:"#c0eb75", 5:"#8ce99a",
+               6:"#66d9e8", 7:"#74c0fc", 8:"#b197fc", 9:"#e599f7", 10:"#faa2c1"};
+const carta = (t, n) => ({t: t, n: n, id: t + "x" + n, r: t * n});
+
+/* =====================================================================
+   ESTADO
+   ===================================================================== */
+const J = {
+  modo: "solo", tablas: [2], orden: "asc", sonido: true,
+  turno: 0,            /* cambia al salir o empezar: corta animaciones viejas */
+  ocupado: true,       /* mientras algo se anima no se aceptan respuestas */
+  tipo: "normal",      /* "normal" o "repaso" (solo algunas cartas sueltas) */
+  cartasRonda: [], mazo: [], listas: [], total: 0,
+  actual: null, el: null, entrada: "",
+  racha: 0, mejorRacha: 0,
+  fallos: {},          /* id -> cuantas veces volvio al mazo */
+  vistas: {},          /* id -> ya salio una vez en esta ronda */
+  primera: {}          /* id -> la acerto la primera vez que salio */
+};
+
+/* =====================================================================
+   SONIDO SINTETIZADO
+   ===================================================================== */
+let ac = null;
+function ctx(){
+  if(!ac){ try{ ac = new (window.AudioContext || window.webkitAudioContext)(); }catch(e){ return null; } }
+  if(ac.state === "suspended") ac.resume();
+  return ac;
+}
+function tono(freq, t0, dur, tipo, vol){
+  if(!J.sonido) return;
+  const c = ctx(); if(!c) return;
+  const o = c.createOscillator(), g = c.createGain(), t = c.currentTime + t0;
+  o.type = tipo || "triangle"; o.frequency.setValueAtTime(freq, t);
+  g.gain.setValueAtTime(0.0001, t);
+  g.gain.exponentialRampToValueAtTime(vol || .12, t + .015);
+  g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+  o.connect(g); g.connect(c.destination);
+  o.start(t); o.stop(t + dur + .02);
+}
+/* soplo de ruido filtrado: el roce de una carta */
+function soplo(t0, dur, f1, f2, vol){
+  if(!J.sonido) return;
+  const c = ctx(); if(!c) return;
+  const n = Math.max(1, Math.floor(c.sampleRate * dur));
+  const buf = c.createBuffer(1, n, c.sampleRate), d = buf.getChannelData(0);
+  for(let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * Math.sin(Math.PI * i / n);
+  const src = c.createBufferSource(); src.buffer = buf;
+  const f = c.createBiquadFilter(); f.type = "bandpass"; f.Q.value = 1.1;
+  const t = c.currentTime + t0;
+  f.frequency.setValueAtTime(f1, t); f.frequency.exponentialRampToValueAtTime(f2, t + dur);
+  const g = c.createGain(); g.gain.value = vol;
+  src.connect(f); f.connect(g); g.connect(c.destination);
+  src.start(t);
+}
+const sfxClick   = () => tono(520, 0, .06, "square", .04);
+const sfxTecla   = () => tono(880, 0, .045, "sine", .05);
+const sfxVoltea  = () => { soplo(0, .09, 900, 4200, .4); tono(1500, .03, .03, "triangle", .025); };
+const sfxDesliza = () => soplo(0, .2, 500, 1700, .3);
+const sfxTic     = () => soplo(0, .035, 2600, 3800, .3);
+const sfxBaraja  = n => { for(let i = 0; i < n; i++) soplo(i * .03 + Math.random() * .008, .03, 2200 + Math.random() * 1600, 3800, .32); };
+/* el acierto sube de tono mientras dura la racha */
+function sfxBien(racha){
+  const b = 523.25 * Math.pow(2, Math.min(Math.max(racha, 1) - 1, 9) / 12);
+  [1, 1.26, 1.5, 2].forEach((m, i) => tono(b * m, i * .055, .28, "triangle", .12));
+  tono(b * 4, .22, .2, "sine", .035);
+}
+const sfxBienSuave = () => { tono(659, 0, .2, "triangle", .1); tono(880, .09, .3, "triangle", .1); };
+const sfxMal   = () => { tono(311, 0, .17, "triangle", .13); tono(233, .14, .34, "triangle", .12); };
+const sfxDuda  = () => { tono(440, 0, .14, "sine", .08); tono(392, .12, .22, "sine", .07); };
+const sfxRacha = () => [784, 988, 1175, 1568].forEach((f, i) => tono(f, i * .07, .22, "square", .035));
+const sfxFin   = () => { [523, 659, 784, 1047, 1319, 1568].forEach((f, i) => tono(f, i * .1, .5, "triangle", .13));
+                         [0, .3, .6].forEach(t => soplo(t, .5, 2000, 6000, .15)); };
+function vibrar(){ if(J.sonido && navigator.vibrate){ try{ navigator.vibrate(70); }catch(e){} } }
+
+/* =====================================================================
+   ANIMACION
+   Todo con element.animate(). Al terminar, el ultimo cuadro queda
+   escrito en el estilo y la animacion se descarta: asi no se acumulan.
+   ===================================================================== */
+function aplicar(el, k){ for(const p in k){ if(p !== "offset" && p !== "easing" && p !== "composite") el.style[p] = k[p]; } }
+function anima(el, cuadros, opc){
+  const o = Object.assign({easing: "cubic-bezier(.2,.8,.2,1)"}, opc || {});
+  o.duration = T(o.duration || 300);
+  if(o.delay) o.delay = T(o.delay);
+  o.fill = "both";
+  const fin = cuadros[cuadros.length - 1];
+  let a;
+  try{ a = el.animate(cuadros, o); }catch(e){ aplicar(el, fin); return Promise.resolve(); }
+  return a.finished.then(() => { aplicar(el, fin); a.cancel(); }, () => {});
+}
+/* la posicion de una carta se guarda como numeros, no como texto */
+const P = (x, y, s, r) => ({x: x || 0, y: y || 0, s: s == null ? 1 : s, r: r || 0});
+const tf = p => "translate(" + p.x.toFixed(1) + "px," + p.y.toFixed(1) + "px) scale(" + p.s.toFixed(3) + ") rotate(" + p.r.toFixed(1) + "deg)";
+function poner(el, p){ el._p = p; el.style.transform = tf(p); }
+function mover(el, p, opc){
+  const desde = el._p || P();
+  el._p = p;
+  return anima(el, [{transform: tf(desde)}, {transform: tf(p)}], opc);
+}
+/* donde queda un elemento visto desde el centro del hueco */
+function hacia(destino, dy){
+  const h = $("hueco").getBoundingClientRect(), d = destino.getBoundingClientRect();
+  return P(d.left + d.width / 2 - (h.left + h.width / 2), d.top + d.height / 2 - (h.top + h.height / 2) + (dy || 0), d.width / h.width, 0);
+}
+function voltear(el, arriba, opc){
+  opc = opc || {};
+  const g = el.querySelector(".giro"), dur = opc.duration || 320, p = el._p || P();
+  if(!opc.mudo) setTimeout(sfxVoltea, T(opc.delay || 0));
+  /* mientras gira se levanta un poco de la mesa (salvo que ademas vaya volando) */
+  if(!opc.quieto)
+    anima(el, [{transform: tf(p)}, {transform: tf(P(p.x, p.y - 8, p.s * 1.07, p.r))}, {transform: tf(p)}],
+          {duration: dur, delay: opc.delay, easing: "ease-in-out"});
+  return anima(g, [{transform: "rotateY(" + (arriba ? 180 : 0) + "deg)"}, {transform: "rotateY(" + (arriba ? 0 : 180) + "deg)"}],
+               {duration: dur, delay: opc.delay, easing: "cubic-bezier(.4,.1,.3,1)"});
+}
+function sacudir(el){
+  const p = el._p || P(), k = [0, -11, 10, -8, 6, -3, 0];
+  return anima(el, k.map((x, i) => ({transform: tf(P(p.x + x, p.y, p.s, p.r + (i % 2 ? -1.5 : 1.5) * (x ? 1 : 0)))})),
+               {duration: 440, easing: "ease-out"});
+}
+function saltito(el){
+  const p = el._p || P();
+  return anima(el, [{transform: tf(p)}, {transform: tf(P(p.x, p.y - 10, p.s * 1.08, p.r))}, {transform: tf(p)}],
+               {duration: 340, easing: "cubic-bezier(.3,1.4,.5,1)"});
+}
+
+/* =====================================================================
+   DIBUJO DE CARTAS
+   ===================================================================== */
+function frenteHTML(c, valor, clase){
+  return '<div class="cara frente">' +
+    '<span class="indice arr">' + c.n + '</span><span class="indice aba">' + c.n + "</span>" +
+    '<span class="etiq">tabla del ' + c.t + "</span>" +
+    '<div class="op"><span class="a">' + c.t + '</span><span class="x">×</span><span class="b">' + c.n + "</span></div>" +
+    '<div class="nota"></div>' +
+    '<div class="resp"><span class="igual">=</span><span class="valor' + (clase ? " " + clase : "") + '">' +
+      (valor == null ? "?" : valor) + "</span></div>" +
+  "</div>";
+}
+function crearCarta(c, arriba){
+  const el = document.createElement("div");
+  el.className = "carta";
+  el.style.setProperty("--c", COLOR[c.t]);
+  el.innerHTML = '<div class="giro" style="transform:rotateY(' + (arriba ? 0 : 180) + 'deg)">' +
+                 frenteHTML(c) + '<div class="cara dorso"></div></div>';
+  return el;
+}
+function dorsoSuelto(){
+  const d = document.createElement("div");
+  d.className = "carta";
+  d.innerHTML = '<div class="cara dorso plana"></div>';
+  return d;
+}
+/* carta ya resuelta, boca arriba, como queda en la pila de las listas */
+function cartaResueltaHTML(c, rot){
+  return '<div class="carta" style="--c:' + COLOR[c.t] + (rot != null ? "; transform:rotate(" + rot.toFixed(1) + "deg)" : "") + '">' +
+         '<div class="giro">' + frenteHTML(c, c.r, "lleno bien") + "</div></div>";
+}
+
+const CAPAS = 7;
+function pintarMazo(){
+  const n = J.mazo.length, capas = Math.min(n, CAPAS);
+  let h = "";
+  for(let i = 0; i < capas; i++)
+    h += '<div class="carta capa" style="transform:' + tf(P(-i * .5, -i * 1.6)) + '"><div class="cara dorso plana"></div></div>';
+  $("mazo-base").innerHTML = h;
+  $("mazo-n").textContent = n;
+}
+function pintarListas(){
+  $("listas-base").innerHTML = J.listas.slice(-3).map(c => cartaResueltaHTML(c, c.rot)).join("");
+  $("listas-n").textContent = J.listas.length;
+}
+function pintarHUD(){
+  $("prog-i").style.width = (J.total ? 100 * J.listas.length / J.total : 0) + "%";
+  $("prog-n").textContent = J.listas.length + " / " + J.total;
+  const r = $("racha");
+  r.textContent = "🔥 " + J.racha;
+  r.classList.toggle("ver", J.racha >= 2);
+}
+function aviso(html){ $("aviso").innerHTML = html; }
+
+/* =====================================================================
+   EFECTOS: chispas, confeti, avisos
+   ===================================================================== */
+function chispas(el, color, cant){
+  cant = RAPIDO ? 6 : (cant || 18);
+  const r = el.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height * .45;
+  const formas = ["★", "✦", "×", "●", "✶"], cols = [color, "#ffd43b", "#38d9a9", "#ffffff", "#ff8787"];
+  for(let i = 0; i < cant; i++){
+    const s = document.createElement("span");
+    s.className = "chispa"; s.textContent = formas[i % formas.length];
+    s.style.left = cx + "px"; s.style.top = cy + "px"; s.style.color = cols[i % cols.length];
+    s.style.fontSize = azar(12, 24) + "px";
+    $("chispas").appendChild(s);
+    const ang = Math.random() * Math.PI * 2, dist = r.width * (.55 + Math.random() * .7);
+    const dx = Math.cos(ang) * dist, dy = Math.sin(ang) * dist - 24;
+    const a = s.animate([
+      {transform: "translate(-50%,-50%) scale(.3) rotate(0deg)", opacity: 1},
+      {transform: "translate(calc(-50% + " + dx.toFixed(0) + "px), calc(-50% + " + dy.toFixed(0) + "px)) scale(1) rotate(" + azar(-200, 200) + "deg)", opacity: 0}
+    ], {duration: T(azar(650, 1000)), easing: "cubic-bezier(.1,.7,.3,1)", fill: "forwards"});
+    a.finished.then(() => s.remove(), () => s.remove());
+  }
+}
+function confeti(){
+  const cols = ["#ffd43b", "#ff6b6b", "#38d9a9", "#74c0fc", "#b197fc", "#faa2c1", "#fff"];
+  const n = RAPIDO ? 24 : 110;
+  for(let i = 0; i < n; i++){
+    const p = document.createElement("i");
+    p.className = "papel";
+    p.style.left = (Math.random() * 100) + "vw";
+    p.style.width = azar(6, 11) + "px"; p.style.height = azar(10, 17) + "px";
+    p.style.background = cols[i % cols.length];
+    $("chispas").appendChild(p);
+    const a = p.animate([
+      {transform: "translate(0,-6vh) rotate(0deg)"},
+      {transform: "translate(" + azar(-90, 90) + "px,108vh) rotate(" + azar(-600, 600) + "deg)"}
+    ], {duration: T(azar(1900, 3400)), delay: T(azar(0, 600)), easing: "cubic-bezier(.25,.4,.5,1)", fill: "both"});
+    a.finished.then(() => p.remove(), () => p.remove());
+  }
+}
+function toast(txt){
+  const t = $("toast");
+  t.textContent = txt;
+  t.classList.add("ver");
+  clearTimeout(toast.h);
+  toast.h = setTimeout(() => t.classList.remove("ver"), 1700);
+}
+
+/* =====================================================================
+   BARAJAR
+   ===================================================================== */
+/* Mezcla tipo riffle: el paquete se parte en dos y las cartas caen
+   intercaladas. cont es un elemento del tamano de una carta.        */
+async function riffle(cont, cartas, opc){
+  const w = cont.offsetWidth, amp = opc.amp, dy = opc.dy, s = opc.s, giro = opc.giro;
+  let pila = cartas;
+  for(let v = 0; v < opc.pasadas; v++){
+    const mitad = Math.ceil(pila.length / 2), A = pila.slice(0, mitad), B = pila.slice(mitad);
+    await Promise.all(pila.map((d, i) => {
+      const izq = i < mitad, k = izq ? i : i - mitad;
+      return mover(d, P((izq ? -1 : 1) * w * amp, -k * dy + w * .04, s, izq ? -giro : giro), {duration: 230});
+    }));
+    sfxBaraja(pila.length);
+    const nueva = [];
+    for(let i = 0; i < mitad; i++){ if(A[i]) nueva.push(A[i]); if(B[i]) nueva.push(B[i]); }
+    await Promise.all(nueva.map((d, k) => {
+      d.style.zIndex = k;
+      return mover(d, P(0, -k * dy, s, 0), {duration: 150, delay: k * 28, easing: "cubic-bezier(.3,.6,.3,1)"});
+    }));
+    pila = nueva;
+    await espera(70);
+  }
+  return pila;
+}
+
+/* Al empezar en orden aleatorio: el paquete se baraja en el centro y
+   se va a su lugar.                                                   */
+async function introBaraja(tk){
+  const h = $("hueco"), n = 12, s = .92, cartas = [];
+  for(let i = 0; i < n; i++){
+    const d = dorsoSuelto();
+    d.style.zIndex = i; d.style.opacity = 0;
+    poner(d, P(0, -i * 1.2, s));
+    h.appendChild(d); cartas.push(d);
+  }
+  await Promise.all(cartas.map((d, i) => anima(d, [
+    {opacity: 0, transform: tf(P(azar(-30, 30), -50, .6, azar(-25, 25)))},
+    {opacity: 1, transform: tf(d._p)}
+  ], {duration: 260, delay: i * 22, easing: "cubic-bezier(.2,.9,.3,1.2)"})));
+  if(tk !== J.turno) return;
+  const pila = await riffle(h, cartas, {pasadas: 2, amp: .36, dy: 1.2, s: s, giro: 8});
+  if(tk !== J.turno) return;
+  sfxDesliza();
+  const d = hacia($("mazo-base"));
+  await Promise.all(pila.map((el, k) => mover(el, P(d.x - k * .5, d.y - k * 1.6, d.s), {duration: 380, delay: k * 10})));
+  pila.forEach(el => el.remove());
+}
+
+/* Al empezar en orden: las cartas se abren en abanico para mostrar el
+   orden, se dan vuelta y se juntan en el mazo. Barajar seria mentir. */
+async function introAbanico(tk){
+  const h = $("hueco"), desc = J.orden === "desc";
+  const t0 = desc ? Math.max.apply(null, J.tablas) : Math.min.apply(null, J.tablas);
+  const nums = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
+  if(desc) nums.reverse();
+  const N = nums.length, s = .56;
+  const items = nums.map((n, i) => {
+    const w = document.createElement("div");
+    w.className = "abanico"; w.style.zIndex = i; w.style.opacity = 0;
+    const el = crearCarta(carta(t0, n), true);
+    poner(el, P(0, 0, s));
+    w.appendChild(el); h.appendChild(w);
+    return {w: w, el: el};
+  });
+  await Promise.all(items.map((it, i) => anima(it.w,
+    [{opacity: 0, transform: "translateY(30px) rotate(0deg)"}, {opacity: 1, transform: "translateY(0px) rotate(0deg)"}],
+    {duration: 220, delay: i * 18})));
+  if(tk !== J.turno) return;
+  await Promise.all(items.map((it, i) => {
+    const a = -28 + 56 * i / (N - 1);
+    setTimeout(sfxTic, T(i * 55));
+    return anima(it.w, [{transform: "translateY(0px) rotate(0deg)"}, {transform: "translateY(0px) rotate(" + a + "deg)"}],
+                 {duration: 320, delay: i * 55, easing: "cubic-bezier(.2,.9,.3,1.25)"});
+  }));
+  if(tk !== J.turno) return;
+  await espera(650);
+  if(tk !== J.turno) return;
+  sfxVoltea();
+  await Promise.all(items.map((it, i) => Promise.all([
+    anima(it.w, [{transform: it.w.style.transform}, {transform: "translateY(0px) rotate(0deg)"}],
+          {duration: 300, delay: (N - 1 - i) * 22}),
+    voltear(it.el, false, {duration: 300, delay: (N - 1 - i) * 22, mudo: true})
+  ])));
+  if(tk !== J.turno) return;
+  sfxDesliza();
+  const d = hacia($("mazo-base"));
+  await Promise.all(items.map((it, k) => mover(it.el, P(d.x - k * .5, d.y - k * 1.6, d.s), {duration: 360, delay: k * 10})));
+  items.forEach(it => it.w.remove());
+}
+
+/* La carta fallada entra al mazo y el mazo se mezcla un poco. */
+async function mezclaMazo(tk){
+  const base = $("mazo-base"), n = Math.min(J.mazo.length, 8);
+  if(n < 3){ saltito(base); return; }
+  base.classList.add("barajando");
+  const cartas = [];
+  for(let i = 0; i < n; i++){
+    const d = dorsoSuelto();
+    d.style.zIndex = 10 + i;
+    poner(d, P(-i * .5, -i * 1.6));
+    base.appendChild(d); cartas.push(d);
+  }
+  const pila = await riffle(base, cartas, {pasadas: 1, amp: .3, dy: 1.6, s: 1, giro: 10});
+  pila.forEach(d => d.remove());
+  if(tk === J.turno) base.classList.remove("barajando");
+}
+
+/* =====================================================================
+   EL MAZO
+   ===================================================================== */
+function armarMazo(tablas, orden){
+  const m = [];
+  tablas.slice().sort((a, b) => a - b).forEach(t => { for(let n = 1; n <= 10; n++) m.push(carta(t, n)); });
+  if(orden === "desc") m.reverse();
+  if(orden === "azar") barajar(m);
+  return m;
+}
+/* Como en la mesa: la que se fallo se revuelve en lo que queda del
+   mazo, en cualquier lugar, pero nunca justo arriba.                */
+function reinsertar(c){
+  const desde = Math.min(2, J.mazo.length);
+  J.mazo.splice(azar(desde, J.mazo.length), 0, c);
+}
+
+/* =====================================================================
+   UNA RONDA
+   ===================================================================== */
+function limpiarMesa(){
+  $("hueco").innerHTML = "";
+  $("mazo-base").innerHTML = ""; $("mazo-base").classList.remove("barajando");
+  $("listas-base").innerHTML = "";
+  aviso("");
+}
+
+async function empezar(cartas, tipo){
+  const tk = ++J.turno;
+  Object.assign(J, {
+    tipo: tipo, cartasRonda: cartas.slice(), mazo: [], listas: [], total: cartas.length,
+    actual: null, el: null, entrada: "", racha: 0, mejorRacha: 0,
+    fallos: {}, vistas: {}, primera: {}, ocupado: true
+  });
+  limpiarMesa();
+  $("p-juego").classList.toggle("profe", J.modo === "profe");
+  pintarMazo(); pintarListas(); pintarHUD();
+  pantalla("p-juego");
+  ctx();
+  await espera(260);
+  if(tk !== J.turno) return;
+  if(tipo === "normal" && J.orden !== "azar") await introAbanico(tk);
+  else await introBaraja(tk);
+  if(tk !== J.turno) return;
+  J.mazo = cartas.slice();
+  pintarMazo();
+  await sacar(tk);
+}
+
+async function sacar(tk){
+  if(tk !== J.turno) return;
+  if(!J.mazo.length) return terminar(tk);
+  const capas = Math.min(J.mazo.length, CAPAS);
+  const desde = hacia($("mazo-base"), -(capas - 1) * 1.6);
+  const c = J.mazo.shift();
+  J.actual = c; J.entrada = "";
+  $("t-ok").disabled = true;
+  const el = crearCarta(c, false);
+  poner(el, P(desde.x, desde.y, desde.s, -5));
+  $("hueco").appendChild(el);
+  J.el = el;
+  pintarMazo();
+  sfxDesliza();
+  await mover(el, P(), {duration: 360, easing: "cubic-bezier(.2,.9,.3,1.06)"});
+  if(tk !== J.turno) return;
+  await voltear(el, true, {duration: 320});
+  if(tk !== J.turno) return;
+  prepararTurno();
+  J.ocupado = false;
+}
+
+function prepararTurno(){
+  if(J.modo === "solo"){
+    aviso('<button class="duda" id="btn-duda">🤔 No me acuerdo</button>');
+    mostrarEntrada();
+  }else{
+    aviso('<span class="tenue">Dilo en voz alta. El profe marca ✓ o ✗</span>');
+  }
+}
+
+/* la primera vez que sale una carta en la ronda es la que cuenta */
+function registrarPrimera(c, ok){
+  if(J.vistas[c.id]) return;
+  J.vistas[c.id] = true;
+  if(ok) J.primera[c.id] = true;
+  if(J.modo !== "solo") return;          /* con profe puede ser el computador del profe */
+  const dif = leer("dificiles", {}), w = dif[c.id] || 0;
+  if(ok){ if(w > 1) dif[c.id] = w - 1; else delete dif[c.id]; }
+  else dif[c.id] = Math.min(3, w + 1);
+  guardar("dificiles", dif);
+  /* lo que se juega aqui tambien pinta "Mi tabla" en la mesa */
+  if(parent !== window) parent.postMessage({tablas: "registrar", t: c.t, n: c.n, ok: ok}, "*");
+}
+
+const ELOGIOS = ["¡Bien!", "¡Eso!", "¡Exacto!", "¡Muy bien!", "¡Perfecto!", "¡Así se hace!"];
+
+async function acierto(){
+  J.ocupado = true;
+  const tk = J.turno, c = J.actual, el = J.el;
+  registrarPrimera(c, true);
+  $("t-ok").disabled = true;
+  J.racha++; J.mejorRacha = Math.max(J.mejorRacha, J.racha);
+  pintarHUD();
+  mostrarValor(el, c.r, "bien");
+  el.classList.add("bien");
+  saltito(el);
+  sfxBien(J.racha);
+  chispas(el, COLOR[c.t]);
+  aviso('<span class="elogio">' + ELOGIOS[azar(0, ELOGIOS.length - 1)] + (J.racha >= 3 ? " 🔥 " + J.racha + " seguidas" : "") + "</span>");
+  if(J.racha % 5 === 0){ setTimeout(sfxRacha, T(250)); toast("🔥 ¡" + J.racha + " seguidas!"); }
+  await espera(J.modo === "profe" ? 420 : 520);
+  if(tk !== J.turno) return;
+  /* mientras vuela a las listas, ya sale la siguiente */
+  const vuelo = aListas(el, c, tk);
+  await espera(120);
+  if(tk !== J.turno) return;
+  if(J.mazo.length) await sacar(tk);
+  else { await vuelo; terminar(tk); }
+}
+
+async function aListas(el, c, tk){
+  const d = hacia($("listas-base"));
+  c.rot = Math.random() * 14 - 7;
+  sfxDesliza();
+  await mover(el, P(d.x, d.y, d.s, c.rot), {duration: 430, easing: "cubic-bezier(.45,0,.2,1)"});
+  el.remove();
+  if(tk !== J.turno) return;
+  J.listas.push(c);
+  pintarListas(); pintarHUD();
+}
+
+/* ---------- modo solo ---------- */
+function tecla(dig){
+  if(J.ocupado || !J.actual || J.modo !== "solo") return;
+  if(J.entrada.length >= 3) return;
+  J.entrada = (J.entrada === "0" ? "" : J.entrada) + dig;
+  sfxTecla();
+  mostrarEntrada();
+}
+function borrar(){
+  if(J.ocupado || !J.actual || J.modo !== "solo" || !J.entrada) return;
+  J.entrada = J.entrada.slice(0, -1);
+  sfxTecla();
+  mostrarEntrada();
+}
+function mostrarEntrada(){
+  if(J.el) mostrarValor(J.el, J.entrada || null);
+  $("t-ok").disabled = !J.entrada;
+}
+function mostrarValor(el, v, clase){
+  const s = el.querySelector(".valor");
+  s.className = "valor" + (v != null ? " lleno" : "") + (clase ? " " + clase + " revela" : "");
+  s.textContent = v == null ? "?" : v;
+}
+function anotar(el, v){
+  const n = el.querySelector(".nota");
+  n.textContent = v;
+  n.classList.add("ver");
+}
+
+function responder(){
+  if(J.ocupado || !J.actual || J.modo !== "solo" || !J.entrada) return;
+  const v = parseInt(J.entrada, 10);
+  return v === J.actual.r ? acierto() : fallo(v);
+}
+
+/* ---------- modo con profe ---------- */
+function marcaProfe(bien){
+  if(J.ocupado || !J.actual || J.modo !== "profe") return;
+  return bien ? acierto() : fallo(null);
+}
+
+/* Fallo, en los dos modos: se muestra el resultado (y lo que puso,
+   tachado), la carta se da vuelta, se revuelve en el mazo y sale la
+   siguiente, que nunca es la misma. Mientras se muestra el resultado no
+   hay nada que apretar: apurarse no sirve de nada.
+   v = lo que escribio; null si toco "No me acuerdo" o si marco el profe. */
+async function fallo(v){
+  J.ocupado = true;
+  const tk = J.turno, c = J.actual, el = J.el;
+  $("t-ok").disabled = true;
+  registrarPrimera(c, false);
+  J.fallos[c.id] = (J.fallos[c.id] || 0) + 1;
+  J.racha = 0; pintarHUD();
+  if(v != null) anotar(el, v);
+  mostrarValor(el, c.r, "corrige");
+  el.classList.add("mal");
+  if(v == null && J.modo === "solo") sfxDuda();
+  else { sacudir(el); sfxMal(); vibrar(); }
+  aviso('<span class="ups">' + (v != null ? "No es <s>" + v + "</s>. " : "") +
+        '<b class="res">' + c.t + " × " + c.n + " = " + c.r + "</b><br>La carta vuelve al mazo.</span>");
+  await espera(J.modo === "profe" ? 1600 : 2400);
+  if(tk !== J.turno) return;
+  await alMazo(el, c, tk);
+  if(tk !== J.turno) return;
+  await sacar(tk);
+}
+
+/* la carta se da vuelta, entra al mazo y el mazo se mezcla */
+async function alMazo(el, c, tk){
+  el.classList.remove("bien", "mal");
+  await voltear(el, false, {duration: 300});
+  if(tk !== J.turno) return;
+  const d = hacia($("mazo-base"), -(Math.min(J.mazo.length, CAPAS) - 1) * 1.6);
+  sfxDesliza();
+  await mover(el, P(d.x, d.y, d.s, 8), {duration: 400, easing: "cubic-bezier(.45,0,.2,1)"});
+  el.remove();
+  if(tk !== J.turno) return;
+  J.actual = null; J.el = null;
+  aviso("");
+  /* Si era la ultima del mazo, volveria a salir de inmediato. Como en la
+     mesa: se rescata una de las listas para que salga otra antes.      */
+  if(!J.mazo.length && J.listas.length){
+    await rescatarUna(tk);
+    if(tk !== J.turno) return;
+  }
+  reinsertar(c);
+  pintarMazo();
+  await mezclaMazo(tk);
+}
+
+/* una carta de las listas vuelve, boca abajo, arriba del mazo */
+async function rescatarUna(tk){
+  /* mejor una que costo en esta ronda: que no vuelva una que siempre supo */
+  const costaron = J.listas.filter(x => J.fallos[x.id]), de = costaron.length ? costaron : J.listas;
+  const c = de[azar(0, de.length - 1)];
+  J.listas.splice(J.listas.indexOf(c), 1);
+  const desde = hacia($("listas-base"));
+  pintarListas(); pintarHUD();
+  const el = crearCarta(c, true);
+  mostrarValor(el, c.r, "lleno bien");
+  poner(el, P(desde.x, desde.y, desde.s, c.rot || 0));
+  $("hueco").appendChild(el);
+  aviso('<span class="tenue">Antes de repetirla, vuelve ' + (costaron.length ? "una que te costó." : "otra.") + "</span>");
+  await espera(500);
+  if(tk !== J.turno){ el.remove(); return; }
+  const d = hacia($("mazo-base"));
+  sfxDesliza();
+  await Promise.all([
+    voltear(el, false, {duration: 420, mudo: true, quieto: true}),
+    mover(el, P(d.x, d.y, d.s, -6), {duration: 520, easing: "cubic-bezier(.45,0,.2,1)"})
+  ]);
+  el.remove();
+  if(tk !== J.turno) return;
+  J.mazo.unshift(c);
+  pintarMazo();
+  aviso("");
+}
+
+/* =====================================================================
+   FIN DE RONDA
+   ===================================================================== */
+async function terminar(tk){
+  J.ocupado = true; J.actual = null; J.el = null;
+  const res = cerrarRonda();
+  aviso("");
+  sfxFin(); confeti();
+  await espera(1000);
+  if(tk !== J.turno) return;
+  pintarFin(res);
+  pantalla("p-fin");
+}
+
+function cerrarRonda(){
+  const ids = J.cartasRonda.map(c => c.id);
+  const res = {
+    total: J.total,
+    primera: ids.filter(id => J.primera[id]).length,
+    mejorRacha: J.mejorRacha,
+    costaron: J.cartasRonda.filter(c => J.fallos[c.id]).sort((a, b) => (J.fallos[b.id] - J.fallos[a.id]) || (a.t - b.t) || (a.n - b.n)),
+    estrellas: []
+  };
+  /* estrellas: solo en modo solo y solo por tablas completas */
+  if(J.modo === "solo" && J.tipo === "normal"){
+    const est = leer("estrellas", {});
+    J.tablas.slice().sort((a, b) => a - b).forEach(t => {
+      let p = 0;
+      for(let n = 1; n <= 10; n++) if(J.primera[t + "x" + n]) p++;
+      const e = p === 10 ? 3 : p >= 8 ? 2 : p >= 5 ? 1 : 0;
+      const antes = est[t] || 0;
+      res.estrellas.push({t: t, e: e, p: p, nueva: e > antes});
+      if(e > antes) est[t] = e;
+    });
+    guardar("estrellas", est);
+  }
+  return res;
+}
+
+function estrellasHTML(e){
+  let s = "";
+  for(let i = 0; i < 3; i++) s += '<i class="' + (i < e ? "si" : "") + '">★</i>';
+  return s;
+}
+
+function pintarFin(res){
+  const perfecto = res.primera === res.total;
+  $("fin-emo").textContent = perfecto ? "🌟" : "🏆";
+  $("fin-tit").textContent = perfecto ? "¡Todas a la primera!" : "¡Mazo terminado!";
+  $("fin-sub").textContent = perfecto ? "Ni una carta volvió al mazo." :
+    "Las que fallaste volvieron al mazo hasta que salieron bien.";
+  $("fin-cifras").innerHTML =
+    '<div class="cifra"><b>' + res.total + "</b><span>cartas</span></div>" +
+    '<div class="cifra"><b>' + res.primera + "</b><span>a la primera</span></div>" +
+    '<div class="cifra"><b>' + res.mejorRacha + "</b><span>mejor racha</span></div>";
+
+  $("fin-estrellas").innerHTML = res.estrellas.length
+    ? '<div class="bloque-fin"><h3>Tus tablas</h3>' + res.estrellas.map(x =>
+        '<div class="fila-est" style="--c2:' + CLARO[x.t] + '"><span class="t">Tabla del ' + x.t + "</span>" +
+        '<span><span class="e">' + estrellasHTML(x.e) + "</span>" + (x.nueva ? '<span class="nueva">¡nueva marca!</span>' : "") +
+        "</span></div>").join("") + "</div>"
+    : "";
+
+  $("fin-costaron").innerHTML = res.costaron.length
+    ? '<div class="bloque-fin"><h3>Estas costaron</h3><div class="costaron">' + res.costaron.map(c =>
+        '<div class="mini-carta">' + cartaResueltaHTML(c) +
+        (J.fallos[c.id] > 1 ? '<span class="veces">×' + J.fallos[c.id] + "</span>" : "") + "</div>").join("") +
+      "</div></div>"
+    : "";
+
+  const b = [];
+  if(res.costaron.length)
+    b.push('<button class="btn coral" id="fin-repasar">🎯 Practicar solo estas<small>' + res.costaron.length +
+           (res.costaron.length === 1 ? " carta" : " cartas") + "</small></button>");
+  b.push('<button class="btn" id="fin-otra">↻ Otra vez</button>');
+  b.push('<button class="btn sec" id="fin-inicio">Cambiar tablas</button>');
+  if(dentroDeLaMesa) b.push('<button class="btn sec" id="fin-mesa">Volver a la mesa</button>');
+  $("fin-btns").innerHTML = b.join("");
+  const costaron = res.costaron.map(c => carta(c.t, c.n));
+  if($("fin-repasar")) $("fin-repasar").onclick = () => { sfxClick(); empezar(barajar(costaron.slice()), "repaso"); };
+  $("fin-otra").onclick = () => {
+    sfxClick();
+    if(J.tipo === "repaso") empezar(barajar(J.cartasRonda.map(c => carta(c.t, c.n))), "repaso");
+    else empezar(armarMazo(J.tablas, J.orden), "normal");
+  };
+  $("fin-inicio").onclick = () => { sfxClick(); irInicio(); };
+  if($("fin-mesa")) $("fin-mesa").onclick = () => { sfxClick(); aLaMesa(); };
+}
+
+/* =====================================================================
+   PANTALLAS
+   ===================================================================== */
+function pantalla(id){
+  document.querySelectorAll(".pantalla").forEach(s => s.classList.toggle("activa", s.id === id));
+  window.scrollTo(0, 0);
+}
+function irInicio(){
+  J.turno++; J.ocupado = true; J.actual = null; J.el = null;
+  limpiarMesa();
+  pintarInicio();
+  pantalla("p-inicio");
+}
+async function salir(){
+  if(J.total && J.listas.length < J.total){
+    const ok = await preguntar("¿Dejar el mazo?", "Llevas " + J.listas.length + " de " + J.total + " cartas listas.", "Salir", "Seguir jugando");
+    if(!ok) return;
+  }
+  irInicio();
+}
+
+let resolverModal = null;
+function preguntar(tit, txt, si, no){
+  $("m-tit").textContent = tit; $("m-txt").textContent = txt;
+  $("m-si").textContent = si; $("m-no").textContent = no;
+  $("modal").classList.remove("oculto");
+  setTimeout(() => $("m-no").focus(), 30);
+  return new Promise(r => { resolverModal = r; });
+}
+function cerrarModal(v){
+  $("modal").classList.add("oculto");
+  if(resolverModal){ const r = resolverModal; resolverModal = null; r(v); }
+}
+
+/* =====================================================================
+   INICIO
+   ===================================================================== */
+function guardarConfig(){ guardar("config", {modo: J.modo, tablas: J.tablas, orden: J.orden}); }
+
+function pintarInicio(){
+  document.querySelectorAll("#sel-modo .modo").forEach(b => {
+    const on = b.dataset.modo === J.modo;
+    b.classList.toggle("on", on); b.setAttribute("aria-pressed", on);
+  });
+  const est = leer("estrellas", {});
+  let h = "";
+  for(let t = 1; t <= 10; t++){
+    const on = J.tablas.indexOf(t) >= 0;
+    h += '<button class="chip' + (on ? " on" : "") + '" data-t="' + t + '" style="--c:' + COLOR[t] + '" aria-pressed="' + on +
+         '" aria-label="Tabla del ' + t + '"><span class="num">' + t + '</span><span class="est">' + estrellasHTML(est[t] || 0) + "</span></button>";
+  }
+  $("sel-tablas").innerHTML = h;
+  $("btn-todas").textContent = J.tablas.length === 10 ? "Ninguna" : "Todas";
+  document.querySelectorAll("#sel-orden .orden").forEach(b => {
+    const on = b.dataset.orden === J.orden;
+    b.classList.toggle("on", on); b.setAttribute("aria-pressed", on);
+  });
+  const n = J.tablas.length * 10;
+  $("btn-jugar").disabled = !n;
+  $("jugar-txt").textContent = !n ? "Elige al menos una tabla" : J.orden === "azar" ? "🔀 Barajar y jugar" : "🃏 Repartir y jugar";
+  $("jugar-sub").textContent = n ? n + " cartas" : "";
+  pintarDificiles();
+}
+
+function dificiles(){
+  const dif = leer("dificiles", {});
+  return Object.keys(dif).filter(id => /^\d+x\d+$/.test(id))
+    .map(id => { const p = id.split("x"); return {c: carta(+p[0], +p[1]), w: dif[id]}; })
+    .sort((a, b) => (b.w - a.w) || (a.c.t - b.c.t) || (a.c.n - b.c.n))
+    .map(x => x.c);
+}
+function pintarDificiles(){
+  const l = dificiles(), b = $("btn-dificiles");
+  b.classList.toggle("oculto", !l.length);
+  if(!l.length) return;
+  b.innerHTML = '<span class="emo">🎯</span><span><b>Las que me cuestan · ' + l.length + (l.length === 1 ? " carta" : " cartas") + "</b>" +
+    '<span class="mini">' + l.slice(0, 8).map(c => '<span style="--c:' + COLOR[c.t] + '">' + c.t + "×" + c.n + "</span>").join("") +
+    (l.length > 8 ? "<span>…</span>" : "") + "</span></span>";
+}
+
+function pintarLogo(){
+  const l = $("logo");
+  const a = crearCarta(carta(3, 4), false), b = crearCarta(carta(7, 8), true), c = crearCarta(carta(6, 9), true);
+  a.classList.add("l1"); b.classList.add("l2"); c.classList.add("l3");
+  c.querySelector(".valor").className = "valor lleno bien";
+  c.querySelector(".valor").textContent = "54";
+  l.append(a, c, b);
+}
+function pintarFondo(){
+  const f = $("fondo"), sim = ["×", "×", "×", "2", "3", "4", "5", "6", "7", "8", "9", "=", "×", "10"];
+  for(let i = 0; i < 16; i++){
+    const s = document.createElement("span");
+    s.textContent = sim[i % sim.length];
+    s.style.left = (Math.random() * 100) + "%";
+    s.style.fontSize = azar(18, 46) + "px";
+    s.style.animationDuration = azar(20, 36) + "s";
+    s.style.animationDelay = -azar(0, 34) + "s";
+    f.appendChild(s);
+  }
+}
+function pintarSonido(){
+  const t = J.sonido ? "🔊" : "🔇";
+  $("btn-sonido").textContent = t; $("btn-sonido-ini").textContent = t;
+}
+
+/* =====================================================================
+   EVENTOS
+   ===================================================================== */
+$("sel-modo").onclick = e => {
+  const b = e.target.closest(".modo"); if(!b) return;
+  J.modo = b.dataset.modo; guardarConfig(); sfxClick(); pintarInicio();
+};
+$("sel-tablas").onclick = e => {
+  const b = e.target.closest(".chip"); if(!b) return;
+  const t = +b.dataset.t, i = J.tablas.indexOf(t);
+  if(i >= 0) J.tablas.splice(i, 1); else { J.tablas.push(t); J.tablas.sort((x, y) => x - y); }
+  guardarConfig(); sfxTic(); pintarInicio();
+};
+$("btn-todas").onclick = () => {
+  J.tablas = J.tablas.length === 10 ? [] : [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
+  guardarConfig(); sfxClick(); pintarInicio();
+};
+$("sel-orden").onclick = e => {
+  const b = e.target.closest(".orden"); if(!b) return;
+  J.orden = b.dataset.orden; guardarConfig(); sfxClick(); pintarInicio();
+};
+$("btn-jugar").onclick = () => { if(J.tablas.length) empezar(armarMazo(J.tablas, J.orden), "normal"); };
+$("btn-dificiles").onclick = () => { const l = dificiles(); if(l.length) empezar(barajar(l), "repaso"); };
+$("btn-borrar").onclick = async () => {
+  const ok = await preguntar("¿Borrar el avance?", "Se borran las estrellas y las cartas que te cuestan, solo en este aparato.", "Borrar", "Cancelar");
+  if(!ok) return;
+  try{ localStorage.removeItem(CLAVE + ".estrellas"); localStorage.removeItem(CLAVE + ".dificiles"); }catch(e){}
+  pintarInicio();
+};
+function alternarSonido(){
+  J.sonido = !J.sonido;
+  guardar("sonido", J.sonido);
+  pintarSonido();
+  if(J.sonido) sfxBienSuave();
+}
+$("btn-sonido").onclick = alternarSonido;
+$("btn-sonido-ini").onclick = alternarSonido;
+$("btn-salir").onclick = salir;
+
+/* Dentro de la mesa (tablas-al-vuelo abre este juego en un marco): se
+   habla con ella por mensajes. La mesa avisa cuando se aprieta el atras
+   del celular, y cuando cierra el juego.                                */
+const dentroDeLaMesa = parent !== window;
+function aLaMesa(){ parent.postMessage({tablas: "cerrar"}, "*"); }
+window.addEventListener("message", e => {
+  if(!dentroDeLaMesa || e.source !== parent || !e.data) return;
+  const id = document.querySelector(".pantalla.activa").id;
+  if(e.data.tablas === "atras"){
+    if(!$("modal").classList.contains("oculto")) cerrarModal(false);
+    else if(id === "p-juego") salir();
+    else aLaMesa();
+  }else if(e.data.tablas === "cerrando" && id === "p-fin") irInicio();
+});
+
+$("teclado").onclick = e => {
+  const b = e.target.closest("button"); if(!b) return;
+  if(b.dataset.d) tecla(b.dataset.d);
+  else if(b.id === "t-borra") borrar();
+  else if(b.id === "t-ok") responder();
+};
+$("aviso").onclick = e => {
+  if(e.target.closest("#btn-duda") && !J.ocupado && J.actual && J.modo === "solo") fallo(null);
+};
+$("btn-bien").onclick = () => marcaProfe(true);
+$("btn-mal").onclick = () => marcaProfe(false);
+
+$("m-si").onclick = () => cerrarModal(true);
+$("m-no").onclick = () => cerrarModal(false);
+$("modal").onclick = e => { if(e.target === $("modal")) cerrarModal(false); };
+
+/* el teclado fisico tambien sirve, y hunde la tecla en pantalla */
+function hundir(sel){
+  const b = document.querySelector(sel); if(!b) return;
+  b.classList.add("pulsa");
+  setTimeout(() => b.classList.remove("pulsa"), 110);
+}
+document.addEventListener("keydown", e => {
+  if(!$("modal").classList.contains("oculto")){ if(e.key === "Escape") cerrarModal(false); return; }
+  if(!$("p-juego").classList.contains("activa")) return;
+  if(e.key === "Escape"){ salir(); return; }
+  if(J.modo === "solo"){
+    if(/^[0-9]$/.test(e.key)){ e.preventDefault(); hundir('.tecla[data-d="' + e.key + '"]'); tecla(e.key); }
+    else if(e.key === "Backspace"){ e.preventDefault(); hundir("#t-borra"); borrar(); }
+    else if(e.key === "Enter"){ e.preventDefault(); if(J.entrada) hundir("#t-ok"); responder(); }
+  }else{
+    if(e.key === "ArrowRight" || e.key === "Enter"){ e.preventDefault(); hundir("#btn-bien"); marcaProfe(true); }
+    else if(e.key === "ArrowLeft"){ e.preventDefault(); hundir("#btn-mal"); marcaProfe(false); }
+  }
+});
+document.addEventListener("touchstart", () => {}, {passive: true});   /* :active en iPhone */
+
+/* =====================================================================
+   ARRANQUE
+   ===================================================================== */
+(function(){
+  const cfg = leer("config", {});
+  if(cfg.modo === "solo" || cfg.modo === "profe") J.modo = cfg.modo;
+  if(Array.isArray(cfg.tablas)) J.tablas = cfg.tablas.filter(t => t >= 1 && t <= 10 && t === Math.floor(t))
+                                                     .filter((t, i, a) => a.indexOf(t) === i).sort((a, b) => a - b);
+  if(cfg.orden === "asc" || cfg.orden === "desc" || cfg.orden === "azar") J.orden = cfg.orden;
+  J.sonido = leer("sonido", true) !== false;
+})();
+pintarFondo();
+pintarLogo();
+pintarSonido();
+pintarInicio();
+</script>
+<script src="../assets/js/demo-tablas-al-vuelo.js"></script>
+</body>
+</html>

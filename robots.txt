@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://jluckmann.netlify.app/sitemap.xml

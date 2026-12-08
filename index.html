@@ -1,355 +1,339 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es-CL">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>Jaime Luckmann · Ingeniero Civil Matemático</title>
-    <meta name="description" content="Portafolio de Jaime Luckmann, Ingeniero Civil Matemático. Wurlitzer, Cuentas Claras, juegos de matemática y clases particulares." />
+    <meta name="description" content="Jaime Luckmann, Ingeniero Civil Matemático de la Universidad de Concepción. Modelación, simulación y optimización; análisis de datos; automatización y dashboards; desarrollo web y enseñanza." />
+    <link rel="canonical" href="https://jluckmann.netlify.app/" />
     <meta property="og:type" content="website" />
     <meta property="og:title" content="Jaime Luckmann · Ingeniero Civil Matemático" />
-    <meta property="og:description" content="Enseño matemática y creo aplicaciones web, desde la idea hasta el código." />
-    <meta property="og:image" content="https://jluckmann.netlify.app/assets/img/avatar-jaime.png" />
-    <meta name="theme-color" content="#f5f5f7" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)" />
-    <link rel="icon" href="assets/img/avatar-jaime.ico" />
+    <meta property="og:description" content="Modelación, simulación y optimización; análisis de datos; automatización y dashboards; desarrollo web y enseñanza." />
+    <meta property="og:url" content="https://jluckmann.netlify.app/" />
+    <meta property="og:locale" content="es_CL" />
+    <meta property="og:site_name" content="Jaime Luckmann" />
+    <meta property="og:image" content="https://jluckmann.netlify.app/assets/portafolio/og.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Jaime Luckmann, Ingeniero Civil Matemático, junto al gráfico de su tesis" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#0d0d0d" />
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/portafolio/favicon-32.png" />
+    <link rel="apple-touch-icon" href="assets/portafolio/apple-touch-icon.png" />
+    <script>
+      // Enlaces antiguos de una sola página (/#wurlitzer, /#tesis…): llevan a la ficha nueva
+      (function () {
+        var to = {
+          wurlitzer: "proyectos/wurlitzer.html",
+          "paz-moreno": "proyectos/paz-moreno.html",
+          tesis: "proyectos/tesis.html",
+          simulacion: "proyectos/tesis.html#simulacion",
+          "cuentas-claras": "https://cuentasclaras-x8u4.onrender.com/",
+          symo: "proyectos/symo.html",
+          juegos: "proyectos/juegos-de-matematica.html",
+          experiencia: "experiencia.html",
+          habilidades: "experiencia.html#habilidades",
+          "sobre-mi": "experiencia.html#sobre-mi",
+          "juegos-de-mesa": "experiencia.html#sobre-mi",
+          clases: "clases.html",
+          indice: "#proyectos",
+          "mas-proyectos": "#proyectos"
+        }[location.hash.slice(1)];
+        if (!to) return;
+        if (to.charAt(0) === "#") history.replaceState(null, "", to);
+        else location.replace(to);
+      })();
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&display=swap" rel="stylesheet" />
-    <!-- Solo las letras de «Matemática sin miedo», con la tipografía de la página de clases -->
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&text=Matem%C3%A1ticasnido%20&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="assets/css/portafolio.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&family=Geist:wght@400..700&family=Geist+Mono:wght@400;500&family=Rubik:wght@600;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="assets/css/sitio.css" />
+    <link rel="preload" as="image" href="assets/portafolio/wurlitzer/pide-300.webp" imagesrcset="assets/portafolio/wurlitzer/pide-300.webp 300w, assets/portafolio/wurlitzer/pide.webp 600w" imagesizes="(max-width: 60rem) 45vw, 17rem" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Jaime Luckmann",
+        "jobTitle": "Ingeniero Civil Matemático",
+        "url": "https://jluckmann.netlify.app/",
+        "image": "https://jluckmann.netlify.app/assets/portafolio/og.jpg",
+        "alumniOf": { "@type": "CollegeOrUniversity", "name": "Universidad de Concepción" },
+        "address": { "@type": "PostalAddress", "addressLocality": "Talcahuano", "addressRegion": "Biobío", "addressCountry": "CL" },
+        "knowsAbout": ["Modelación matemática", "Métodos numéricos", "Análisis de datos", "Desarrollo web", "Python", "Django"],
+        "sameAs": ["https://www.linkedin.com/in/jluckmannc/"]
+      }
+    </script>
     <script>
-      // Mismo tema que la página de clases, aplicado antes de pintar
+      // El mismo tema que las páginas de clases, aplicado antes de pintar
       (function () {
         var d = document.documentElement;
         d.classList.add("js");
+        var t = null;
         try {
-          var t = localStorage.getItem("theme");
-          if (t === "dark" || (!t && matchMedia("(prefers-color-scheme: dark)").matches)) d.classList.add("dark");
+          t = localStorage.getItem("theme");
         } catch (e) {}
+        // Oscuro por defecto; claro solo si la persona lo eligió
+        if (t !== "light") d.classList.add("dark");
       })();
     </script>
   </head>
   <body>
-    <a class="skip" href="#proyectos">Saltar a los proyectos</a>
+    <a class="skip" href="#contenido">Saltar al contenido</a>
 
     <header class="nav" id="nav">
-      <div class="nav-inner">
-        <a class="nav-brand" href="#top">Jaime Luckmann</a>
+      <div class="wrap nav-inner">
+        <a class="nav-brand" href="index.html">Jaime Luckmann</a>
         <nav class="nav-links" aria-label="Principal">
-          <a href="#proyectos" data-section="proyectos">Proyectos</a>
-          <a href="clases.html">Clases</a>
-          <a href="#sobre-mi" data-section="sobre-mi">Sobre mí</a>
-          <a href="#contacto" data-section="contacto">Contacto</a>
+          <a href="index.html" aria-current="page">Inicio</a>
+          <a href="#proyectos">Proyectos</a>
+          <a href="experiencia.html">Experiencia y formación</a>
+          <a href="#contacto">Contacto</a>
         </nav>
-        <button class="nav-menu-btn" type="button" aria-expanded="false" aria-controls="nav-sheet" aria-label="Abrir menú">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path class="l1" d="M4 8h16" /><path class="l2" d="M4 16h16" /></svg>
-        </button>
+        <button class="nav-menu-btn" type="button" aria-expanded="false" aria-controls="nav-sheet" aria-label="Abrir menú">Menú<svg viewBox="0 0 24 24" aria-hidden="true"><path class="l1" d="M5 8h14" /><path class="l2" d="M5 16h14" /></svg></button>
       </div>
     </header>
-    <!-- Fuera de la barra para que su desenfoque vea el contenido de la página -->
-    <div class="nav-sheet" id="nav-sheet" hidden>
+    <nav class="nav-sheet" id="nav-sheet" aria-label="Menú">
+      <a href="index.html" aria-current="page">Inicio</a>
       <a href="#proyectos">Proyectos</a>
-      <a href="clases.html">Clases particulares</a>
-      <a href="#sobre-mi">Sobre mí</a>
+      <a href="experiencia.html">Experiencia y formación</a>
       <a href="#contacto">Contacto</a>
-    </div>
+    </nav>
 
-    <main id="top">
+    <main id="contenido" class="wrap">
       <!-- ============================================================ -->
-      <!-- Portada                                                        -->
+      <!-- Quién soy: nombre, título, áreas y herramientas               -->
       <!-- ============================================================ -->
-      <section class="hero" aria-labelledby="hero-title">
-        <div class="hero-text">
-          <img class="hero-avatar" src="assets/portafolio/avatar.webp" alt="" width="480" height="480" />
-          <p class="eyebrow">Ingeniero Civil Matemático</p>
-          <h1 id="hero-title" class="t-display">Jaime Luckmann</h1>
-          <p class="t-lead hero-lead">Enseño matemática y creo aplicaciones web, desde la idea hasta el código.</p>
-          <div class="hero-actions">
-            <a class="btn btn-primary" href="#proyectos">Ver proyectos</a>
-            <a class="link-arrow" href="clases.html">Clases particulares<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5" /></svg></a>
-          </div>
+      <section class="hero" aria-labelledby="nombre">
+        <!-- El nombre se dibuja con partículas que decantan con el modelo de
+             Vesilind, el de la tesis (assets/js/portada.js). Sin JavaScript
+             se ve el texto. -->
+        <div class="name">
+          <h1 id="nombre" class="t-display name-text" aria-label="Jaime Luckmann">Jaime <br /><em>Luckmann</em><span class="name-dot" aria-hidden="true">.</span></h1>
         </div>
-
-        <div class="hero-devices">
-          <a class="hero-device hero-device--left" href="#cuentas-claras" aria-label="Ver Cuentas Claras">
-            <span class="phone"><span class="phone-frame"><img src="assets/portafolio/cuentas-claras/resultado.webp" alt="" width="600" height="1298" /></span></span>
-          </a>
-          <a class="hero-device hero-device--center" href="#wurlitzer" aria-label="Ver Wurlitzer">
-            <span class="phone"><span class="phone-frame"><img src="assets/portafolio/wurlitzer/movil.webp" alt="" width="600" height="1298" fetchpriority="high" /></span></span>
-          </a>
-          <a class="hero-device hero-device--right" href="#juegos" aria-label="Ver los juegos de matemática">
-            <span class="phone"><span class="phone-frame"><img src="assets/portafolio/juegos/carrera-de-perritos.webp" alt="" width="600" height="1298" /></span></span>
-          </a>
-        </div>
-      </section>
-
-      <!-- ============================================================ -->
-      <!-- Proyectos                                                      -->
-      <!-- ============================================================ -->
-      <section class="section" id="proyectos" aria-labelledby="proyectos-title">
-        <header class="section-head reveal">
-          <h2 id="proyectos-title" class="t-h2">Proyectos</h2>
-          <p class="t-lead">Tres aplicaciones que diseñé y programé de principio a fin.</p>
-        </header>
-
-        <!-- Wurlitzer -->
-        <article class="stage stage--wurlitzer reveal" id="wurlitzer" aria-labelledby="wurlitzer-title">
-          <div class="stage-head">
-            <div class="stage-intro">
-              <p class="stage-kicker">Plataforma web para eventos de baile</p>
-              <h3 id="wurlitzer-title" class="stage-title stage-title--logo">
-                <img src="assets/portafolio/wurlitzer/logotipo.svg" alt="Wurlitzer" width="1200" height="234" />
-              </h3>
-              <p class="stage-headline">Tu cabina musical. <span>La gente pide canciones desde el celular, el anfitrión decide qué suena y después todos votan lo que&nbsp;sonó.</span></p>
-            </div>
-            <div class="stage-aside">
-              <dl class="stage-facts">
-                <div><dt>Mi parte</dt><dd>Producto, diseño y desarrollo</dd></div>
-                <div><dt>Tecnología</dt><dd>Django, PostgreSQL, API de Spotify, app instalable</dd></div>
-              </dl>
-              <div class="stage-links">
-                <a class="btn btn-stage" href="https://wurlitzer.app" target="_blank" rel="noopener noreferrer">wurlitzer.app<svg class="ext" viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 10.5 10.5 5.5M6.5 5.5h4v4" /></svg></a>
-                <a class="link-arrow" href="https://www.instagram.com/wurlitzer.app/" target="_blank" rel="noopener noreferrer">@wurlitzer.app<svg class="ext" viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 10.5 10.5 5.5M6.5 5.5h4v4" /></svg></a>
-              </div>
-            </div>
+        <div class="hero-info">
+          <p class="intro-id"><strong>Ingeniero Civil Matemático</strong><span>Universidad de Concepción</span></p>
+          <div class="hero-work">
+            <ul class="areas" aria-label="Áreas de trabajo">
+              <li>Modelación, simulación y optimización</li>
+              <li>Análisis de datos y estadística aplicada</li>
+              <li>Automatización de procesos <span class="sep">·</span> <br class="br-m" />Dashboards y monitoreo</li>
+              <li>Desarrollo web <span class="sep">·</span> <br class="br-m" />Enseñanza y facilitación</li>
+            </ul>
+            <ul class="tools" aria-label="Herramientas">
+              <li>Python</li>
+              <li>MATLAB</li>
+              <li>JavaScript</li>
+              <li>Django</li>
+              <li>PostgreSQL</li>
+              <li>Git</li>
+            </ul>
           </div>
-
-          <figure class="browser">
-            <div class="browser-bar" aria-hidden="true"><i></i><i></i><i></i><span class="browser-url">wurlitzer.app</span></div>
-            <img src="assets/portafolio/wurlitzer/web.webp" alt="Portada de Wurlitzer: «Que tu gente no solo baile la noche. Que la sienta suya.», con el botón Crear mi espacio" width="1600" height="1000" loading="lazy" decoding="async" />
-          </figure>
-
-          <div class="gallery" data-gallery>
-            <div class="gallery-track" tabindex="0" role="region" aria-label="Vistas de Wurlitzer" id="gal-wurlitzer">
-              <ul class="gallery-list">
-                <li class="gallery-item">
-                  <div class="shot shot--wz"><img src="assets/portafolio/wurlitzer/jornada.webp" alt="Generar la jornada: fecha y lugar, 48 canciones, nombre y tendencias, con el botón Generar la jornada" width="600" height="628" loading="lazy" decoding="async" /></div>
-                  <p class="cap"><strong>Generar la jornada</strong>La noche se arma con tu repertorio.</p>
-                </li>
-                <li class="gallery-item">
-                  <div class="shot shot--wz"><img src="assets/portafolio/wurlitzer/pide.webp" alt="Pide tu canción: buscador, filtros por estilo y canciones con el botón Pedir" width="600" height="1152" loading="lazy" decoding="async" /></div>
-                  <p class="cap"><strong>Pide tu canción</strong>Con un QR, sin instalar nada.</p>
-                </li>
-                <li class="gallery-item">
-                  <div class="shot shot--wz"><img src="assets/portafolio/wurlitzer/pedidos.webp" alt="Los pedidos de esta noche: 12 pedidas por 9 personas, agrupadas por estilo, con opciones para aceptarlas o excluirlas" width="600" height="970" loading="lazy" decoding="async" /></div>
-                  <p class="cap"><strong>Los pedidos de la noche</strong>Tú decides qué entra.</p>
-                </li>
-                <li class="gallery-item">
-                  <div class="shot shot--wz"><img src="assets/portafolio/wurlitzer/vota.webp" alt="Votación de una canción que sonó, con botones de me gusta y no me gusta" width="600" height="899" loading="lazy" decoding="async" /></div>
-                  <p class="cap"><strong>Vota lo que sonó</strong>Canción por canción, después del evento.</p>
-                </li>
-                <li class="gallery-item">
-                  <div class="shot shot--wz"><img src="assets/portafolio/wurlitzer/match.webp" alt="Match musical con Camila y las canciones que tienen en común" width="600" height="1003" loading="lazy" decoding="async" /></div>
-                  <p class="cap"><strong>Matches</strong>Quién siente la música igual que tú.</p>
-                </li>
-                <li class="gallery-item">
-                  <div class="shot shot--wz"><img src="assets/portafolio/wurlitzer/racha.webp" alt="Racha de cuatro participaciones seguidas en Tu Academia" width="600" height="609" loading="lazy" decoding="async" /></div>
-                  <p class="cap"><strong>Racha</strong>Para quienes vuelven cada semana.</p>
-                </li>
-              </ul>
-            </div>
-            <div class="gallery-controls">
-              <button type="button" class="gallery-btn" data-prev aria-controls="gal-wurlitzer" aria-label="Anterior"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3.5 5.5 8 10 12.5" /></svg></button>
-              <button type="button" class="gallery-btn" data-next aria-controls="gal-wurlitzer" aria-label="Siguiente"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5" /></svg></button>
-            </div>
-          </div>
-        </article>
-
-        <!-- Cuentas Claras -->
-        <article class="stage stage--cuentas reveal" id="cuentas-claras" aria-labelledby="cuentas-title">
-          <div class="stage-head">
-            <div class="stage-intro">
-              <p class="stage-kicker">Aplicación web para gastos compartidos</p>
-              <h3 id="cuentas-title" class="stage-title stage-title--mark">
-                <img src="assets/portafolio/cuentas-claras/logo.svg" alt="" width="578" height="524" />Cuentas Claras
-              </h3>
-              <p class="stage-headline">Quién le paga a quién, sin hacer cuentas. <span>Anotas quién pagó qué y calcula las transferencias, con la menor cantidad&nbsp;posible.</span></p>
-            </div>
-            <div class="stage-aside">
-              <dl class="stage-facts">
-                <div><dt>Mi parte</dt><dd>Algoritmo, diseño y desarrollo</dd></div>
-                <div><dt>Tecnología</dt><dd>Django, JavaScript, Tailwind CSS, PDF con fpdf2</dd></div>
-              </dl>
-              <div class="stage-links">
-                <a class="btn btn-stage" href="https://cuentasclaras-x8u4.onrender.com/" target="_blank" rel="noopener noreferrer">Probar Cuentas Claras<svg class="ext" viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 10.5 10.5 5.5M6.5 5.5h4v4" /></svg></a>
-                <a class="link-arrow" href="https://cuentasclaras-x8u4.onrender.com/acerca-de/" target="_blank" rel="noopener noreferrer">Cómo nació<svg class="ext" viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 10.5 10.5 5.5M6.5 5.5h4v4" /></svg></a>
-              </div>
-            </div>
-          </div>
-
-          <figure class="browser">
-            <div class="browser-bar" aria-hidden="true"><i></i><i></i><i></i><span class="browser-url">cuentasclaras-x8u4.onrender.com</span></div>
-            <img src="assets/portafolio/cuentas-claras/web.webp" alt="Portada de Cuentas Claras: «Divide los gastos del grupo de forma clara y justa», junto a un ejemplo de quién le paga a quién" width="1600" height="1000" loading="lazy" decoding="async" />
-          </figure>
-
-          <div class="gallery" data-gallery>
-            <div class="gallery-track" tabindex="0" role="region" aria-label="Vistas de Cuentas Claras en el celular" id="gal-cuentas">
-              <ul class="gallery-list">
-                <li class="gallery-item">
-                  <div class="phone"><div class="phone-frame"><img src="assets/portafolio/cuentas-claras/gastos.webp" alt="Paso 2, Gastos: qué se pagó, el monto, quién pagó y entre quiénes se divide" width="600" height="1298" loading="lazy" decoding="async" /></div></div>
-                  <p class="cap"><strong>Gastos</strong>Quién pagó y entre quiénes se divide.</p>
-                </li>
-                <li class="gallery-item">
-                  <div class="phone"><div class="phone-frame"><img src="assets/portafolio/cuentas-claras/reparto.webp" alt="Paso 3, Reparto: cuánto le toca a cada persona, con un total de 57.700 pesos" width="600" height="1298" loading="lazy" decoding="async" /></div></div>
-                  <p class="cap"><strong>Reparto</strong>Cuánto le toca a cada uno.</p>
-                </li>
-                <li class="gallery-item">
-                  <div class="phone"><div class="phone-frame"><img src="assets/portafolio/cuentas-claras/resultado.webp" alt="Paso 4, Resultado: quién le paga a quién, con botones para descargar el PDF, la imagen o copiar" width="600" height="1298" loading="lazy" decoding="async" /></div></div>
-                  <p class="cap"><strong>Resultado</strong>Quién le paga a quién, en PDF o imagen.</p>
-                </li>
-                <li class="gallery-item">
-                  <div class="phone"><div class="phone-frame"><img src="assets/portafolio/cuentas-claras/movil.webp" alt="Portada de Cuentas Claras en el celular, con el botón Dividir una cuenta" width="600" height="1298" loading="lazy" decoding="async" /></div></div>
-                  <p class="cap"><strong>Inicio</strong>Gratis y sin crear cuenta.</p>
-                </li>
-              </ul>
-            </div>
-            <div class="gallery-controls">
-              <button type="button" class="gallery-btn" data-prev aria-controls="gal-cuentas" aria-label="Anterior"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3.5 5.5 8 10 12.5" /></svg></button>
-              <button type="button" class="gallery-btn" data-next aria-controls="gal-cuentas" aria-label="Siguiente"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5" /></svg></button>
-            </div>
-          </div>
-        </article>
-
-        <!-- Juegos de matemática -->
-        <article class="stage stage--juegos reveal" id="juegos" aria-labelledby="juegos-title">
-          <div class="stage-head">
-            <div class="stage-intro">
-              <p class="stage-kicker">Juegos educativos para mis alumnos</p>
-              <h3 id="juegos-title" class="stage-title">Juegos de matemática</h3>
-              <p class="stage-headline">En estos juegos nadie te apura. <span>Si te equivocas, la pregunta vuelve a salir hasta que la respondes&nbsp;bien.</span></p>
-            </div>
-            <div class="stage-aside">
-              <dl class="stage-facts">
-                <div><dt>Mi parte</dt><dd>Diseño de los juegos y desarrollo</dd></div>
-                <div><dt>Tecnología</dt><dd>HTML, CSS y JavaScript, en el navegador del celular</dd></div>
-              </dl>
-              <div class="stage-links">
-                <a class="btn btn-stage" href="juegos.html">Jugar</a>
-                <a class="link-arrow" href="material.html">Guías imprimibles<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5" /></svg></a>
-              </div>
-            </div>
-          </div>
-
-          <div class="gallery" data-gallery>
-            <div class="gallery-track" tabindex="0" role="region" aria-label="Pantallas de los juegos" id="gal-juegos">
-              <ul class="gallery-list">
-                <li class="gallery-item">
-                  <div class="phone"><div class="phone-frame"><img src="assets/portafolio/juegos/carrera-de-perritos.webp" alt="Carrera de perritos: cuatro perritos en la pista y la pregunta (−2) + 1 con cuatro alternativas" width="600" height="1298" loading="lazy" decoding="async" /></div></div>
-                  <p class="cap"><strong>Carrera de perritos</strong>Suma de números positivos y negativos.</p>
-                </li>
-                <li class="gallery-item">
-                  <div class="phone"><div class="phone-frame"><img src="assets/portafolio/juegos/signo-ninja.webp" alt="Signo Ninja: etapas de sumas y restas con signo" width="600" height="1298" loading="lazy" decoding="async" /></div></div>
-                  <p class="cap"><strong>Signo Ninja</strong>Sumas y restas con signo, por etapas.</p>
-                </li>
-                <li class="gallery-item">
-                  <div class="phone"><div class="phone-frame"><img src="assets/portafolio/juegos/la-cafeteria.webp" alt="La Cafetería: juegos de fracciones en el mesón del chocolate, la barra y el estanque" width="600" height="1298" loading="lazy" decoding="async" /></div></div>
-                  <p class="cap"><strong>La Cafetería</strong>Fracciones, decimales y mínimo común múltiplo.</p>
-                </li>
-                <li class="gallery-item">
-                  <div class="phone"><div class="phone-frame"><img src="assets/portafolio/juegos/la-cafeteria-juego.webp" alt="Nivel Partes iguales: tres barras de chocolate y la pregunta ¿Cuál es justa?" width="600" height="1298" loading="lazy" decoding="async" /></div></div>
-                  <p class="cap"><strong>Partes iguales</strong>Un nivel de La Cafetería.</p>
-                </li>
-                <li class="gallery-item">
-                  <div class="phone"><div class="phone-frame"><img src="assets/portafolio/juegos/tablas-al-vuelo.webp" alt="Tablas al vuelo: cartas de multiplicar, repaso del día y juegos para practicar" width="600" height="1298" loading="lazy" decoding="async" /></div></div>
-                  <p class="cap"><strong>Tablas al vuelo</strong>Tablas de multiplicar del 1 al 10.</p>
-                </li>
-                <li class="gallery-item">
-                  <div class="phone"><div class="phone-frame"><img src="assets/portafolio/juegos/guirnalda-embrujada.webp" alt="La guirnalda embrujada: niveles para completar patrones que se repiten" width="600" height="1298" loading="lazy" decoding="async" /></div></div>
-                  <p class="cap"><strong>La guirnalda embrujada</strong>Patrones que se repiten.</p>
-                </li>
-              </ul>
-            </div>
-            <div class="gallery-controls">
-              <button type="button" class="gallery-btn" data-prev aria-controls="gal-juegos" aria-label="Anterior"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3.5 5.5 8 10 12.5" /></svg></button>
-              <button type="button" class="gallery-btn" data-next aria-controls="gal-juegos" aria-label="Siguiente"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5" /></svg></button>
-            </div>
-          </div>
-        </article>
-      </section>
-
-      <!-- ============================================================ -->
-      <!-- Clases particulares                                            -->
-      <!-- ============================================================ -->
-      <section class="section" id="clases" aria-labelledby="clases-title">
-        <header class="section-head reveal">
-          <h2 id="clases-title" class="t-h2">Clases particulares</h2>
-          <p class="t-lead">Matemática y física, para estudiantes escolares y universitarios.</p>
-        </header>
-
-        <article class="stage stage--clases reveal" aria-labelledby="clases-stage-title">
-          <div class="stage-head">
-            <div class="stage-intro">
-              <p class="stage-kicker">Online y presencial en Talcahuano y alrededores</p>
-              <h3 id="clases-stage-title" class="stage-title stage-title--serif">Matemática sin miedo</h3>
-              <p class="stage-headline">A tu ritmo, con calma y claridad. <span>Preparo el material y los juegos que usamos en&nbsp;clase.</span></p>
-            </div>
-            <div class="stage-aside">
-              <dl class="stage-facts">
-                <div><dt>Niveles</dt><dd>Básica, media y universidad</dd></div>
-                <div><dt>Ramos</dt><dd>Álgebra, cálculo, métodos numéricos, lógica y física</dd></div>
-              </dl>
-              <div class="stage-links">
-                <a class="btn btn-stage" href="clases.html">Ver clases particulares</a>
-                <a class="link-arrow" href="testimonios.html">Testimonios<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5" /></svg></a>
-              </div>
-            </div>
-          </div>
-
-          <div class="clases-visual">
-            <a class="browser browser--link" href="clases.html" aria-label="Ir a la página de clases particulares">
-              <span class="browser-bar" aria-hidden="true"><i></i><i></i><i></i><span class="browser-url">jluckmann.netlify.app/clases</span></span>
-              <img src="assets/portafolio/clases/web.webp" alt="" width="1600" height="1000" loading="lazy" decoding="async" />
-            </a>
-            <a class="guides" href="material.html" aria-label="Ver el material de clases">
-              <img class="guide guide--1" src="assets/img/material/vaso-lleno-1.webp" alt="" width="600" height="776" loading="lazy" decoding="async" />
-              <img class="guide guide--2" src="assets/img/material/solidos-revolucion-1.webp" alt="" width="600" height="849" loading="lazy" decoding="async" />
-              <img class="guide guide--3" src="assets/img/material/gran-carrera-enteros-1.webp" alt="" width="600" height="776" loading="lazy" decoding="async" />
-              <span class="guides-cap">Guías que preparo para cada nivel</span>
-            </a>
-          </div>
-        </article>
-      </section>
-
-      <!-- ============================================================ -->
-      <!-- Sobre mí                                                       -->
-      <!-- ============================================================ -->
-      <section class="section about" id="sobre-mi" aria-labelledby="sobre-title">
-        <div class="about-grid reveal">
-          <img class="about-avatar" src="assets/portafolio/avatar.webp" alt="Ilustración de Jaime Luckmann" width="480" height="480" loading="lazy" decoding="async" />
-          <div>
-            <h2 id="sobre-title" class="t-h2">Sobre mí</h2>
-            <p class="t-lead about-lead">Soy Ingeniero Civil Matemático de la Universidad de Concepción. He sido ayudante, tutor y docente en educación superior. Hoy hago clases particulares y diseño y programo mis propias aplicaciones.</p>
-            <dl class="facts">
-              <div><dt>Formación</dt><dd>Ingeniería Civil Matemática, Universidad de Concepción</dd></div>
-              <div><dt>Enseñanza</dt><dd>Matemática escolar y universitaria, y física</dd></div>
-              <div><dt>Desarrollo</dt><dd>Python, Django, JavaScript y PostgreSQL</dd></div>
-            </dl>
+          <div class="intro-actions">
+            <a class="btn btn-primary" href="experiencia.html">Experiencia y formación</a>
+            <a class="btn btn-ghost" href="#proyectos">Proyectos</a>
           </div>
         </div>
       </section>
 
       <!-- ============================================================ -->
-      <!-- Contacto                                                       -->
+      <!-- El trabajo, en el orden acordado: tesis → encargos →          -->
+      <!-- enseñanza → ideas propias. Cada caso se entiende sin abrir su -->
+      <!-- ficha; las fichas están en proyectos/.                        -->
       <!-- ============================================================ -->
-      <section class="section contact" id="contacto" aria-labelledby="contacto-title">
-        <div class="contact-card reveal">
-          <h2 id="contacto-title" class="t-h2">Conversemos.</h2>
-          <p class="t-lead">Para un proyecto, una colaboración o clases.</p>
-          <div class="contact-actions">
-            <a class="btn btn-primary" href="mailto:jluckmann.math@gmail.com">Escríbeme un correo</a>
-            <a class="btn btn-secondary" href="https://www.linkedin.com/in/jluckmannc/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-            <a class="btn btn-secondary" href="https://wa.me/56958733947" target="_blank" rel="noopener noreferrer">WhatsApp</a>
-          </div>
-          <p class="contact-mail">jluckmann.math@gmail.com</p>
-        </div>
+      <div class="work" id="proyectos">
+        <h2 class="visually-hidden">Proyectos</h2>
+
+        <!-- Cada caso: titular (lleva a su ficha), el texto acordado, una
+             prueba visual y una acción. Las galerías viven en las fichas. -->
+
+        <!-- 1. La tesis -->
+        <section class="chapter" aria-labelledby="cap-tesis">
+          <h2 id="cap-tesis" class="chapter-title">Investigación</h2>
+          <article class="story story--thesis" aria-labelledby="tesis-title">
+            <div class="story-text">
+              <h3 id="tesis-title" class="story-title"><a href="proyectos/tesis.html">Recuperación de agua en minería y tratamiento de aguas&nbsp;servidas</a></h3>
+              <p class="story-body">¿Cuánto podemos confiar en los modelos que orientan las decisiones en la industria? En mi tesis simulé ensayos reales de sedimentación para medir qué tan bien los explicaba cada modelo. De ese trabajo salió el Selector de funciones de flujo, un método que usa los datos de cada ensayo para recomendar qué modelo conviene en cada&nbsp;caso.</p>
+              <p class="story-go"><a class="go" href="proyectos/tesis.html">Explorar la investigación<svg class="go-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9.5M8.5 4l4 4-4 4" /></svg></a></p>
+            </div>
+            <figure class="story-media">
+              <a class="shot shot--chart" href="proyectos/tesis.html" tabindex="-1" aria-hidden="true">
+                <svg class="tc tc-w" viewBox="0 0 720 440" aria-hidden="true" focusable="false"><style>@keyframes tc-w-lvl{0.00%{transform:translateY(-273.30px)}6.35%{transform:translateY(-264.29px)}8.39%{transform:translateY(-253.45px)}8.97%{transform:translateY(-242.31px)}9.51%{transform:translateY(-232.07px)}10.98%{transform:translateY(-223.10px)}11.44%{transform:translateY(-214.10px)}11.87%{transform:translateY(-206.04px)}12.68%{transform:translateY(-192.41px)}13.07%{transform:translateY(-191.50px)}14.17%{transform:translateY(-178.78px)}14.52%{transform:translateY(-169.81px)}15.21%{transform:translateY(-161.74px)}15.85%{transform:translateY(-153.39px)}16.47%{transform:translateY(-150.57px)}17.37%{transform:translateY(-133.86px)}18.21%{transform:translateY(-125.80px)}19.02%{transform:translateY(-116.80px)}19.80%{transform:translateY(-110.00px)}20.55%{transform:translateY(-101.32px)}21.97%{transform:translateY(-89.86px)}23.73%{transform:translateY(-81.79px)}24.14%{transform:translateY(-81.79px)}25.56%{transform:translateY(-74.35px)}27.27%{transform:translateY(-68.78px)}29.57%{transform:translateY(-64.44px)}31.70%{transform:translateY(-57.64px)}33.85%{transform:translateY(-54.53px)}36.01%{transform:translateY(-49.58px)}38.17%{transform:translateY(-45.24px)}40.35%{transform:translateY(-40.90px)}42.53%{transform:translateY(-38.11px)}44.27%{transform:translateY(-35.00px)}46.16%{transform:translateY(-32.54px)}48.18%{transform:translateY(-30.34px)}50.33%{transform:translateY(-28.82px)}52.48%{transform:translateY(-26.94px)}54.45%{transform:translateY(-25.10px)}56.36%{transform:translateY(-22.93px)}58.20%{transform:translateY(-21.70px)}59.90%{transform:translateY(-19.82px)}61.55%{transform:translateY(-18.26px)}63.09%{transform:translateY(-18.26px)}64.66%{transform:translateY(-16.09px)}66.35%{transform:translateY(-14.86px)}67.92%{transform:translateY(-14.25px)}69.53%{transform:translateY(-13.02px)}71.10%{transform:translateY(-12.37px)}72.78%{transform:translateY(-11.14px)}74.42%{transform:translateY(-10.52px)}76.15%{transform:translateY(-9.29px)}77.65%{transform:translateY(-8.68px)}79.19%{transform:translateY(-7.42px)}80.70%{transform:translateY(-6.80px)}82.24%{transform:translateY(-6.18px)}83.76%{transform:translateY(-4.95px)}85.30%{transform:translateY(-4.95px)}86.65%{transform:translateY(-4.34px)}88.08%{transform:translateY(-3.72px)}89.50%{transform:translateY(-3.08px)}90.89%{transform:translateY(-3.08px)}92.21%{transform:translateY(-1.85px)}93.61%{transform:translateY(-1.85px)}95.00%{transform:translateY(-1.23px)}96.21%{transform:translateY(-1.23px)}97.51%{transform:translateY(-0.62px)}98.74%{transform:translateY(0.00px)}100.00%{transform:translateY(0.00px)}}@keyframes tc-w-sed{0.00%{transform:scaleY(6.4770)}6.35%{transform:scaleY(6.2966)}8.39%{transform:scaleY(6.0792)}8.97%{transform:scaleY(5.8559)}9.51%{transform:scaleY(5.6509)}10.98%{transform:scaleY(5.4711)}11.44%{transform:scaleY(5.2907)}11.87%{transform:scaleY(5.1291)}12.68%{transform:scaleY(4.8559)}13.07%{transform:scaleY(4.8378)}14.17%{transform:scaleY(4.5827)}14.52%{transform:scaleY(4.4030)}15.21%{transform:scaleY(4.2414)}15.85%{transform:scaleY(4.0740)}16.47%{transform:scaleY(4.0175)}17.37%{transform:scaleY(3.6827)}18.21%{transform:scaleY(3.5211)}19.02%{transform:scaleY(3.3407)}19.80%{transform:scaleY(3.2044)}20.55%{transform:scaleY(3.0305)}21.97%{transform:scaleY(2.8008)}23.73%{transform:scaleY(2.6392)}24.14%{transform:scaleY(2.6392)}25.56%{transform:scaleY(2.4899)}27.27%{transform:scaleY(2.3783)}29.57%{transform:scaleY(2.2914)}31.70%{transform:scaleY(2.1551)}33.85%{transform:scaleY(2.0928)}36.01%{transform:scaleY(1.9935)}38.17%{transform:scaleY(1.9066)}40.35%{transform:scaleY(1.8196)}42.53%{transform:scaleY(1.7638)}44.27%{transform:scaleY(1.7015)}46.16%{transform:scaleY(1.6522)}48.18%{transform:scaleY(1.6080)}50.33%{transform:scaleY(1.5775)}52.48%{transform:scaleY(1.5399)}54.45%{transform:scaleY(1.5029)}56.36%{transform:scaleY(1.4594)}58.20%{transform:scaleY(1.4348)}59.90%{transform:scaleY(1.3971)}61.55%{transform:scaleY(1.3660)}63.09%{transform:scaleY(1.3660)}64.66%{transform:scaleY(1.3225)}66.35%{transform:scaleY(1.2979)}67.92%{transform:scaleY(1.2855)}69.53%{transform:scaleY(1.2609)}71.10%{transform:scaleY(1.2479)}72.78%{transform:scaleY(1.2232)}74.42%{transform:scaleY(1.2109)}76.15%{transform:scaleY(1.1862)}77.65%{transform:scaleY(1.1739)}79.19%{transform:scaleY(1.1486)}80.70%{transform:scaleY(1.1363)}82.24%{transform:scaleY(1.1239)}83.76%{transform:scaleY(1.0993)}85.30%{transform:scaleY(1.0993)}86.65%{transform:scaleY(1.0870)}88.08%{transform:scaleY(1.0746)}89.50%{transform:scaleY(1.0616)}90.89%{transform:scaleY(1.0616)}92.21%{transform:scaleY(1.0370)}93.61%{transform:scaleY(1.0370)}95.00%{transform:scaleY(1.0247)}96.21%{transform:scaleY(1.0247)}97.51%{transform:scaleY(1.0123)}98.74%{transform:scaleY(1.0000)}100.00%{transform:scaleY(1.0000)}}@keyframes tc-w-ves{0%{stroke-dashoffset:1}17.74%{stroke-dashoffset:0.7775}19.16%{stroke-dashoffset:0.7535}20.16%{stroke-dashoffset:0.7438}21.27%{stroke-dashoffset:0.7358}24.16%{stroke-dashoffset:0.7184}26.86%{stroke-dashoffset:0.7045}28.86%{stroke-dashoffset:0.6947}30.73%{stroke-dashoffset:0.6853}32.90%{stroke-dashoffset:0.6742}33.97%{stroke-dashoffset:0.6687}34.93%{stroke-dashoffset:0.6633}36.04%{stroke-dashoffset:0.6573}37.02%{stroke-dashoffset:0.6515}45.95%{stroke-dashoffset:0.5950}47.01%{stroke-dashoffset:0.5875}47.91%{stroke-dashoffset:0.5811}49.66%{stroke-dashoffset:0.5681}52.48%{stroke-dashoffset:0.5464}53.23%{stroke-dashoffset:0.5404}54.20%{stroke-dashoffset:0.5325}56.63%{stroke-dashoffset:0.5122}57.55%{stroke-dashoffset:0.5043}58.23%{stroke-dashoffset:0.4982}59.12%{stroke-dashoffset:0.4904}59.84%{stroke-dashoffset:0.4839}63.82%{stroke-dashoffset:0.4469}64.43%{stroke-dashoffset:0.4408}66.04%{stroke-dashoffset:0.4251}66.63%{stroke-dashoffset:0.4190}68.91%{stroke-dashoffset:0.3959}69.52%{stroke-dashoffset:0.3894}71.70%{stroke-dashoffset:0.3662}72.25%{stroke-dashoffset:0.3602}74.35%{stroke-dashoffset:0.3370}74.92%{stroke-dashoffset:0.3305}77.59%{stroke-dashoffset:0.2999}78.14%{stroke-dashoffset:0.2934}80.74%{stroke-dashoffset:0.2623}81.22%{stroke-dashoffset:0.2563}84.31%{stroke-dashoffset:0.2179}84.82%{stroke-dashoffset:0.2113}88.38%{stroke-dashoffset:0.1650}88.82%{stroke-dashoffset:0.1590}92.23%{stroke-dashoffset:0.1126}92.69%{stroke-dashoffset:0.1061}97.01%{stroke-dashoffset:0.0444}97.41%{stroke-dashoffset:0.0384}100.00%{stroke-dashoffset:0.0000}100%{stroke-dashoffset:0}}@keyframes tc-w-mb{0%{stroke-dashoffset:1}18.20%{stroke-dashoffset:0.7660}18.74%{stroke-dashoffset:0.7565}19.60%{stroke-dashoffset:0.7478}20.75%{stroke-dashoffset:0.7389}22.14%{stroke-dashoffset:0.7303}23.87%{stroke-dashoffset:0.7210}26.75%{stroke-dashoffset:0.7072}29.80%{stroke-dashoffset:0.6927}31.94%{stroke-dashoffset:0.6819}33.17%{stroke-dashoffset:0.6758}34.15%{stroke-dashoffset:0.6704}37.48%{stroke-dashoffset:0.6521}38.53%{stroke-dashoffset:0.6457}39.54%{stroke-dashoffset:0.6396}40.62%{stroke-dashoffset:0.6331}44.44%{stroke-dashoffset:0.6082}45.54%{stroke-dashoffset:0.6007}47.32%{stroke-dashoffset:0.5880}50.24%{stroke-dashoffset:0.5664}51.03%{stroke-dashoffset:0.5603}53.75%{stroke-dashoffset:0.5387}54.49%{stroke-dashoffset:0.5326}56.34%{stroke-dashoffset:0.5171}57.04%{stroke-dashoffset:0.5110}61.13%{stroke-dashoffset:0.4744}61.83%{stroke-dashoffset:0.4678}63.42%{stroke-dashoffset:0.4527}64.04%{stroke-dashoffset:0.4467}69.22%{stroke-dashoffset:0.3945}69.88%{stroke-dashoffset:0.3874}72.63%{stroke-dashoffset:0.3579}73.26%{stroke-dashoffset:0.3508}76.58%{stroke-dashoffset:0.3132}77.10%{stroke-dashoffset:0.3071}80.91%{stroke-dashoffset:0.2615}81.44%{stroke-dashoffset:0.2549}85.07%{stroke-dashoffset:0.2093}85.53%{stroke-dashoffset:0.2032}90.13%{stroke-dashoffset:0.1420}90.57%{stroke-dashoffset:0.1359}94.93%{stroke-dashoffset:0.0748}95.45%{stroke-dashoffset:0.0672}100.00%{stroke-dashoffset:0.0000}100%{stroke-dashoffset:0}}.tc-w .tc-lvl{animation-name:tc-w-lvl}.tc-w .tc-sed{animation-name:tc-w-sed}.tc-w .tc-ves{animation-name:tc-w-ves}.tc-w .tc-mb{animation-name:tc-w-mb}</style><defs><clipPath id="tc-w-clip"><rect x="6" y="46.9" width="40" height="335.1" rx="12.0" /></clipPath><linearGradient id="tc-w-lodo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-opacity=".2" /><stop offset="1" stop-opacity=".55" /></linearGradient></defs><g class="tc-tube"><g clip-path="url(#tc-w-clip)"><rect class="tc-water" x="6" y="58.8" width="40" height="323.2" /><rect class="tc-sed" x="6" y="332.1" width="40" height="49.9" fill="url(#tc-w-lodo)" /><line class="tc-lvl" x1="6" x2="46" y1="332.1" y2="332.1" /></g><rect class="tc-glass" x="6" y="46.9" width="40" height="335.1" rx="12.0" /><text class="tc-tick" x="26.0" y="403.5" text-anchor="middle" font-size="12.5">2,4 g/l</text></g><g class="tc-grid"><line x1="104" x2="704" y1="382.0" y2="382.0" /><text class="tc-tick" x="96" y="386.4" text-anchor="end" font-size="12.5">0</text><line x1="104" x2="704" y1="317.2" y2="317.2" /><text class="tc-tick" x="96" y="321.6" text-anchor="end" font-size="12.5">200</text><line x1="104" x2="704" y1="252.5" y2="252.5" /><text class="tc-tick" x="96" y="256.9" text-anchor="end" font-size="12.5">400</text><line x1="104" x2="704" y1="187.7" y2="187.7" /><text class="tc-tick" x="96" y="192.1" text-anchor="end" font-size="12.5">600</text><line x1="104" x2="704" y1="123.0" y2="123.0" /><text class="tc-tick" x="96" y="127.3" text-anchor="end" font-size="12.5">800</text><line x1="104" x2="704" y1="58.2" y2="58.2" /><text class="tc-tick" x="96" y="62.6" text-anchor="end" font-size="12.5">1000</text><text class="tc-tick" x="104.0" y="403.5" text-anchor="middle" font-size="12.5">0</text><text class="tc-tick" x="268.4" y="403.5" text-anchor="middle" font-size="12.5">100</text><text class="tc-tick" x="432.8" y="403.5" text-anchor="middle" font-size="12.5">200</text><text class="tc-tick" x="597.2" y="403.5" text-anchor="middle" font-size="12.5">300</text></g><text class="tc-axis" x="104" y="28" font-size="14">altura de la interfaz (mm)</text><text class="tc-axis" x="704" y="425.5" text-anchor="end" font-size="14">tiempo (min)</text><path class="tc-line tc-mb" pathLength="1" d="M104.0 58.8L123.6 240.6L124.7 247.9L126.7 254.4L129.4 260.8L133.0 266.5L137.7 272.1L146.3 278.6L156.5 283.4L164.3 286.7L169.0 287.5L172.9 289.1L187.0 291.5L191.7 293.1L196.4 293.9L201.5 293.9L220.7 297.2L226.5 297.2L236.3 298.8L253.1 299.6L257.8 300.4L274.7 301.2L279.4 302.0L291.5 302.0L296.2 302.8L324.8 303.6L329.9 304.4L341.6 304.4L346.3 305.3L387.0 306.0L392.5 306.8L415.6 306.8L421.1 307.7L450.5 307.7L455.2 308.5L490.8 308.5L495.9 309.3L531.5 309.3L536.2 310.1L584.0 310.1L588.7 310.9L636.4 310.9L642.3 311.7L694.8 311.7" /><path class="tc-line tc-ves" pathLength="1" d="M104.0 58.8L122.6 232.5L125.7 251.1L128.0 258.4L130.7 264.0L138.5 275.3L146.6 282.6L153.2 286.7L159.8 289.9L167.9 293.1L172.2 293.9L176.1 295.5L180.7 296.4L185.0 298.0L228.8 305.3L234.6 306.0L239.6 306.0L249.7 307.7L266.7 308.5L271.4 309.3L277.6 309.3L293.5 310.9L299.6 310.9L304.3 311.7L310.5 311.7L315.5 312.5L344.6 313.3L349.2 314.1L361.6 314.1L366.3 314.9L384.5 314.9L389.5 315.7L407.7 315.7L412.4 316.6L430.6 316.6L435.6 317.4L459.7 317.4L464.7 318.2L489.1 318.2L493.8 319.0L524.0 319.0L529.0 319.8L565.4 319.8L570.1 320.6L606.5 320.6L611.5 321.4L660.0 321.4L664.6 322.2L694.8 322.2" /><g class="tc-obs"><circle style="--d:0.00s" cx="104.0" cy="58.8" r="3.2" /><circle style="--d:0.15s" cx="106.4" cy="67.8" r="3.2" /><circle style="--d:0.20s" cx="108.2" cy="78.7" r="3.2" /><circle style="--d:0.22s" cx="108.8" cy="89.8" r="3.2" /><circle style="--d:0.23s" cx="109.3" cy="100.0" r="3.2" /><circle style="--d:0.26s" cx="111.1" cy="109.0" r="3.2" /><circle style="--d:0.27s" cx="111.7" cy="118.0" r="3.2" /><circle style="--d:0.28s" cx="112.3" cy="126.1" r="3.2" /><circle style="--d:0.30s" cx="113.5" cy="139.7" r="3.2" /><circle style="--d:0.31s" cx="114.1" cy="140.6" r="3.2" /><circle style="--d:0.34s" cx="115.9" cy="153.3" r="3.2" /><circle style="--d:0.35s" cx="116.5" cy="162.3" r="3.2" /><circle style="--d:0.36s" cx="117.7" cy="170.4" r="3.2" /><circle style="--d:0.38s" cx="118.8" cy="178.7" r="3.2" /><circle style="--d:0.40s" cx="120.0" cy="181.5" r="3.2" /><circle style="--d:0.42s" cx="121.8" cy="198.2" r="3.2" /><circle style="--d:0.44s" cx="123.6" cy="206.3" r="3.2" /><circle style="--d:0.46s" cx="125.4" cy="215.3" r="3.2" /><circle style="--d:0.48s" cx="127.2" cy="222.1" r="3.2" /><circle style="--d:0.49s" cx="128.9" cy="230.8" r="3.2" /><circle style="--d:0.53s" cx="132.5" cy="242.2" r="3.2" /><circle style="--d:0.57s" cx="137.3" cy="250.3" r="3.2" /><circle style="--d:0.58s" cx="138.4" cy="250.3" r="3.2" /><circle style="--d:0.61s" cx="142.6" cy="257.8" r="3.2" /><circle style="--d:0.65s" cx="147.9" cy="263.3" r="3.2" /><circle style="--d:0.71s" cx="155.6" cy="267.7" r="3.2" /><circle style="--d:0.76s" cx="163.4" cy="274.5" r="3.2" /><circle style="--d:0.81s" cx="171.7" cy="277.6" r="3.2" /><circle style="--d:0.86s" cx="180.6" cy="282.5" r="3.2" /><circle style="--d:0.92s" cx="190.1" cy="286.9" r="3.2" /><circle style="--d:0.97s" cx="200.2" cy="291.2" r="3.2" /><circle style="--d:1.02s" cx="210.9" cy="294.0" r="3.2" /><circle style="--d:1.06s" cx="219.8" cy="297.1" r="3.2" /><circle style="--d:1.11s" cx="229.9" cy="299.6" r="3.2" /><circle style="--d:1.16s" cx="241.2" cy="301.8" r="3.2" /><circle style="--d:1.21s" cx="253.6" cy="303.3" r="3.2" /><circle style="--d:1.26s" cx="266.7" cy="305.2" r="3.2" /><circle style="--d:1.31s" cx="279.2" cy="307.0" r="3.2" /><circle style="--d:1.35s" cx="291.6" cy="309.2" r="3.2" /><circle style="--d:1.40s" cx="304.1" cy="310.4" r="3.2" /><circle style="--d:1.44s" cx="316.0" cy="312.3" r="3.2" /><circle style="--d:1.48s" cx="327.8" cy="313.8" r="3.2" /><circle style="--d:1.51s" cx="339.1" cy="313.8" r="3.2" /><circle style="--d:1.55s" cx="351.0" cy="316.0" r="3.2" /><circle style="--d:1.59s" cx="364.1" cy="317.2" r="3.2" /><circle style="--d:1.63s" cx="376.5" cy="317.9" r="3.2" /><circle style="--d:1.67s" cx="389.6" cy="319.1" r="3.2" /><circle style="--d:1.71s" cx="402.7" cy="319.7" r="3.2" /><circle style="--d:1.75s" cx="416.9" cy="321.0" r="3.2" /><circle style="--d:1.79s" cx="431.2" cy="321.6" r="3.2" /><circle style="--d:1.83s" cx="446.6" cy="322.8" r="3.2" /><circle style="--d:1.86s" cx="460.3" cy="323.4" r="3.2" /><circle style="--d:1.90s" cx="474.5" cy="324.7" r="3.2" /><circle style="--d:1.94s" cx="488.8" cy="325.3" r="3.2" /><circle style="--d:1.97s" cx="503.6" cy="325.9" r="3.2" /><circle style="--d:2.01s" cx="518.4" cy="327.1" r="3.2" /><circle style="--d:2.05s" cx="533.9" cy="327.1" r="3.2" /><circle style="--d:2.08s" cx="547.5" cy="327.8" r="3.2" /><circle style="--d:2.11s" cx="562.4" cy="328.4" r="3.2" /><circle style="--d:2.15s" cx="577.2" cy="329.0" r="3.2" /><circle style="--d:2.18s" cx="592.1" cy="329.0" r="3.2" /><circle style="--d:2.21s" cx="606.3" cy="330.3" r="3.2" /><circle style="--d:2.25s" cx="621.7" cy="330.3" r="3.2" /><circle style="--d:2.28s" cx="637.2" cy="330.9" r="3.2" /><circle style="--d:2.31s" cx="650.8" cy="330.9" r="3.2" /><circle style="--d:2.34s" cx="665.7" cy="331.5" r="3.2" /><circle style="--d:2.37s" cx="679.9" cy="332.1" r="3.2" /><circle style="--d:2.40s" cx="694.8" cy="332.1" r="3.2" /></g><g class="tc-key"><text x="676" y="56.9" text-anchor="end" font-size="14">mediciones</text><circle class="tc-k-dot" cx="693" cy="52.0" r="3.7" /><text x="676" y="80.9" text-anchor="end" font-size="14">Vesilind</text><line class="tc-k-ves" x1="684" x2="702" y1="76.0" y2="76.0" /><text x="676" y="104.9" text-anchor="end" font-size="14">Michaels y Bolger</text><line class="tc-k-mb" x1="684" x2="702" y1="100.0" y2="100.0" /></g></svg><svg class="tc tc-n" viewBox="0 0 360 296" aria-hidden="true" focusable="false"><style>@keyframes tc-n-lvl{0.00%{transform:translateY(-165.58px)}6.35%{transform:translateY(-160.13px)}8.39%{transform:translateY(-153.56px)}8.97%{transform:translateY(-146.81px)}9.51%{transform:translateY(-140.61px)}10.98%{transform:translateY(-135.18px)}11.44%{transform:translateY(-129.72px)}11.87%{transform:translateY(-124.84px)}12.68%{transform:translateY(-116.58px)}13.07%{transform:translateY(-116.03px)}14.17%{transform:translateY(-108.32px)}14.52%{transform:translateY(-102.88px)}15.21%{transform:translateY(-98.00px)}15.85%{transform:translateY(-92.94px)}16.47%{transform:translateY(-91.23px)}17.37%{transform:translateY(-81.11px)}18.21%{transform:translateY(-76.22px)}19.02%{transform:translateY(-70.77px)}19.80%{transform:translateY(-66.65px)}20.55%{transform:translateY(-61.39px)}21.97%{transform:translateY(-54.44px)}23.73%{transform:translateY(-49.56px)}24.14%{transform:translateY(-49.56px)}25.56%{transform:translateY(-45.05px)}27.27%{transform:translateY(-41.67px)}29.57%{transform:translateY(-39.04px)}31.70%{transform:translateY(-34.92px)}33.85%{transform:translateY(-33.04px)}36.01%{transform:translateY(-30.04px)}38.17%{transform:translateY(-27.41px)}40.35%{transform:translateY(-24.78px)}42.53%{transform:translateY(-23.09px)}44.27%{transform:translateY(-21.21px)}46.16%{transform:translateY(-19.72px)}48.18%{transform:translateY(-18.38px)}50.33%{transform:translateY(-17.46px)}52.48%{transform:translateY(-16.32px)}54.45%{transform:translateY(-15.20px)}56.36%{transform:translateY(-13.89px)}58.20%{transform:translateY(-13.14px)}59.90%{transform:translateY(-12.01px)}61.55%{transform:translateY(-11.07px)}63.09%{transform:translateY(-11.07px)}64.66%{transform:translateY(-9.75px)}66.35%{transform:translateY(-9.01px)}67.92%{transform:translateY(-8.63px)}69.53%{transform:translateY(-7.89px)}71.10%{transform:translateY(-7.49px)}72.78%{transform:translateY(-6.75px)}74.42%{transform:translateY(-6.38px)}76.15%{transform:translateY(-5.63px)}77.65%{transform:translateY(-5.26px)}79.19%{transform:translateY(-4.49px)}80.70%{transform:translateY(-4.12px)}82.24%{transform:translateY(-3.75px)}83.76%{transform:translateY(-3.00px)}85.30%{transform:translateY(-3.00px)}86.65%{transform:translateY(-2.63px)}88.08%{transform:translateY(-2.26px)}89.50%{transform:translateY(-1.86px)}90.89%{transform:translateY(-1.86px)}92.21%{transform:translateY(-1.12px)}93.61%{transform:translateY(-1.12px)}95.00%{transform:translateY(-0.75px)}96.21%{transform:translateY(-0.75px)}97.51%{transform:translateY(-0.37px)}98.74%{transform:translateY(0.00px)}100.00%{transform:translateY(0.00px)}}@keyframes tc-n-sed{0.00%{transform:scaleY(6.4770)}6.35%{transform:scaleY(6.2966)}8.39%{transform:scaleY(6.0792)}8.97%{transform:scaleY(5.8559)}9.51%{transform:scaleY(5.6509)}10.98%{transform:scaleY(5.4711)}11.44%{transform:scaleY(5.2907)}11.87%{transform:scaleY(5.1291)}12.68%{transform:scaleY(4.8559)}13.07%{transform:scaleY(4.8378)}14.17%{transform:scaleY(4.5827)}14.52%{transform:scaleY(4.4030)}15.21%{transform:scaleY(4.2414)}15.85%{transform:scaleY(4.0740)}16.47%{transform:scaleY(4.0175)}17.37%{transform:scaleY(3.6827)}18.21%{transform:scaleY(3.5211)}19.02%{transform:scaleY(3.3407)}19.80%{transform:scaleY(3.2044)}20.55%{transform:scaleY(3.0305)}21.97%{transform:scaleY(2.8008)}23.73%{transform:scaleY(2.6392)}24.14%{transform:scaleY(2.6392)}25.56%{transform:scaleY(2.4899)}27.27%{transform:scaleY(2.3783)}29.57%{transform:scaleY(2.2914)}31.70%{transform:scaleY(2.1551)}33.85%{transform:scaleY(2.0928)}36.01%{transform:scaleY(1.9935)}38.17%{transform:scaleY(1.9066)}40.35%{transform:scaleY(1.8196)}42.53%{transform:scaleY(1.7638)}44.27%{transform:scaleY(1.7015)}46.16%{transform:scaleY(1.6522)}48.18%{transform:scaleY(1.6080)}50.33%{transform:scaleY(1.5775)}52.48%{transform:scaleY(1.5399)}54.45%{transform:scaleY(1.5029)}56.36%{transform:scaleY(1.4594)}58.20%{transform:scaleY(1.4348)}59.90%{transform:scaleY(1.3971)}61.55%{transform:scaleY(1.3660)}63.09%{transform:scaleY(1.3660)}64.66%{transform:scaleY(1.3225)}66.35%{transform:scaleY(1.2979)}67.92%{transform:scaleY(1.2855)}69.53%{transform:scaleY(1.2609)}71.10%{transform:scaleY(1.2479)}72.78%{transform:scaleY(1.2232)}74.42%{transform:scaleY(1.2109)}76.15%{transform:scaleY(1.1862)}77.65%{transform:scaleY(1.1739)}79.19%{transform:scaleY(1.1486)}80.70%{transform:scaleY(1.1363)}82.24%{transform:scaleY(1.1239)}83.76%{transform:scaleY(1.0993)}85.30%{transform:scaleY(1.0993)}86.65%{transform:scaleY(1.0870)}88.08%{transform:scaleY(1.0746)}89.50%{transform:scaleY(1.0616)}90.89%{transform:scaleY(1.0616)}92.21%{transform:scaleY(1.0370)}93.61%{transform:scaleY(1.0370)}95.00%{transform:scaleY(1.0247)}96.21%{transform:scaleY(1.0247)}97.51%{transform:scaleY(1.0123)}98.74%{transform:scaleY(1.0000)}100.00%{transform:scaleY(1.0000)}}@keyframes tc-n-ves{0%{stroke-dashoffset:1}17.74%{stroke-dashoffset:0.7382}19.16%{stroke-dashoffset:0.7100}21.27%{stroke-dashoffset:0.6897}24.16%{stroke-dashoffset:0.6704}26.86%{stroke-dashoffset:0.6558}30.73%{stroke-dashoffset:0.6369}37.02%{stroke-dashoffset:0.6047}45.95%{stroke-dashoffset:0.5518}49.66%{stroke-dashoffset:0.5268}59.84%{stroke-dashoffset:0.4487}66.04%{stroke-dashoffset:0.3942}66.63%{stroke-dashoffset:0.3885}74.35%{stroke-dashoffset:0.3125}74.92%{stroke-dashoffset:0.3064}80.74%{stroke-dashoffset:0.2432}81.22%{stroke-dashoffset:0.2376}100.00%{stroke-dashoffset:0.0000}100%{stroke-dashoffset:0}}@keyframes tc-n-mb{0%{stroke-dashoffset:1}18.74%{stroke-dashoffset:0.7131}20.75%{stroke-dashoffset:0.6928}23.87%{stroke-dashoffset:0.6731}26.75%{stroke-dashoffset:0.6589}29.80%{stroke-dashoffset:0.6448}34.15%{stroke-dashoffset:0.6234}39.54%{stroke-dashoffset:0.5945}40.62%{stroke-dashoffset:0.5885}47.32%{stroke-dashoffset:0.5464}54.49%{stroke-dashoffset:0.4949}56.34%{stroke-dashoffset:0.4805}64.04%{stroke-dashoffset:0.4151}72.63%{stroke-dashoffset:0.3327}73.26%{stroke-dashoffset:0.3261}76.58%{stroke-dashoffset:0.2911}77.10%{stroke-dashoffset:0.2854}85.07%{stroke-dashoffset:0.1946}85.53%{stroke-dashoffset:0.1889}90.13%{stroke-dashoffset:0.1321}90.57%{stroke-dashoffset:0.1264}94.93%{stroke-dashoffset:0.0696}95.45%{stroke-dashoffset:0.0625}100.00%{stroke-dashoffset:0.0000}100%{stroke-dashoffset:0}}.tc-n .tc-lvl{animation-name:tc-n-lvl}.tc-n .tc-sed{animation-name:tc-n-sed}.tc-n .tc-ves{animation-name:tc-n-ves}.tc-n .tc-mb{animation-name:tc-n-mb}</style><defs><clipPath id="tc-n-clip"><rect x="2" y="36.9" width="20" height="203.1" rx="6.0" /></clipPath><linearGradient id="tc-n-lodo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-opacity=".2" /><stop offset="1" stop-opacity=".55" /></linearGradient></defs><g class="tc-tube"><g clip-path="url(#tc-n-clip)"><rect class="tc-water" x="2" y="44.2" width="20" height="195.8" /><rect class="tc-sed" x="2" y="209.8" width="20" height="30.2" fill="url(#tc-n-lodo)" /><line class="tc-lvl" x1="2" x2="22" y1="209.8" y2="209.8" /></g><rect class="tc-glass" x="2" y="36.9" width="20" height="203.1" rx="6.0" /><text class="tc-tick" x="12.0" y="259" text-anchor="middle" font-size="10">2,4 g/l</text></g><g class="tc-grid"><line x1="66" x2="352" y1="240.0" y2="240.0" /><text class="tc-tick" x="58" y="243.5" text-anchor="end" font-size="10">0</text><line x1="66" x2="352" y1="200.8" y2="200.8" /><text class="tc-tick" x="58" y="204.3" text-anchor="end" font-size="10">200</text><line x1="66" x2="352" y1="161.5" y2="161.5" /><text class="tc-tick" x="58" y="165.0" text-anchor="end" font-size="10">400</text><line x1="66" x2="352" y1="122.3" y2="122.3" /><text class="tc-tick" x="58" y="125.8" text-anchor="end" font-size="10">600</text><line x1="66" x2="352" y1="83.0" y2="83.0" /><text class="tc-tick" x="58" y="86.5" text-anchor="end" font-size="10">800</text><line x1="66" x2="352" y1="43.8" y2="43.8" /><text class="tc-tick" x="58" y="47.3" text-anchor="end" font-size="10">1000</text><text class="tc-tick" x="66.0" y="259" text-anchor="middle" font-size="10">0</text><text class="tc-tick" x="144.4" y="259" text-anchor="middle" font-size="10">100</text><text class="tc-tick" x="222.7" y="259" text-anchor="middle" font-size="10">200</text><text class="tc-tick" x="301.1" y="259" text-anchor="middle" font-size="10">300</text></g><text class="tc-axis" x="66" y="20" font-size="11.5">altura de la interfaz (mm)</text><text class="tc-axis" x="352" y="278.5" text-anchor="end" font-size="11.5">tiempo (min)</text><path class="tc-line tc-mb" pathLength="1" d="M66.0 44.2L75.9 158.7L78.1 166.6L82.0 173.4L86.2 177.3L91.0 180.3L98.8 183.7L110.0 186.6L112.5 186.6L129.1 189.6L149.6 191.5L155.4 191.5L181.5 193.5L214.5 194.5L217.1 195.0L231.1 195.0L233.4 195.4L269.8 195.9L272.0 196.4L294.8 196.4L297.0 196.9L319.8 196.9L322.6 197.4L347.6 197.4" /><path class="tc-line tc-ves" pathLength="1" d="M66.0 44.2L74.9 149.4L76.3 160.7L78.7 168.5L82.4 175.4L86.3 179.8L92.6 184.2L104.6 189.1L125.5 193.5L135.4 195.0L166.8 197.9L188.8 198.9L191.0 199.4L221.7 200.3L224.1 200.8L249.6 201.3L251.8 201.8L347.6 203.8" /><g class="tc-obs"><circle style="--d:0.00s" cx="66.0" cy="44.2" r="2.2" /><circle style="--d:0.15s" cx="67.1" cy="49.6" r="2.2" /><circle style="--d:0.20s" cx="68.0" cy="56.2" r="2.2" /><circle style="--d:0.22s" cx="68.3" cy="63.0" r="2.2" /><circle style="--d:0.23s" cx="68.5" cy="69.2" r="2.2" /><circle style="--d:0.26s" cx="69.4" cy="74.6" r="2.2" /><circle style="--d:0.27s" cx="69.7" cy="80.0" r="2.2" /><circle style="--d:0.28s" cx="70.0" cy="84.9" r="2.2" /><circle style="--d:0.30s" cx="70.5" cy="93.2" r="2.2" /><circle style="--d:0.31s" cx="70.8" cy="93.7" r="2.2" /><circle style="--d:0.34s" cx="71.7" cy="101.5" r="2.2" /><circle style="--d:0.35s" cx="71.9" cy="106.9" r="2.2" /><circle style="--d:0.36s" cx="72.5" cy="111.8" r="2.2" /><circle style="--d:0.38s" cx="73.1" cy="116.8" r="2.2" /><circle style="--d:0.40s" cx="73.6" cy="118.5" r="2.2" /><circle style="--d:0.42s" cx="74.5" cy="128.7" r="2.2" /><circle style="--d:0.44s" cx="75.3" cy="133.5" r="2.2" /><circle style="--d:0.46s" cx="76.2" cy="139.0" r="2.2" /><circle style="--d:0.48s" cx="77.0" cy="143.1" r="2.2" /><circle style="--d:0.49s" cx="77.9" cy="148.4" r="2.2" /><circle style="--d:0.53s" cx="79.6" cy="155.3" r="2.2" /><circle style="--d:0.57s" cx="81.9" cy="160.2" r="2.2" /><circle style="--d:0.58s" cx="82.4" cy="160.2" r="2.2" /><circle style="--d:0.61s" cx="84.4" cy="164.7" r="2.2" /><circle style="--d:0.65s" cx="86.9" cy="168.1" r="2.2" /><circle style="--d:0.71s" cx="90.6" cy="170.7" r="2.2" /><circle style="--d:0.76s" cx="94.3" cy="174.8" r="2.2" /><circle style="--d:0.81s" cx="98.3" cy="176.7" r="2.2" /><circle style="--d:0.86s" cx="102.5" cy="179.7" r="2.2" /><circle style="--d:0.92s" cx="107.0" cy="182.4" r="2.2" /><circle style="--d:0.97s" cx="111.8" cy="185.0" r="2.2" /><circle style="--d:1.02s" cx="116.9" cy="186.7" r="2.2" /><circle style="--d:1.06s" cx="121.2" cy="188.6" r="2.2" /><circle style="--d:1.11s" cx="126.0" cy="190.0" r="2.2" /><circle style="--d:1.16s" cx="131.4" cy="191.4" r="2.2" /><circle style="--d:1.21s" cx="137.3" cy="192.3" r="2.2" /><circle style="--d:1.26s" cx="143.5" cy="193.4" r="2.2" /><circle style="--d:1.31s" cx="149.5" cy="194.6" r="2.2" /><circle style="--d:1.35s" cx="155.4" cy="195.9" r="2.2" /><circle style="--d:1.40s" cx="161.4" cy="196.6" r="2.2" /><circle style="--d:1.44s" cx="167.0" cy="197.8" r="2.2" /><circle style="--d:1.48s" cx="172.7" cy="198.7" r="2.2" /><circle style="--d:1.51s" cx="178.1" cy="198.7" r="2.2" /><circle style="--d:1.55s" cx="183.7" cy="200.0" r="2.2" /><circle style="--d:1.59s" cx="190.0" cy="200.8" r="2.2" /><circle style="--d:1.63s" cx="195.9" cy="201.1" r="2.2" /><circle style="--d:1.67s" cx="202.1" cy="201.9" r="2.2" /><circle style="--d:1.71s" cx="208.4" cy="202.3" r="2.2" /><circle style="--d:1.75s" cx="215.2" cy="203.0" r="2.2" /><circle style="--d:1.79s" cx="221.9" cy="203.4" r="2.2" /><circle style="--d:1.83s" cx="229.3" cy="204.1" r="2.2" /><circle style="--d:1.86s" cx="235.8" cy="204.5" r="2.2" /><circle style="--d:1.90s" cx="242.6" cy="205.3" r="2.2" /><circle style="--d:1.94s" cx="249.4" cy="205.6" r="2.2" /><circle style="--d:1.97s" cx="256.5" cy="206.0" r="2.2" /><circle style="--d:2.01s" cx="263.6" cy="206.8" r="2.2" /><circle style="--d:2.05s" cx="270.9" cy="206.8" r="2.2" /><circle style="--d:2.08s" cx="277.4" cy="207.1" r="2.2" /><circle style="--d:2.11s" cx="284.5" cy="207.5" r="2.2" /><circle style="--d:2.15s" cx="291.6" cy="207.9" r="2.2" /><circle style="--d:2.18s" cx="298.6" cy="207.9" r="2.2" /><circle style="--d:2.21s" cx="305.4" cy="208.6" r="2.2" /><circle style="--d:2.25s" cx="312.8" cy="208.6" r="2.2" /><circle style="--d:2.28s" cx="320.2" cy="209.0" r="2.2" /><circle style="--d:2.31s" cx="326.7" cy="209.0" r="2.2" /><circle style="--d:2.34s" cx="333.7" cy="209.4" r="2.2" /><circle style="--d:2.37s" cx="340.5" cy="209.8" r="2.2" /><circle style="--d:2.40s" cx="347.6" cy="209.8" r="2.2" /></g><g class="tc-key"><text x="324" y="48.0" text-anchor="end" font-size="11.5">mediciones</text><circle class="tc-k-dot" cx="341" cy="44.0" r="2.7" /><text x="324" y="69.5" text-anchor="end" font-size="11.5">Vesilind</text><line class="tc-k-ves" x1="332" x2="350" y1="65.5" y2="65.5" /><text x="324" y="91.0" text-anchor="end" font-size="11.5">Michaels y Bolger</text><line class="tc-k-mb" x1="332" x2="350" y1="87.0" y2="87.0" /></g></svg>
+              </a>
+              <figcaption class="figcap">Un ensayo de sedimentación con lodos activados: los puntos son las mediciones y las curvas, lo que predicen los dos&nbsp;modelos.</figcaption>
+            </figure>
+          </article>
+        </section>
+
+        <!-- 2. Trabajo por encargo: Paz Moreno es el caso; SYMO, una nota -->
+        <section class="chapter" aria-labelledby="cap-encargo">
+          <h2 id="cap-encargo" class="chapter-title">Trabajo por encargo</h2>
+          <article class="story story--paz" aria-labelledby="paz-title">
+            <div class="story-text">
+              <p class="story-name">Paz Moreno</p>
+              <h3 id="paz-title" class="story-title"><a href="proyectos/paz-moreno.html">Rediseñé y publiqué la web de una consulta&nbsp;psicológica</a></h3>
+              <p class="story-body">Paz tenía un sitio a medio terminar que se desordenaba en celular. Trabajé con ella para definir qué necesitaban saber las familias antes de pedir hora y cómo explicar la confidencialidad con adolescentes. Reconstruí el sitio en Astro y Tailwind, conservé su identidad visual y adapté el diseño para que funcionara bien en cada&nbsp;pantalla.</p>
+              <p class="story-go"><a class="go" href="https://paz-moreno.netlify.app/" target="_blank" rel="noopener noreferrer">Ver el sitio<svg class="go-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" /></svg><span class="visually-hidden"> (se abre en otra pestaña)</span></a></p>
+            </div>
+            <!-- Una sola prueba: la portada en el computador y, encima, otra
+                 página en el celular (no se repite lo mismo dos veces) -->
+            <div class="story-media paz-stage">
+              <a class="browser paz-desk" href="https://paz-moreno.netlify.app/" target="_blank" rel="noopener noreferrer">
+                <span class="browser-bar" aria-hidden="true"><i></i><i></i><i></i><span>paz-moreno.netlify.app</span></span>
+                <img src="assets/portafolio/paz-moreno/web.webp" srcset="assets/portafolio/paz-moreno/web-960.webp 960w, assets/portafolio/paz-moreno/web.webp 1600w" sizes="(max-width: 60rem) 92vw, 56rem" alt="Portada del sitio de Paz Moreno en el computador: «Psicología clínica infanto-juvenil», su retrato y el botón Escríbeme por WhatsApp" width="1600" height="858" loading="lazy" decoding="async" />
+                <span class="visually-hidden">Abrir el sitio (se abre en otra pestaña)</span>
+              </a>
+              <span class="phone paz-phone"><span class="phone-frame"><img src="assets/portafolio/paz-moreno/reserva-de-horas.webp" srcset="assets/portafolio/paz-moreno/reserva-de-horas-300.webp 300w, assets/portafolio/paz-moreno/reserva-de-horas.webp 600w" sizes="(max-width: 60rem) 42vw, 15rem" alt="La página de reserva de horas en el celular, con el botón para escribir por WhatsApp y los valores" width="600" height="1298" loading="lazy" decoding="async" /></span></span>
+            </div>
+          </article>
+
+          <!-- SYMO acompaña con una imagen y un resumen breve -->
+          <aside class="aside-case" aria-labelledby="symo-title">
+            <figure class="aside-media">
+              <a class="browser" href="proyectos/symo.html" tabindex="-1" aria-hidden="true"><img src="assets/portafolio/symo/panel-960.webp" alt="" width="960" height="648" loading="lazy" decoding="async" /></a>
+            </figure>
+            <div>
+              <p class="aside-kicker">También por encargo</p>
+              <h3 id="symo-title" class="aside-title"><a href="proyectos/symo.html"><b>SYMO</b>, un panel de alertas de ruido en obra<svg class="go-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9.5M8.5 4l4 4-4 4" /></svg></a></h3>
+              <p class="aside-body">Diseñé y desarrollé el prototipo completo. El panel permite revisar la exposición al ruido de cada trabajador y priorizar las alertas según su gravedad. La demostración usa datos simulados.</p>
+            </div>
+          </aside>
+        </section>
+
+        <!-- 3. Enseñanza y facilitación: los juegos -->
+        <section class="chapter" aria-labelledby="cap-ensenanza">
+          <h2 id="cap-ensenanza" class="chapter-title">Enseñanza y facilitación</h2>
+          <article class="story story--games" aria-labelledby="juegos-title">
+            <div class="story-text">
+              <h3 id="juegos-title" class="story-title"><a href="proyectos/juegos-de-matematica.html">Juegos para aprender y disfrutar el&nbsp;proceso</a></h3>
+              <p class="story-body">Diseño juegos para despertar la curiosidad y hacer entretenida la práctica. Mis alumnos los juegan entre clases. Varios son neurodivergentes, y los juegos con reloj que encontraba en internet los ponían nerviosos: en los míos nadie los apura, y cada avance se celebra con animaciones y sonidos. Cuido el ritmo, los desafíos y las pistas para que encuentren en el juego la misma atención que les dedico cuando estamos aprendiendo&nbsp;juntos.</p>
+              <p class="story-go"><a class="go" href="proyectos/juegos-de-matematica.html#jugar">Probar los juegos<svg class="go-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9.5M8.5 4l4 4-4 4" /></svg></a></p>
+            </div>
+            <figure class="story-media">
+              <!-- Una jugada de Signo Ninja que corre sola al llegar a ella
+                   (assets/js/ninja-escena.js). Sin JavaScript, la captura. -->
+              <div class="shot shot--game" data-ninja-escena><img src="assets/portafolio/juegos/ninja-error-2.webp" alt="Signo Ninja: en +1 + (−6), el −6 resaltado porque manda el signo, y la respuesta −5 en verde" width="750" height="420" loading="lazy" decoding="async" /></div>
+              <figcaption class="figcap">Signo Ninja</figcaption>
+            </figure>
+          </article>
+          <!-- Las clases particulares acompañan, como SYMO en «Trabajo por encargo» -->
+          <aside class="aside-case" aria-labelledby="clases-title">
+            <figure class="aside-media">
+              <a class="browser" href="clases.html" tabindex="-1" aria-hidden="true"><img src="assets/portafolio/clases/portada-960.webp" alt="" width="960" height="600" loading="lazy" decoding="async" /></a>
+            </figure>
+            <div>
+              <p class="aside-kicker">También en enseñanza</p>
+              <h3 id="clases-title" class="aside-title"><a href="clases.html"><b>Matemática sin miedo</b>, mis clases particulares<svg class="go-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9.5M8.5 4l4 4-4 4" /></svg></a></h3>
+              <p class="aside-body">Doy clases de matemática y física desde 2016, en línea y presencial en Talcahuano, a más de 40 alumnos de básica, media y&nbsp;universidad.</p>
+            </div>
+            <p class="aside-more"><a class="go go--quiet" href="testimonios.html">Ver testimonios<svg class="go-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9.5M8.5 4l4 4-4 4" /></svg></a>
+              <a class="go go--quiet" href="https://www.instagram.com/matematica.sin.miedo/" target="_blank" rel="noopener noreferrer"><svg class="ico-brand" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077" /></svg>@matematica.sin.miedo<svg class="go-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" /></svg><span class="visually-hidden"> en Instagram (se abre en otra pestaña)</span></a></p>
+          </aside>
+        </section>
+
+        <!-- 4. Ideas que llevé a la práctica: Cuentas Claras y Wurlitzer -->
+        <section class="chapter" aria-labelledby="cap-ideas">
+          <h2 id="cap-ideas" class="chapter-title">Ideas que llevé a la práctica</h2>
+          <article class="story story--cc" aria-labelledby="cc-title">
+            <div class="story-text">
+              <p class="story-name">Cuentas Claras</p>
+              <h3 id="cc-title" class="story-title">Menos transferencias para saldar los gastos de un&nbsp;grupo</h3>
+              <p class="story-body">Cuentas Claras nació de un problema de optimización que yo también tenía. Después de un viaje entre amigos, ¿cómo saldamos todas las cuentas con la menor cantidad de transferencias? Convertí ese problema matemático en una aplicación fácil de usar. Anotas quién pagó cada gasto y la app te dice quién le transfiere a quién y&nbsp;cuánto.</p>
+              <p class="story-go"><a class="go" href="https://cuentasclaras-x8u4.onrender.com/" target="_blank" rel="noopener noreferrer">Probar Cuentas Claras<svg class="go-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" /></svg><span class="visually-hidden"> (se abre en otra pestaña)</span></a></p>
+            </div>
+            <div class="story-media cc-stage">
+              <button type="button" class="film phone cc-film" data-film="assets/portafolio/cuentas-claras/reel.mp4" data-poster="assets/portafolio/cuentas-claras/reel-poster.webp" data-title="Video de Cuentas Claras" aria-haspopup="dialog" aria-label="Ver cómo funciona Cuentas Claras, video de 1:13">
+                <span class="phone-frame"><img class="film-poster" src="assets/portafolio/cuentas-claras/resultado.webp" srcset="assets/portafolio/cuentas-claras/resultado-300.webp 300w, assets/portafolio/cuentas-claras/resultado.webp 600w" sizes="(max-width: 60rem) 56vw, 16rem" alt="" width="600" height="1298" loading="lazy" decoding="async" /></span>
+                <span class="film-badge"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.4v9.2a.6.6 0 0 0 .9.5l7.3-4.6a.6.6 0 0 0 0-1L5.9 2.9a.6.6 0 0 0-.9.5Z" /></svg>Ver cómo funciona · 1:13</span>
+              </button>
+              <p class="cc-note figcap">El resultado de un fin de semana entre cinco: quién le transfiere a quién y&nbsp;cuánto.</p>
+            </div>
+          </article>
+
+          <article class="story story--wz" aria-labelledby="wz-title">
+            <div class="story-text">
+              <p class="story-name">Wurlitzer</p>
+              <h3 id="wz-title" class="story-title"><a href="proyectos/wurlitzer.html">Que tu gente sienta la noche como&nbsp;suya</a></h3>
+              <p class="story-body">Wurlitzer arma la música de tus eventos con tus canciones. Tu gente pide las suyas desde el celular y tú decides qué&nbsp;suena.</p>
+              <p class="story-meta">Diseño de producto y dirección técnica · Usado en eventos de&nbsp;baile</p>
+              <p class="story-go"><a class="go" href="proyectos/wurlitzer.html">Conocer Wurlitzer<svg class="go-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9.5M8.5 4l4 4-4 4" /></svg></a>
+                <button type="button" class="go go--play" data-film="assets/portafolio/wurlitzer/lanzamiento.mp4" data-poster="assets/portafolio/wurlitzer/lanzamiento-poster.webp" data-film-origin="wz-film" data-title="Video de Wurlitzer" aria-haspopup="dialog"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.4v9.2a.6.6 0 0 0 .9.5l7.3-4.6a.6.6 0 0 0 0-1L5.9 2.9a.6.6 0 0 0-.9.5Z" /></svg>Ver el video de 36&nbsp;segundos</button>
+                <a class="go go--quiet" href="https://www.instagram.com/wurlitzer.app/" target="_blank" rel="noopener noreferrer"><svg class="ico-brand" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077" /></svg>@wurlitzer.app<svg class="go-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" /></svg><span class="visually-hidden"> en Instagram (se abre en otra pestaña)</span></a></p>
+            </div>
+            <div class="story-media wz-stage">
+              <button type="button" class="film wz-film" id="wz-film" data-film="assets/portafolio/wurlitzer/lanzamiento.mp4" data-poster="assets/portafolio/wurlitzer/lanzamiento-poster.webp" data-title="Video de Wurlitzer" aria-haspopup="dialog" tabindex="-1" aria-hidden="true">
+                <img class="film-poster" src="assets/portafolio/wurlitzer/portada.webp" srcset="assets/portafolio/wurlitzer/portada-300.webp 300w, assets/portafolio/wurlitzer/portada.webp 540w, assets/portafolio/wurlitzer/portada-1080.webp 1080w" sizes="(max-width: 60rem) 60vw, 17rem" alt="" width="540" height="960" loading="lazy" decoding="async" />
+                <span class="film-badge"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.4v9.2a.6.6 0 0 0 .9.5l7.3-4.6a.6.6 0 0 0 0-1L5.9 2.9a.6.6 0 0 0-.9.5Z" /></svg>0:36</span>
+              </button>
+            </div>
+          </article>
+        </section>
+      </div>
+
+      <!-- ============================================================ -->
+      <!-- Trayectoria: lo que los casos no muestran. Hibring va solo en  -->
+      <!-- texto (sin material de la empresa); el detalle, en            -->
+      <!-- experiencia.html                                              -->
+      <!-- ============================================================ -->
+      <section class="path-sec" aria-labelledby="trayectoria-title">
+        <h2 id="trayectoria-title" class="chapter-title">Trayectoria</h2>
+        <ol class="path">
+          <li>
+            <p class="path-when t-meta">Hoy</p>
+            <div class="path-what">
+              <h3 class="path-role">Independiente</h3>
+              <p class="path-body">Desarrollo web por encargo y productos propios desde 2025. Clases particulares de matemática y física desde 2016, a más de 40 alumnos de básica, media y&nbsp;universidad.</p>
+            </div>
+          </li>
+          <li>
+            <p class="path-when t-meta">2021 – 2023</p>
+            <div class="path-what">
+              <h3 class="path-role">Ingeniero de I+D (trainee) <span>Hibring Ingeniería</span></h3>
+              <p class="path-body">Investigación y desarrollo en recuperación de aguas para minería y tratamiento de aguas servidas. Programé la plataforma web que muestra en tiempo real lo que miden los instrumentos de la empresa, como el Interface Tracker, y los algoritmos que analizan esos&nbsp;datos.</p>
+              <p class="path-go"><a class="go go--quiet" href="experiencia.html#hibring">Ver mi trabajo en Hibring<svg class="go-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9.5M8.5 4l4 4-4 4" /></svg></a></p>
+            </div>
+          </li>
+          <li>
+            <p class="path-when t-meta">2017 – 2024</p>
+            <div class="path-what">
+              <h3 class="path-role">Docencia</h3>
+              <p class="path-body">Docente de Matemática en el Instituto Diego Portales (2024) y ayudante de Cálculo, Álgebra y Cálculo Numérico en la Universidad de Concepción (2017 – 2022).</p>
+            </div>
+          </li>
+        </ol>
+        <p class="path-more"><a class="go" href="experiencia.html">Cargos, herramientas y formación<svg class="go-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9.5M8.5 4l4 4-4 4" /></svg></a></p>
       </section>
     </main>
 
-    <footer class="footer">
-      <p>© <span id="year">2026</span> Jaime Luckmann · Talcahuano, Chile</p>
+    <footer class="site-foot" id="contacto" aria-labelledby="contacto-title">
+      <div class="wrap">
+        <div class="contact">
+          <div>
+            <h2 id="contacto-title" class="t-h2">Contacto</h2>
+            <p class="contact-text">Talcahuano, Región del Biobío, Chile.</p>
+            <a class="contact-mail" href="mailto:jluckmann.math@gmail.com">jluckmann.math@gmail.com</a>
+          </div>
+          <div class="contact-actions">
+            <a class="btn btn-primary" href="mailto:jluckmann.math@gmail.com"><svg class="ico-mail" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2" /><path d="m3.8 7 8.2 6.2L20.2 7" /></svg>Escríbeme un correo</a>
+            <a class="btn btn-ghost" href="https://www.linkedin.com/in/jluckmannc/" target="_blank" rel="noopener noreferrer"><svg class="ico-brand" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 1 1 0-4.125 2.062 2.062 0 0 1 0 4.125zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" /></svg>LinkedIn<span class="visually-hidden"> (se abre en otra pestaña)</span></a>
+            <a class="btn btn-ghost" href="https://wa.me/56958733947" target="_blank" rel="noopener noreferrer"><svg class="ico-brand" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z" /></svg>WhatsApp<span class="visually-hidden"> (se abre en otra pestaña)</span></a>
+          </div>
+        </div>
+        <div class="foot-meta">
+          <p>© <span id="year">2026</span> Jaime Luckmann · Talcahuano, Chile</p>
+          <p><a href="clases.html">Clases particulares</a></p>
+        </div>
+      </div>
     </footer>
 
-    <script src="assets/js/portafolio.js" defer></script>
+    <!-- Reproductor: nace del póster que se tocó y vuelve a él al cerrar -->
+    <dialog class="film-dialog" id="film" aria-label="Video">
+      <div class="film-scrim"></div>
+      <button type="button" class="film-close" aria-label="Cerrar video"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 4.5l7 7M11.5 4.5l-7 7" /></svg></button>
+      <div class="film-frame"><video controls playsinline preload="none"></video></div>
+    </dialog>
+
+    <script src="assets/js/sitio.js" defer></script>
+    <script src="assets/js/portada.js" defer></script>
+    <script src="assets/js/ninja-escena.js" defer></script>
   </body>
 </html>

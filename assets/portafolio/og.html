@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="robots" content="noindex" />
+<!-- Plantilla para generar og.jpg (1200x630) con Playwright. No se enlaza desde el sitio. -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&display=swap" rel="stylesheet" />
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  body { width: 1200px; height: 630px; overflow: hidden; background: #f5f5f7; font-family: "Inter", sans-serif; color: #1d1d1f; -webkit-font-smoothing: antialiased; }
+  .wrap { display: grid; grid-template-columns: 520px 680px; width: 1200px; height: 630px; }
+  .text { position: relative; padding: 110px 0 0 72px; }
+  .eyebrow { font-size: 24px; font-weight: 600; color: #6e6e73; letter-spacing: -0.01em; }
+  h1 { margin-top: 12px; font-size: 80px; line-height: 0.98; letter-spacing: -0.04em; font-weight: 700; }
+  .lead { margin-top: 24px; font-size: 26px; line-height: 1.35; color: #6e6e73; letter-spacing: -0.015em; max-width: 410px; }
+  .url { position: absolute; left: 72px; bottom: 60px; font-size: 20px; font-weight: 600; letter-spacing: -0.01em; }
+  .band { position: relative; background: #071c23; color: #e7f3f4; padding: 64px 48px 0; }
+  .band::before { content: ""; position: absolute; inset: 0; background: radial-gradient(60% 50% at 50% 0%, rgba(95,211,198,.16), transparent 70%); }
+  .kicker { position: relative; font-size: 18px; font-weight: 600; color: #5fd3c6; }
+  .title { position: relative; margin-top: 10px; font-size: 40px; line-height: 1.05; letter-spacing: -0.03em; font-weight: 700; text-wrap: balance; }
+  .chart { position: relative; margin-top: 34px; width: 100%; }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="text">
+      <p class="eyebrow">Ingeniero Civil Matemático</p>
+      <h1>Jaime<br />Luckmann</h1>
+      <p class="lead">Modelación, análisis de datos y desarrollo de aplicaciones.</p>
+      <p class="url">jluckmann.netlify.app</p>
+    </div>
+    <div class="band">
+      <p class="kicker">Tesis · Universidad de Concepción</p>
+      <p class="title">Recuperar agua depende de cómo sedimenta el sólido</p>
+      <img class="chart" src="og-sim.webp" alt="" />
+    </div>
+  </div>
+</body>
+</html>

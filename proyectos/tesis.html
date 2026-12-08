@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Tesis: qué modelo de sedimentación reproduce un ensayo real · Jaime Luckmann</title>
+    <meta name="description" content="Tesis de Ingeniería Civil Matemática (UdeC, 2024): un método para elegir el modelo de sedimentación simulando ensayos reales completos. Con simulador de los ensayos y la tesis en PDF." />
+    <link rel="canonical" href="https://jluckmann.netlify.app/proyectos/tesis.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="Tesis de sedimentación · Jaime Luckmann" />
+    <meta property="og:description" content="¿Qué tan bien reproduce cada modelo un ensayo de sedimentación real? Doce conjuntos de ensayos, un simulador y la tesis completa." />
+    <meta property="og:url" content="https://jluckmann.netlify.app/proyectos/tesis.html" />
+    <meta property="og:locale" content="es_CL" />
+    <meta property="og:site_name" content="Jaime Luckmann" />
+    <meta property="og:image" content="https://jluckmann.netlify.app/assets/portafolio/tesis/og.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Simulación de un ensayo de sedimentación: mediciones y las curvas de Vesilind y de Michaels y Bolger" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#0d0d0d" />
+    <link rel="icon" type="image/png" sizes="32x32" href="../assets/portafolio/favicon-32.png" />
+    <link rel="apple-touch-icon" href="../assets/portafolio/apple-touch-icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&family=Geist:wght@400..700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../assets/css/sitio.css" />
+    <link rel="stylesheet" href="../assets/css/tesis.css" />
+    <script>
+      (function () {
+        var d = document.documentElement;
+        d.classList.add("js");
+        var t = null;
+        try {
+          t = localStorage.getItem("theme");
+        } catch (e) {}
+        // Oscuro por defecto; claro solo si la persona lo eligió
+        if (t !== "light") d.classList.add("dark");
+      })();
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#contenido">Saltar al contenido</a>
+
+    <header class="nav" id="nav">
+      <div class="wrap nav-inner">
+        <a class="nav-brand" href="../index.html">Jaime Luckmann</a>
+        <nav class="nav-links" aria-label="Principal">
+          <a href="../index.html">Inicio</a>
+          <a href="../index.html#proyectos" aria-current="true">Proyectos</a>
+          <a href="../experiencia.html">Experiencia y formación</a>
+          <a href="#contacto">Contacto</a>
+        </nav>
+        <button class="nav-menu-btn" type="button" aria-expanded="false" aria-controls="nav-sheet" aria-label="Abrir menú">Menú<svg viewBox="0 0 24 24" aria-hidden="true"><path class="l1" d="M5 8h14" /><path class="l2" d="M5 16h14" /></svg></button>
+      </div>
+    </header>
+    <nav class="nav-sheet" id="nav-sheet" aria-label="Menú">
+      <a href="../index.html">Inicio</a>
+      <a href="../index.html#proyectos" aria-current="true">Proyectos</a>
+      <a href="../experiencia.html">Experiencia y formación</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+
+    <main id="contenido" class="wrap">
+      <p class="crumbs"><a href="../index.html#proyectos"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3.5 5.5 8 10 12.5" /></svg>Todos los proyectos</a></p>
+
+      <header class="case-head">
+        <div>
+          <p class="case-kicker"><span class="t-meta">Investigación · Tesis de Ingeniería Civil Matemática, UdeC · 2024</span></p>
+          <h1 class="case-title t-h1">Tesis de sedimentación</h1>
+          <p class="case-lede t-lead">En la minería y en las plantas de aguas servidas, el agua se recupera dejando que el sólido decante. Para diseñar esos tanques se elige un modelo de cómo sedimenta cada material. En mi tesis quise saber si esos modelos, una vez ajustados, son capaces de reproducir los datos de ensayos&nbsp;reales.</p>
+          <div class="case-actions">
+            <a class="btn btn-primary" href="#simulacion">Probar el simulador</a>
+            <a class="btn btn-ghost" href="../assets/portafolio/tesis/tesis-jaime-luckmann.pdf" target="_blank" rel="noopener">Leer la tesis<span class="btn-meta">PDF<span class="btn-size"> · 8&nbsp;MB</span></span><span class="visually-hidden"> (se abre en otra pestaña)</span></a>
+          </div>
+        </div>
+        <div>
+          <dl class="brief">
+            <div><dt>La pregunta</dt><dd>Los modelos se comparaban solo por qué tan bien calzaban con los datos. Ningún estudio verificaba si, al simularlos, reproducían el ensayo&nbsp;completo.</dd></div>
+            <div><dt>Qué hice</dt><dd>El Selector de funciones de flujo, un método que simula cada ensayo con cada modelo y mide cuánto se aleja de la curva real. Lo apliqué a 12 conjuntos; uno, un relave de Andacollo, lo medí yo <a href="#ensayos">en&nbsp;Hibring</a>.</dd></div>
+            <div><dt>Resultado</dt><dd>El mejor modelo cambió según el conjunto: Vesilind tuvo menor error en 9 de 12, y Michaels y Bolger en los otros&nbsp;3.</dd></div>
+          </dl>
+          <dl class="facts t-meta">
+            <div><dt>Métodos</dt><dd>Volúmenes finitos (Godunov) y mínimos cuadrados</dd></div>
+            <div><dt>Defensa</dt><dd>Marzo de 2024</dd></div>
+          </dl>
+        </div>
+      </header>
+
+      <!-- El simulador. Lo dibuja assets/js/tesis.js con los datos de assets/js/tesis-datos.js. -->
+      <section class="case-sec case-sec--split ctx" aria-labelledby="ctx-title">
+        <header>
+          <h2 id="ctx-title" class="t-h2">Por qué importa</h2>
+        </header>
+        <div class="ctx-grid">
+          <figure class="ctx-tank">
+            <svg viewBox="0 0 360 236" role="img" aria-labelledby="tank-title tank-desc">
+              <title id="tank-title">Esquema de un tanque de sedimentación</title>
+              <desc id="tank-desc">La mezcla entra por el centro del tanque. El sólido decanta: arriba queda agua clarificada, que sale por el borde, y abajo se acumula el sólido espesado, que sale por el fondo.</desc>
+              <defs>
+                <clipPath id="tank-clip"><path d="M40 52 H320 V138 L196 194 H164 L40 138 Z" /></clipPath>
+                <linearGradient id="tank-solid" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-opacity=".16" />
+                  <stop offset="0.45" stop-opacity=".26" />
+                  <stop offset="1" stop-opacity=".62" />
+                </linearGradient>
+              </defs>
+              <g clip-path="url(#tank-clip)">
+                <rect class="tank-water" x="40" y="52" width="280" height="150" />
+                <rect x="40" y="90" width="280" height="112" fill="url(#tank-solid)" />
+                <line class="tank-level" x1="40" x2="320" y1="90" y2="90" />
+              </g>
+              <path class="tank-wall" d="M40 46 V138 L164 194 V212 M320 46 V138 L196 194 V212" />
+              <rect class="tank-feedwell" x="166" y="36" width="28" height="58" rx="3" />
+              <path class="tank-arrow" d="M180 6 V30 M174 24 l6 7 l6 -7" />
+              <path class="tank-arrow" d="M40 50 H20 M26 44 l-7 6 l7 6 M320 50 H340 M334 44 l7 6 l-7 6" />
+              <path class="tank-arrow tank-arrow--solid" d="M180 200 V228 M174 222 l6 7 l6 -7" />
+              <text class="tank-label tank-label--soft" x="196" y="20">Entra la mezcla</text>
+              <text class="tank-label" x="54" y="75">Agua clarificada</text>
+              <text class="tank-label" x="54" y="114">Suspensión</text>
+              <text class="tank-label" x="180" y="164" text-anchor="middle">Sólido espesado</text>
+              <text class="tank-label tank-label--soft" x="196" y="226">Sale el sólido</text>
+            </svg>
+            <figcaption>En la minería y en las plantas de tratamiento, el sólido decanta por gravedad: arriba sale agua clarificada y abajo, el sólido espesado. Qué tan rápido decanta lo describe la <em>función de flujo</em> de cada&nbsp;material.</figcaption>
+          </figure>
+
+          <!-- En el celular, las dos tarjetas se deslizan de lado bajo el tanque -->
+          <div class="ctx-cards">
+            <article class="ctx-card">
+              <h3 class="ctx-label">Minería del cobre</h3>
+              <p class="ctx-figure">20,9<span class="ctx-unit">&nbsp;m³/s</span></p>
+              <p class="ctx-figure-cap">de agua demandaría la minería del cobre en Chile en la próxima década, según la proyección de Cochilco para 2021–2032.</p>
+              <p class="ctx-text">La flotación trabaja con cerca de 70&nbsp;% de agua. El espesador la recupera para reusarla, pero el relave sale con al menos 30&nbsp;% de humedad: esa agua se pierde y puede filtrarse con minerales hacia las&nbsp;napas.</p>
+            </article>
+
+            <article class="ctx-card">
+              <h3 class="ctx-label">Plantas de tratamiento de aguas servidas</h3>
+              <p class="ctx-figure">57,8<span class="ctx-unit">&nbsp;%</span></p>
+              <p class="ctx-figure-cap">de las plantas de tratamiento de aguas servidas de Chile usa lodos activados (Casas y otros, 2022).</p>
+              <p class="ctx-text">Después del reactor biológico, un tanque de sedimentación secundaria separa el lodo del agua tratada. Si falla, sale un efluente de mala calidad, se pierden sólidos y baja la capacidad de la&nbsp;planta.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="case-proof tz" aria-labelledby="lab-title">
+        <div class="tz-block" id="simulacion">
+          <header class="tz-head">
+            <h2 id="lab-title" class="t-h2">Simulador de los ensayos</h2>
+            <p class="t-body">Puntos: lo que se midió. Curvas: lo que predice cada modelo a partir de la velocidad inicial. Cambia el material y mira cómo cambia el modelo con menor&nbsp;error.</p>
+          </header>
+
+          <figure class="sim" data-sim>
+            <div class="tz-panel">
+              <div class="sim-top">
+                <div class="sim-control">
+                  <p class="sim-label" id="sim-mat">Material</p>
+                  <div class="seg" role="radiogroup" aria-labelledby="sim-mat">
+                    <span class="seg-thumb" aria-hidden="true"></span>
+                    <button type="button" role="radio" data-dataset="lodos" aria-checked="true">Lodos activados</button>
+                    <button type="button" role="radio" data-dataset="relave" aria-checked="false">Relave minero</button>
+                  </div>
+                </div>
+                <div class="sim-control sim-control--conc">
+                  <p class="sim-label" id="sim-conc">Concentración inicial</p>
+                  <div class="seg sim-concs" role="radiogroup" aria-labelledby="sim-conc">
+                    <span class="seg-thumb" aria-hidden="true"></span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="sim-body">
+                <div class="sim-main">
+                  <svg class="sim-svg" viewBox="0 0 640 380" role="img" aria-labelledby="sim-svg-title sim-svg-desc">
+                    <title id="sim-svg-title">Ensayo de sedimentación y simulaciones de cada modelo</title>
+                    <desc id="sim-svg-desc">A la izquierda, la columna simulada: arriba el agua clarificada y abajo el sólido, más intenso donde está más concentrado. A la derecha, la altura de la interfaz en el tiempo: los puntos son el ensayo y las curvas, la simulación de cada modelo. La franja marca la zona lineal, donde se mide el error.</desc>
+                  </svg>
+                  <div class="sim-bar">
+                    <button class="sim-play" type="button" aria-label="Reproducir">
+                      <svg class="i-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.2v9.6L12.6 8z" /></svg>
+                      <svg class="i-pause" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 3h2.4v10H4.5zM9.1 3h2.4v10H9.1z" /></svg>
+                    </button>
+                    <input class="sim-range" type="range" min="0" max="100" step="0.1" value="0" aria-label="Tiempo del ensayo" />
+                    <span class="sim-time visually-hidden">0 min</span>
+                  </div>
+                </div>
+
+                <div class="sim-result">
+                  <p class="sim-result-title">Error máximo en el tramo recto</p>
+                  <p class="sim-result-sub">Relativo a la altura de este ensayo</p>
+                  <div class="sim-rows" role="radiogroup" aria-label="Modelo que muestra la columna">
+                    <button type="button" class="sim-row" role="radio" data-model="ves" data-row="ves" aria-checked="true">
+                      <span class="sim-name"><i class="key key--ves" aria-hidden="true"></i>Vesilind<span class="sim-best">Menor error</span></span>
+                      <span class="sim-num"><span class="sim-val">–</span><span class="sim-unit">%</span></span>
+                      <span class="sim-track" aria-hidden="true"><span class="sim-fill"></span></span>
+                    </button>
+                    <button type="button" class="sim-row" role="radio" data-model="mb" data-row="mb" aria-checked="false">
+                      <span class="sim-name"><i class="key key--mb" aria-hidden="true"></i>Michaels y Bolger<span class="sim-best">Menor error</span></span>
+                      <span class="sim-num"><span class="sim-val">–</span><span class="sim-unit">%</span></span>
+                      <span class="sim-track" aria-hidden="true"><span class="sim-fill"></span></span>
+                    </button>
+                  </div>
+                  <p class="sim-hint">La columna muestra el modelo elegido.</p>
+                  <p class="sim-set"></p>
+                  <p class="sim-verdict" aria-live="polite"></p>
+                </div>
+              </div>
+              <noscript><p class="sim-note">Activa JavaScript para ver los ensayos y sus simulaciones.</p></noscript>
+            </div>
+            <figcaption class="sim-source"></figcaption>
+          </figure>
+        </div>
+
+        <!-- Los 12 conjuntos: todo viene de la tesis -->
+        <div class="tz-block" id="resultados">
+          <header class="tz-head">
+            <h2 id="res-title" class="t-h2">Resultados en los 12&nbsp;conjuntos</h2>
+            <p class="t-body">Error promedio de cada modelo en cada conjunto de ensayos. Menos es&nbsp;mejor.</p>
+          </header>
+          <figure class="tz-panel res-chart" data-results aria-labelledby="res-title">
+            <div class="res-legend" aria-hidden="true">
+              <span><i class="dot dot--ves"></i>Vesilind</span>
+              <span><i class="dot dot--mb"></i>Michaels y Bolger</span>
+            </div>
+            <div class="res-plot" aria-hidden="true"></div>
+            <div class="visually-hidden">
+              <table>
+                <caption>Error promedio en la zona lineal por conjunto de ensayos</caption>
+                <thead><tr><th scope="col">Conjunto</th><th scope="col">Material</th><th scope="col">Vesilind</th><th scope="col">Michaels y Bolger</th></tr></thead>
+                <tbody data-results-body></tbody>
+              </table>
+            </div>
+          </figure>
+        </div>
+      </section>
+
+      <!-- Capítulo 6 de la tesis -->
+      <section class="case-sec case-sec--split" id="conclusiones" aria-labelledby="conclusiones-title">
+        <header>
+          <h2 id="conclusiones-title" class="t-h2">Conclusiones</h2>
+        </header>
+        <div>
+          <p class="t-body">Ningún modelo resultó superior en todos los materiales. Vesilind obtuvo el menor error en nueve de los doce conjuntos, y Michaels y Bolger en los tres restantes. La elección del modelo depende, por lo tanto, del comportamiento de sedimentación de cada material y debe hacerse a partir de sus propios ensayos, que es la tarea para la que diseñé el&nbsp;Selector.</p>
+          <p class="t-body">En la zona lineal, las simulaciones reproducen bien la curva real. Las diferencias aparecen en las zonas de transición y compresión. Cuando el tramo final de la curva simulada queda por debajo de la interfaz real, la explicación más probable es que las simulaciones no consideraron la compresión. En los demás casos, es probable que estos modelos no sean adecuados para predecir la sedimentación a concentraciones&nbsp;altas.</p>
+          <p class="t-body">El Selector es una primera versión y opera de forma semiautomática. Como trabajo futuro propuse incorporar un modelo de compresión; automatizar el preprocesamiento, el cálculo de la velocidad inicial y la detección de las fases de cada curva; y evaluar otras técnicas de ajuste, además de mínimos cuadrados, y funciones de flujo definidas por&nbsp;partes.</p>
+        </div>
+      </section>
+
+      <section class="case-sec case-sec--split" id="ensayos" aria-labelledby="ensayos-title">
+        <header>
+          <h2 id="ensayos-title" class="t-h2">El ensayo que medí en Hibring</h2>
+        </header>
+        <div>
+          <p class="t-body">Once conjuntos venían de la literatura. El duodécimo, un relave de la minera Andacollo, lo medí yo en Hibring, con el Interface Tracker de la empresa y la plataforma que programé para seguir la interfaz en la columna. En ese conjunto, Vesilind tuvo su error más alto de los doce: 14,7&nbsp;%.</p>
+          <p class="sec-link"><a class="link" href="../experiencia.html#hibring">Qué construí en Hibring</a></p>
+        </div>
+      </section>
+
+      <section class="case-sec case-sec--split" aria-labelledby="metodo-title">
+        <header>
+          <h2 id="metodo-title" class="t-h2">Método</h2>
+        </header>
+        <div>
+          <p class="t-body">La función de flujo, que dice qué tan rápido decanta un material, se estima con ensayos de laboratorio: se llena una columna con la mezcla y se mide cómo baja la interfaz entre el agua clarificada y el sólido. En vez de comparar los modelos solo por su ajuste, simulé el ensayo completo con cada uno y medí la distancia a la curva&nbsp;real.</p>
+          <ol class="pipeline" aria-label="Etapas del método">
+            <li><span class="pipeline-n" aria-hidden="true">01</span><strong>Preparar los ensayos</strong><span>Quitar el retraso inicial sin cambiar la altura ni la velocidad.</span></li>
+            <li><span class="pipeline-n" aria-hidden="true">02</span><strong>Ajustar cada modelo</strong><span>Vesilind y Michaels y Bolger, con la velocidad inicial de cada ensayo.</span></li>
+            <li><span class="pipeline-n" aria-hidden="true">03</span><strong>Simular el ensayo completo</strong><span>Volúmenes finitos (Godunov), sin compresión.</span></li>
+            <li><span class="pipeline-n" aria-hidden="true">04</span><strong>Medir y elegir</strong><span>Error máximo en la zona lineal, promediado por conjunto. Gana el menor.</span></li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- Los modelos de función de flujo: ecuaciones (1.11), (4.3), (4.4), (4.11), (4.13) y (4.17) de la tesis -->
+      <section class="case-sec case-sec--split" id="modelos" aria-labelledby="modelos-title">
+        <header>
+          <h2 id="modelos-title" class="t-h2">Los modelos</h2>
+        </header>
+        <div>
+          <p class="t-body">La función de flujo es la concentración de sólido por la velocidad a la que decanta. Lo que cambia entre un modelo y otro es cómo se escribe esa velocidad, <var>v</var><sub>hs</sub>, en función de la concentración&nbsp;<var>&#x3C6;</var>.</p>
+          <div class="eqs">
+            <figure class="eq eq--main">
+              <figcaption class="eq-name">Función de flujo</figcaption>
+              <div class="eq-f"><math display="block"><mrow><msub><mi>f</mi><mtext>bk</mtext></msub><mo stretchy="false">(</mo><mi>&#x3C6;</mi><mo stretchy="false">)</mo><mo>=</mo><mi>&#x3C6;</mi><mspace width="0.15em"></mspace><msub><mi>v</mi><mtext>hs</mtext></msub><mo stretchy="false">(</mo><mi>&#x3C6;</mi><mo stretchy="false">)</mo></mrow></math></div>
+            </figure>
+            <figure class="eq">
+              <figcaption class="eq-name">Vesilind <span>(1968)</span></figcaption>
+              <div class="eq-f"><math display="block"><mrow><msub><mi>v</mi><mtext>hs</mtext></msub><mo stretchy="false">(</mo><mi>&#x3C6;</mi><mo stretchy="false">)</mo><mo>=</mo><mi>k</mi><mspace width="0.1em"></mspace><msup><mi>e</mi><mrow><mo>&#x2212;</mo><mi>n</mi><mi>&#x3C6;</mi></mrow></msup></mrow></math></div>
+              <p class="eq-cond"><math><mi>k</mi><mo>&lt;</mo><mn>0</mn><mo separator="true">,</mo><mspace width="0.75em"></mspace><mi>n</mi><mo>&gt;</mo><mn>0</mn></math></p>
+            </figure>
+            <figure class="eq">
+              <figcaption class="eq-name">Michaels y Bolger <span>(1962)</span></figcaption>
+              <div class="eq-f"><math display="block"><mrow><msub><mi>v</mi><mtext>hs</mtext></msub><mo stretchy="false">(</mo><mi>&#x3C6;</mi><mo stretchy="false">)</mo><mo>=</mo><mi>k</mi><msup><mrow><mo>(</mo><mn>1</mn><mo>&#x2212;</mo><mfrac><mi>&#x3C6;</mi><msub><mi>&#x3C6;</mi><mtext>máx</mtext></msub></mfrac><mo>)</mo></mrow><mi>n</mi></msup></mrow></math></div>
+              <p class="eq-cond"><math><mi>k</mi><mo>&lt;</mo><mn>0</mn><mo separator="true">,</mo><mspace width="0.75em"></mspace><mi>n</mi><mo>&gt;</mo><mn>1</mn></math></p>
+            </figure>
+          </div>
+          <dl class="eq-params">
+            <div><dt><var>k</var></dt><dd>La velocidad de sedimentación cuando la mezcla está muy diluida. Es negativa porque el sólido baja.</dd></div>
+            <div><dt><var>n</var></dt><dd>Qué tan rápido se frena la sedimentación a medida que sube la concentración.</dd></div>
+            <div><dt><var>&#x3C6;</var><sub>máx</sub></dt><dd>La concentración máxima que alcanza el sólido. Es un dato del material, no se ajusta.</dd></div>
+          </dl>
+          <p class="t-body eq-after"><var>k</var> y <var>n</var> se ajustan por mínimos cuadrados a las velocidades iniciales de los ensayos de cada conjunto. Con ellos, cada modelo se simula con volúmenes finitos (flujo de Godunov) y se compara con la curva medida. Así se ve si el modelo que mejor calza con las velocidades iniciales también reproduce el ensayo&nbsp;completo.</p>
+        </div>
+        <p class="tesis-foot">«Un criterio para la elección de la función de flujo a partir de ensayos de sedimentación sólido-líquido, con aplicación a pulpas de relave de la minería y lodos activos en PTAS».<br />Defensa en marzo de 2024 · Departamento de Ingeniería Matemática, Universidad de Concepción · <a href="../assets/portafolio/tesis/tesis-jaime-luckmann.pdf" target="_blank" rel="noopener">Tesis completa en PDF<span class="visually-hidden"> (se abre en otra pestaña)</span></a>. Fuentes del contexto: Cochilco (2021), Concha y otros (2020) y Casas y otros (2022), citados en la&nbsp;tesis.</p>
+      </section>
+
+
+      <nav class="case-end" aria-label="Más proyectos">
+        <a class="btn btn-ghost" href="../index.html#proyectos"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3.5 5.5 8 10 12.5" /></svg>Todos los proyectos</a>
+        <a class="next-card" href="symo.html">
+          <span><span class="t-meta">Siguiente proyecto</span><b>SYMO</b></span>
+          <svg class="case-go" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5" /></svg>
+        </a>
+      </nav>
+    </main>
+
+    <footer class="site-foot" id="contacto" aria-labelledby="contacto-title">
+      <div class="wrap">
+        <div class="contact">
+          <div>
+            <h2 id="contacto-title" class="t-h2">Contacto</h2>
+            <p class="contact-text">Talcahuano, Región del Biobío, Chile.</p>
+            <a class="contact-mail" href="mailto:jluckmann.math@gmail.com">jluckmann.math@gmail.com</a>
+          </div>
+          <div class="contact-actions">
+            <a class="btn btn-primary" href="mailto:jluckmann.math@gmail.com"><svg class="ico-mail" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2" /><path d="m3.8 7 8.2 6.2L20.2 7" /></svg>Escríbeme un correo</a>
+            <a class="btn btn-ghost" href="https://www.linkedin.com/in/jluckmannc/" target="_blank" rel="noopener noreferrer"><svg class="ico-brand" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 1 1 0-4.125 2.062 2.062 0 0 1 0 4.125zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" /></svg>LinkedIn<span class="visually-hidden"> (se abre en otra pestaña)</span></a>
+            <a class="btn btn-ghost" href="https://wa.me/56958733947" target="_blank" rel="noopener noreferrer"><svg class="ico-brand" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z" /></svg>WhatsApp<span class="visually-hidden"> (se abre en otra pestaña)</span></a>
+          </div>
+        </div>
+        <div class="foot-meta">
+          <p>© <span id="year">2026</span> Jaime Luckmann · Talcahuano, Chile</p>
+          <p><a href="../clases.html">Clases particulares</a></p>
+        </div>
+      </div>
+    </footer>
+
+    <script src="../assets/js/sitio.js" defer></script>
+    <script src="../assets/js/tesis-datos.js" defer></script>
+    <script src="../assets/js/tesis.js" defer></script>
+  </body>
+</html>

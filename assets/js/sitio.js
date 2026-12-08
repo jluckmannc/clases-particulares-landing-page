@@ -1,11 +1,11 @@
-/* Portafolio · Jaime Luckmann
-   - Barra: borde al bajar, sección activa y menú en el celular.
-   - «Copiar enlace»: copia la dirección directa de cada caso.
-   - Aparición suave de las secciones.
+/* Portafolio · Jaime Luckmann (todas las páginas)
+   - Barra: borde al bajar y menú del celular, que nace del botón.
+   - «Copiar enlace»: copia la dirección publicada de la ficha.
    - Galerías: el desplazamiento nativo manda (dedo, trackpad, teclado). Con el
      mouse se puede arrastrar: sigue 1:1, al soltar proyecta la inercia, elige la
      pantalla más cercana a ese punto y llega con un resorte que hereda la
-     velocidad. Se puede volver a tomar en pleno movimiento. */
+     velocidad. Se puede volver a tomar en pleno movimiento.
+   - Demos jugables dentro de un celular y el reproductor de video. */
 
 (function () {
   "use strict";
@@ -25,197 +25,56 @@
   /* ------------------------------------------------------------------ */
 
   var nav = document.getElementById("nav");
-  var onScroll = function () {
-    nav.classList.toggle("is-scrolled", window.scrollY > 4);
-  };
-  onScroll();
-  window.addEventListener("scroll", onScroll, { passive: true });
-
-  // Menú del celular: nace del botón y se cierra con Escape, al tocar fuera o al elegir
-  var menuBtn = nav.querySelector(".nav-menu-btn");
-  var sheet = document.getElementById("nav-sheet");
-  var setMenu = function (open) {
-    menuBtn.setAttribute("aria-expanded", String(open));
-    menuBtn.setAttribute("aria-label", open ? "Cerrar menú" : "Abrir menú");
-    sheet.hidden = !open;
-  };
-  menuBtn.addEventListener("click", function () {
-    setMenu(menuBtn.getAttribute("aria-expanded") !== "true");
-  });
-  sheet.addEventListener("click", function (e) {
-    if (e.target.closest("a")) setMenu(false);
-  });
-  document.addEventListener("keydown", function (e) {
-    if (e.key === "Escape" && !sheet.hidden) {
-      setMenu(false);
-      menuBtn.focus();
-    }
-  });
-  document.addEventListener("pointerdown", function (e) {
-    if (!sheet.hidden && !nav.contains(e.target) && !sheet.contains(e.target)) setMenu(false);
-  });
-  // Si el foco sale del menú (por ejemplo con Tab), se cierra
-  sheet.addEventListener("focusout", function (e) {
-    if (e.relatedTarget && !sheet.contains(e.relatedTarget) && e.relatedTarget !== menuBtn) setMenu(false);
-  });
-  onMedia(window.matchMedia("(min-width: 40.0625rem)"), function (e) {
-    if (e.matches) setMenu(false);
-  });
-
-  // Sin un tema guardado, el sitio sigue al sistema también si cambia en vivo
-  onMedia(window.matchMedia("(prefers-color-scheme: dark)"), function (e) {
-    var stored = null;
-    try {
-      stored = localStorage.getItem("theme");
-    } catch (err) {}
-    if (!stored) document.documentElement.classList.toggle("dark", e.matches);
-  });
-
-  // Sobre un escenario oscuro, la barra también se oscurece
-  var darkStages = document.querySelectorAll('[data-tone="dark"]');
-  if ("IntersectionObserver" in window && darkStages.length) {
-    var under = new Set();
-    var toneObserver = new IntersectionObserver(
-      function (entries) {
-        entries.forEach(function (entry) {
-          if (entry.isIntersecting) under.add(entry.target);
-          else under.delete(entry.target);
-        });
-        nav.classList.toggle("is-on-dark", under.size > 0);
-      },
-      { rootMargin: "0px 0px -94% 0px" }
-    );
-    darkStages.forEach(function (el) {
-      toneObserver.observe(el);
-    });
-  }
-
-  // Sección activa en la barra. Un enlace puede cubrir varias secciones
-  // (data-section="proyectos mas-proyectos").
-  var navLinks = Array.prototype.slice.call(document.querySelectorAll("a[data-section]"));
-  if ("IntersectionObserver" in window && navLinks.length) {
-    var visible = {};
-    var idsOf = function (a) {
-      return a.dataset.section.split(/\s+/);
+  if (nav) {
+    var onScroll = function () {
+      nav.classList.toggle("is-scrolled", window.scrollY > 4);
     };
-    var sectionObserver = new IntersectionObserver(
-      function (entries) {
-        entries.forEach(function (entry) {
-          visible[entry.target.id] = entry.isIntersecting;
-        });
-        var current = null;
-        navLinks.forEach(function (a) {
-          if (idsOf(a).some(function (id) { return visible[id]; })) current = a.dataset.section;
-        });
-        navLinks.forEach(function (a) {
-          if (a.dataset.section === current) a.setAttribute("aria-current", "true");
-          else a.removeAttribute("aria-current");
-        });
-      },
-      { rootMargin: "-45% 0px -50% 0px" }
-    );
-    var observed = {};
-    navLinks.forEach(function (a) {
-      idsOf(a).forEach(function (id) {
-        var section = document.getElementById(id);
-        if (section && !observed[id]) {
-          observed[id] = true;
-          sectionObserver.observe(section);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+
+    // Menú del celular: se cierra con Escape, al tocar fuera, al elegir o si el foco sale
+    var menuBtn = nav.querySelector(".nav-menu-btn");
+    var sheet = document.getElementById("nav-sheet");
+    if (menuBtn && sheet) {
+      var isOpen = function () {
+        return menuBtn.getAttribute("aria-expanded") === "true";
+      };
+      var setMenu = function (open) {
+        menuBtn.setAttribute("aria-expanded", String(open));
+        menuBtn.setAttribute("aria-label", open ? "Cerrar menú" : "Abrir menú");
+        sheet.classList.toggle("is-open", open);
+        sheet.setAttribute("aria-hidden", String(!open));
+        if (open) sheet.removeAttribute("inert");
+        else sheet.setAttribute("inert", "");
+      };
+      setMenu(false);
+      menuBtn.addEventListener("click", function () {
+        var open = !isOpen();
+        setMenu(open);
+        if (open) {
+          var first = sheet.querySelector("a");
+          if (first) first.focus({ preventScroll: true });
         }
       });
-    });
-  }
-
-  /* ------------------------------------------------------------------ */
-  /* Copiar el enlace directo de un caso                                 */
-  /* ------------------------------------------------------------------ */
-
-  // Copia la dirección publicada (la canónica), lista para mandarla según la vacante
-  var canonical = document.querySelector('link[rel="canonical"]');
-  var base = canonical ? canonical.href.split("#")[0] : location.href.split("#")[0];
-  var shareStatus = document.createElement("p");
-  shareStatus.className = "visually-hidden";
-  shareStatus.setAttribute("aria-live", "polite");
-  document.body.appendChild(shareStatus);
-
-  // El método clásico: sirve donde el portapapeles moderno no está o se niega
-  var copyLegacy = function (text) {
-    var area = document.createElement("textarea");
-    area.value = text;
-    area.setAttribute("readonly", "");
-    area.style.position = "fixed";
-    area.style.opacity = "0";
-    document.body.appendChild(area);
-    area.select();
-    var ok = false;
-    try {
-      ok = document.execCommand("copy");
-    } catch (err) {}
-    document.body.removeChild(area);
-    return ok ? Promise.resolve() : Promise.reject();
-  };
-  var copyText = function (text) {
-    if (navigator.clipboard && window.isSecureContext) {
-      return navigator.clipboard.writeText(text).catch(function () {
-        return copyLegacy(text);
+      sheet.addEventListener("click", function (e) {
+        if (e.target.closest("a")) setMenu(false);
+      });
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape" && isOpen()) {
+          setMenu(false);
+          menuBtn.focus();
+        }
+      });
+      document.addEventListener("pointerdown", function (e) {
+        if (isOpen() && !nav.contains(e.target) && !sheet.contains(e.target)) setMenu(false);
+      });
+      sheet.addEventListener("focusout", function (e) {
+        if (e.relatedTarget && !sheet.contains(e.relatedTarget) && e.relatedTarget !== menuBtn) setMenu(false);
+      });
+      onMedia(window.matchMedia("(min-width: 52.0625rem)"), function (e) {
+        if (e.matches) setMenu(false);
       });
     }
-    return copyLegacy(text);
-  };
-
-  document.addEventListener("click", function (e) {
-    var btn = e.target.closest && e.target.closest("[data-share]");
-    if (!btn) return;
-    var url = base + "#" + btn.getAttribute("data-share");
-    var label = btn.querySelector(".case-share-label");
-    var settle = function (text, copied) {
-      btn.classList.toggle("is-copied", copied);
-      if (label) label.textContent = text;
-      shareStatus.textContent = copied ? "Enlace copiado: " + url : text;
-      clearTimeout(btn._shareTimer);
-      btn._shareTimer = setTimeout(function () {
-        btn.classList.remove("is-copied");
-        if (label) label.textContent = "Copiar enlace";
-      }, 2400);
-    };
-    copyText(url).then(
-      function () {
-        settle("Enlace copiado", true);
-      },
-      function () {
-        // Sin portapapeles: el enlace queda al menos en la barra de direcciones
-        history.replaceState(null, "", "#" + btn.getAttribute("data-share"));
-        settle("Copia la dirección", false);
-      }
-    );
-  });
-
-  /* ------------------------------------------------------------------ */
-  /* Aparición al bajar                                                  */
-  /* ------------------------------------------------------------------ */
-
-  var reveals = document.querySelectorAll(".reveal");
-  if ("IntersectionObserver" in window) {
-    // Recién aquí se ocultan: sin script, o si algo falla antes, todo queda visible
-    document.documentElement.classList.add("reveal-ready");
-    var revealObserver = new IntersectionObserver(
-      function (entries) {
-        entries.forEach(function (entry) {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("is-in");
-            revealObserver.unobserve(entry.target);
-          }
-        });
-      },
-      { rootMargin: "0px 0px -8% 0px", threshold: 0.04 }
-    );
-    reveals.forEach(function (el) {
-      revealObserver.observe(el);
-    });
-  } else {
-    reveals.forEach(function (el) {
-      el.classList.add("is-in");
-    });
   }
 
   /* ------------------------------------------------------------------ */
@@ -764,4 +623,218 @@
       finish();
     });
   }
+  /* ------------------------------------------------------------------ */
+  /* Índice de la página: marca la sección donde vas                      */
+  /* ------------------------------------------------------------------ */
+
+  (function () {
+    var toc = document.querySelector("[data-toc]");
+    if (!toc) return;
+    var links = Array.prototype.slice.call(toc.querySelectorAll('a[href^="#"]'));
+    var secs = links.map(function (a) {
+      return document.getElementById(a.hash.slice(1));
+    });
+    var current = null;
+    var update = function () {
+      var line = window.innerHeight * 0.35;
+      var atEnd = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
+      var idx = -1;
+      secs.forEach(function (sec, i) {
+        if (sec && sec.getBoundingClientRect().top <= line) idx = i;
+      });
+      if (atEnd) idx = secs.length - 1;
+      if (idx < 0) idx = 0;
+      if (idx === current) return;
+      current = idx;
+      links.forEach(function (a, i) {
+        if (i === idx) a.setAttribute("aria-current", "location");
+        else a.removeAttribute("aria-current");
+      });
+    };
+    var queued = false;
+    window.addEventListener(
+      "scroll",
+      function () {
+        if (queued) return;
+        queued = true;
+        requestAnimationFrame(function () {
+          queued = false;
+          update();
+        });
+      },
+      { passive: true }
+    );
+    window.addEventListener("resize", update);
+    update();
+  })();
+
+  /* ------------------------------------------------------------------ */
+  /* Desplegables solo en celular (data-fold)                             */
+  /* ------------------------------------------------------------------ */
+
+  // En celular se cierran y cada uno se abre al tocarlo; desde tableta van
+  // abiertos y el título no se toca. Sin JavaScript quedan abiertos.
+  // Abrir y cerrar se anima en altura; si se vuelve a tocar a medio camino,
+  // parte desde donde va, sin saltos.
+  (function () {
+    var folds = Array.prototype.slice.call(document.querySelectorAll("details[data-fold]"));
+    if (!folds.length || !window.matchMedia) return;
+    var wide = window.matchMedia("(min-width: 48rem)");
+    var calm = window.matchMedia("(prefers-reduced-motion: reduce)");
+    var EASE = "cubic-bezier(0.32, 0.72, 0, 1)";
+
+    var stop = function (d) {
+      if (d._grow) d._grow.cancel();
+      if (d._fade) d._fade.cancel();
+      d._grow = d._fade = null;
+      d.style.overflow = "";
+      d.classList.remove("is-closing");
+    };
+
+    var apply = function () {
+      folds.forEach(function (d) {
+        stop(d);
+        d.open = wide.matches;
+        var sum = d.querySelector("summary");
+        if (sum) sum.tabIndex = wide.matches ? -1 : 0;
+      });
+    };
+
+    var run = function (d, sum, open) {
+      var body = sum.nextElementSibling;
+      if (calm.matches || !d.animate || !body) {
+        stop(d);
+        d.open = open;
+        return;
+      }
+      // Punto de partida: lo que se ve ahora mismo, aunque vaya a medio camino
+      var from = d.getBoundingClientRect().height;
+      var fadeFrom = d.open ? parseFloat(getComputedStyle(body).opacity) : 0;
+      stop(d);
+      d.open = true;
+      var full = d.getBoundingClientRect().height;
+      var shut = sum.getBoundingClientRect().height;
+      var to = open ? full : shut;
+      var ms = Math.round(Math.min(480, Math.max(300, Math.abs(to - from) * 2.2)));
+
+      d.style.overflow = "hidden";
+      if (!open) d.classList.add("is-closing");
+      d._grow = d.animate({ height: [from + "px", to + "px"] }, { duration: ms, easing: EASE });
+      d._fade = body.animate(
+        {
+          opacity: [fadeFrom, open ? 1 : 0],
+          transform: [open && fadeFrom === 0 ? "translateY(-0.35rem)" : "none", open ? "none" : "translateY(-0.2rem)"]
+        },
+        { duration: open ? ms : ms * 0.6, easing: EASE, fill: "forwards" }
+      );
+      var grow = d._grow;
+      grow.onfinish = function () {
+        if (d._grow !== grow) return;
+        stop(d);
+        d.open = open;
+      };
+    };
+
+    folds.forEach(function (d) {
+      var sum = d.querySelector("summary");
+      if (!sum) return;
+      sum.addEventListener("click", function (e) {
+        e.preventDefault();
+        if (wide.matches) return;
+        // Si va cerrándose, el toque lo vuelve a abrir (y al revés)
+        var isOpen = d.open && !d.classList.contains("is-closing");
+        run(d, sum, !isOpen);
+      });
+    });
+    if (wide.addEventListener) wide.addEventListener("change", apply);
+    else if (wide.addListener) wide.addListener(apply);
+    apply();
+  })();
+
+  /* ------------------------------------------------------------------ */
+  /* Aparición al bajar                                                   */
+  /* ------------------------------------------------------------------ */
+
+  // Lo que está más abajo de la primera pantalla aparece al llegar a él: los
+  // títulos suben como si salieran de una línea, las filas llegan escalonadas
+  // y sus líneas divisorias se dibujan. Lo que ya se ve al cargar no se toca.
+  (function () {
+    if (!("IntersectionObserver" in window)) return;
+    var titles = ".block-head .t-h2, .contact .t-h2, .xp-sec > .t-h2, .case-sec > header .t-h2, .chapter-title, .story-title";
+    var items = [
+      ".cases > li", ".path > li", ".path-more",
+      ".story-name", ".story-body", ".story-meta", ".story-go", ".story-media", ".aside-case",
+      ".contact-text", ".contact-mail", ".contact-actions", ".foot-meta",
+      ".case-proof", ".case-sec > div", ".case-sec > .t-h3", ".case-end > *",
+      ".role-when", ".role-title", ".role-body", ".jobs > li", ".flow", ".role-points", ".quote", ".games",
+      ".ia-lead", ".ia-list > li", ".ia-media",
+      ".cap tbody tr", ".kit > div", ".xp-sub", ".courses", ".off"
+    ].join(",");
+
+    var fold = window.innerHeight;
+    var marked = [];
+    var mark = function (el, kind) {
+      if (el.hasAttribute("data-reveal")) return;
+      if (el.getBoundingClientRect().top < fold * 0.92) return;
+      el.setAttribute("data-reveal", kind);
+      marked.push(el);
+    };
+    document.querySelectorAll(titles).forEach(function (el) {
+      mark(el, "title");
+    });
+    document.querySelectorAll(items).forEach(function (el) {
+      mark(el, "item");
+    });
+    if (!marked.length) return;
+    document.documentElement.classList.add("reveal");
+
+    var io = new IntersectionObserver(
+      function (entries) {
+        // Las que entran juntas llegan una tras otra, en el orden de la página
+        var batch = entries
+          .filter(function (e) {
+            return e.isIntersecting;
+          })
+          .map(function (e) {
+            return e.target;
+          })
+          .sort(function (a, b) {
+            return a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1;
+          });
+        batch.forEach(function (el, i) {
+          el.style.setProperty("--d", Math.min(i, 6) * 70 + "ms");
+          el.classList.add("is-in");
+          io.unobserve(el);
+        });
+      },
+      { rootMargin: "0px 0px -8% 0px" }
+    );
+    marked.forEach(function (el) {
+      io.observe(el);
+    });
+    // Si se salta con un enlace (por ejemplo, a #contacto), lo que quedó
+    // arriba sin pasar por la pantalla aparece igual; y al llegar al final,
+    // lo que quedó en el borde inferior
+    var pending = false;
+    window.addEventListener(
+      "scroll",
+      function () {
+        if (pending) return;
+        pending = true;
+        setTimeout(function () {
+          pending = false;
+          // Al final de la página también aparece lo que quedó muy abajo
+          var atEnd = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
+          marked.forEach(function (el) {
+            var r = el.getBoundingClientRect();
+            if (!el.classList.contains("is-in") && (r.bottom < 0 || (atEnd && r.top < window.innerHeight))) {
+              el.classList.add("is-in");
+              io.unobserve(el);
+            }
+          });
+        }, 200);
+      },
+      { passive: true }
+    );
+  })();
 })();

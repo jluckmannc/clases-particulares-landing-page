@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Página no encontrada · Jaime Luckmann</title>
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#0d0d0d" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/portafolio/favicon-32.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&family=Geist:wght@400..700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/assets/css/sitio.css" />
+    <script>
+      (function () {
+        var d = document.documentElement;
+        d.classList.add("js");
+        var t = null;
+        try {
+          t = localStorage.getItem("theme");
+        } catch (e) {}
+        // Oscuro por defecto; claro solo si la persona lo eligió
+        if (t !== "light") d.classList.add("dark");
+      })();
+    </script>
+  </head>
+  <body>
+    <main class="wrap notfound">
+      <span class="t-label">Error 404</span>
+      <h1 class="t-h1">Esta página no existe</h1>
+      <p class="t-lead">Puede que el enlace haya cambiado. Los proyectos ahora tienen cada uno su propia&nbsp;página.</p>
+      <div class="intro-actions">
+        <a class="btn btn-primary" href="/#proyectos">Ver los proyectos</a>
+        <a class="btn btn-ghost" href="/experiencia.html">Experiencia y formación</a>
+      </div>
+      <p class="notfound-more"><a class="link" href="/clases.html">¿Buscabas las clases particulares?</a></p>
+    </main>
+  </body>
+</html>
