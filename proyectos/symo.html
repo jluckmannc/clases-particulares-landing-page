@@ -3,12 +3,12 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <title>SYMO, prototipo de monitoreo de ruido · Proyecto de Jaime Luckmann</title>
-    <meta name="description" content="SYMO: prototipo de panel para monitorear el ruido ocupacional en obra, con alertas por trabajador. Hecho por encargo para la tesis de un cliente, con datos simulados." />
+    <title>SYMO, monitoreo de ruido en obra · Proyecto de Jaime Luckmann</title>
+    <meta name="description" content="Panel donde el prevencionista o el jefe de obra ve en tiempo real el ruido al que se expone cada trabajador, para proteger su audición. Hecho para una tesis de Prevención de Riesgos, con datos simulados." />
     <link rel="canonical" href="https://jluckmann.netlify.app/proyectos/symo.html" />
     <meta property="og:type" content="article" />
-    <meta property="og:title" content="SYMO, prototipo de monitoreo de ruido · Jaime Luckmann" />
-    <meta property="og:description" content="Un panel que alerta cuando un trabajador supera el ruido permitido en obra. Prototipo con datos simulados." />
+    <meta property="og:title" content="SYMO, monitoreo de ruido en obra · Jaime Luckmann" />
+    <meta property="og:description" content="Panel donde el prevencionista o el jefe de obra ve en tiempo real el ruido al que se expone cada trabajador, para proteger su audición. Hecho para una tesis de Prevención de Riesgos, con datos simulados." />
     <meta property="og:url" content="https://jluckmann.netlify.app/proyectos/symo.html" />
     <meta property="og:locale" content="es_CL" />
     <meta property="og:site_name" content="Jaime Luckmann" />
@@ -24,17 +24,10 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&family=Geist:wght@400..700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="../assets/css/sitio.css" />
+    <link rel="stylesheet" href="../assets/css/symo-panel.css" />
     <script>
-      (function () {
-        var d = document.documentElement;
-        d.classList.add("js");
-        var t = null;
-        try {
-          t = localStorage.getItem("theme");
-        } catch (e) {}
-        // Oscuro por defecto; claro solo si la persona lo eligió
-        if (t !== "light") d.classList.add("dark");
-      })();
+      // El portafolio es siempre oscuro, aunque las clases estén en claro
+      document.documentElement.classList.add("js", "dark");
     </script>
   </head>
   <body>
@@ -64,18 +57,18 @@
 
       <header class="case-head">
         <div>
-          <p class="case-kicker"><span class="t-meta">Encargo para la tesis de un cliente</span><span class="status status--proto">Prototipo</span></p>
+          <p class="case-kicker"><span class="t-meta">Encargo para una tesis de Prevención de Riesgos</span></p>
           <h1 class="case-title t-h1"><img src="../assets/portafolio/symo/logo.webp" alt="" width="121" height="160" />SYMO</h1>
-          <p class="case-lede t-lead">Un panel para vigilar la exposición al ruido de cada trabajador en una obra. Si alguien supera los 75&nbsp;dB(A), el panel lo marca en alerta y le asigna una&nbsp;gravedad.</p>
+          <p class="case-lede t-lead">Un panel donde el prevencionista o el jefe de obra ve, en tiempo real, cuánto ruido recibe cada trabajador. Si alguien supera los 75&nbsp;dB(A), el panel lo marca en alerta y le asigna una&nbsp;gravedad.</p>
           <div class="case-actions">
             <a class="btn btn-primary" href="#alerta">El recorrido de una alerta</a>
           </div>
         </div>
         <div>
           <dl class="brief">
-            <div><dt>El problema</dt><dd>La tesis de un cliente necesitaba mostrar cómo se vigilaría la exposición al ruido de cada trabajador en&nbsp;obra.</dd></div>
+            <div><dt>El problema</dt><dd>Un estudiante de Prevención de Riesgos diseñó para su tesis un dispositivo que mide sin pausa el ruido al que se expone cada trabajador, para proteger su audición. Necesitaba una plataforma donde ver esas&nbsp;mediciones.</dd></div>
             <div><dt>Qué hice yo</dt><dd>El diseño y el desarrollo completos: acceso, panel, alertas y&nbsp;administración.</dd></div>
-            <div><dt>La prueba</dt><dd>Capturas del prototipo funcionando, con datos simulados. El código es&nbsp;privado.</dd></div>
+            <div><dt>La prueba</dt><dd>Capturas del panel funcionando, con datos simulados. El código es&nbsp;privado.</dd></div>
           </dl>
           <dl class="facts t-meta">
             <div><dt>Tecnología</dt><dd>Django, Tailwind CSS y Chart.js</dd></div>
@@ -86,10 +79,11 @@
       <section class="case-proof symo-proof" aria-labelledby="panel-title">
         <div class="fig-top">
           <h2 id="panel-title" class="t-h3">El panel</h2>
-          <span class="tag tag--sim">Prototipo con datos simulados</span>
+          <span class="tag tag--sim">Datos simulados</span>
         </div>
         <figure>
-          <div class="browser">
+          <!-- assets/js/symo-panel.js cambia la captura por el panel en vivo -->
+          <div class="browser" data-symo-panel>
             <img src="../assets/portafolio/symo/panel.webp" srcset="../assets/portafolio/symo/panel-960.webp 960w, ../assets/portafolio/symo/panel.webp 1600w" sizes="(max-width: 76rem) 92vw, 72rem" alt="Panel de SYMO con datos simulados: promedio diario de 84,6 dB, 75 % de exposición, tres trabajadores en alerta, cuatro sensores, el ruido a lo largo del día y la actividad reciente" width="1600" height="1080" />
           </div>
           <figcaption class="figcap">El promedio del día, cuántos trabajadores están expuestos, los sensores conectados, el ruido hora a hora y las últimas alertas. Todos los datos son&nbsp;simulados.</figcaption>
@@ -120,7 +114,7 @@
           <h2 id="incluye-title" class="t-h2">Contexto</h2>
         </header>
         <div>
-          <p class="t-body">El cliente necesitaba un sistema que se pudiera recorrer en la defensa de su tesis: entrar con usuario, ver el panel, revisar las alertas y administrar trabajadores y sensores. Por eso funciona de punta a punta, pero con datos&nbsp;simulados.</p>
+          <p class="t-body">El dispositivo buscaba cuidar la audición de quienes trabajan expuestos al ruido todo el día. Mi parte fue la plataforma: el panel donde el prevencionista o el jefe de obra sigue esa exposición en tiempo real y puede actuar antes de que alguien se dañe el oído. Tenía que poder recorrerse completa en la defensa (entrar con usuario, ver el panel, revisar las alertas y administrar trabajadores y sensores), por eso funciona de punta a punta, con datos&nbsp;simulados.</p>
           <figure style="margin-top: 1.5rem">
             <div class="browser">
               <img src="../assets/portafolio/symo/login.webp" srcset="../assets/portafolio/symo/login-640.webp 640w, ../assets/portafolio/symo/login.webp 1200w" sizes="(max-width: 60rem) 92vw, 40rem" alt="Inicio de sesión de SYMO, con la ilustración de un trabajador con casco que revisa el ruido en una tableta" width="1200" height="720" loading="lazy" decoding="async" />
@@ -161,5 +155,6 @@
     </footer>
 
     <script src="../assets/js/sitio.js" defer></script>
+    <script src="../assets/js/symo-panel.js" defer></script>
   </body>
 </html>

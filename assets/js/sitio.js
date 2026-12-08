@@ -32,6 +32,23 @@
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
 
+    // En la portada el nombre ya está en grande: el de la barra aparece
+    // recién cuando el grande sale por arriba, para no repetirlo.
+    var bigName = document.getElementById("nombre");
+    if (nav.classList.contains("is-home-top")) {
+      if (bigName && "IntersectionObserver" in window) {
+        var navH = nav.getBoundingClientRect().height || 56;
+        new IntersectionObserver(
+          function (entries) {
+            nav.classList.toggle("is-home-top", entries[0].isIntersecting);
+          },
+          { rootMargin: "-" + Math.round(navH) + "px 0px 0px 0px" }
+        ).observe(bigName);
+      } else {
+        nav.classList.remove("is-home-top");
+      }
+    }
+
     // Menú del celular: se cierra con Escape, al tocar fuera, al elegir o si el foco sale
     var menuBtn = nav.querySelector(".nav-menu-btn");
     var sheet = document.getElementById("nav-sheet");

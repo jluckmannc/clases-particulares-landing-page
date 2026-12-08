@@ -44,16 +44,8 @@
     <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&family=Geist:wght@400..700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="../assets/css/sitio.css" />
     <script>
-      (function () {
-        var d = document.documentElement;
-        d.classList.add("js");
-        var t = null;
-        try {
-          t = localStorage.getItem("theme");
-        } catch (e) {}
-        // Oscuro por defecto; claro solo si la persona lo eligió
-        if (t !== "light") d.classList.add("dark");
-      })();
+      // El portafolio es siempre oscuro, aunque las clases estén en claro
+      document.documentElement.classList.add("js", "dark");
     </script>
   </head>
   <body>

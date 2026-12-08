@@ -6,8 +6,8 @@
       donde c es la concentración local: donde hay más partículas, caen más
       lento. Es el modelo que mejor ajustó la mayoría de los ensayos de la
       tesis. Las letras se asientan de izquierda a derecha y al final cae el
-      punto. Cuando todo decantó, el texto real queda nítido y el lienzo se
-      apaga.
+      punto. Cuando todo decantó, el nombre se queda hecho de partículas: el
+      texto real sigue debajo, transparente, para leerlo y seleccionarlo.
    2. Paralaje suave al bajar por la portada.
    ========================================================================== */
 (function () {
@@ -298,15 +298,26 @@
       }
       draw();
 
-      // Cuando ya decantó casi todo, el texto real toma el relevo
-      if (dotState === 2 && awake < N * 0.03) {
-        name.classList.add("is-settled");
-        if (awake === 0 || now > 6000) {
-          done = true;
-          return;
-        }
+      // Cuando todo decantó, el nombre queda así, hecho de partículas
+      if (dotState === 2 && (awake === 0 || now > 6000)) {
+        hold();
+        return;
       }
       requestAnimationFrame(tick);
+    }
+
+    // Deja cada partícula en su lugar y dibuja el nombre quieto
+    function hold() {
+      done = true;
+      for (var i = 0; i < N; i++) {
+        x[i] = hx[i];
+        y[i] = hy[i];
+        vx[i] = vy[i] = 0;
+        still[i] = 1;
+      }
+      dotOff = dotV = 0;
+      dotState = 2;
+      draw();
     }
 
     // En reposo, color pleno; en suspensión, más tenue (como el agua turbia).
@@ -353,19 +364,26 @@
         requestAnimationFrame(tick);
       });
 
-    // Si cambia el ancho a mitad de la entrada, se termina de golpe: el
-    // texto real ya está en su lugar.
+    // Si cambia el ancho (girar el celular, achicar la ventana), las letras
+    // cambian de tamaño: se vuelven a muestrear y el nombre queda armado.
     var lastW = name.getBoundingClientRect().width;
+    var resizeTimer = 0;
     window.addEventListener("resize", function () {
-      var w = name.getBoundingClientRect().width;
-      if (done || Math.abs(w - lastW) < 1) return;
-      done = true;
-      name.classList.add("is-live", "is-settled");
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(function () {
+        var w = name.getBoundingClientRect().width;
+        if (!N || Math.abs(w - lastW) < 1) return;
+        lastW = w;
+        readColors();
+        sample();
+        hold();
+      }, 120);
     });
 
-    // Cambio de tema durante la entrada: mismos lugares, otros colores
+    // Si cambian los colores, se redibuja con los nuevos
     new MutationObserver(function () {
       readColors();
+      if (done && N) draw();
     }).observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
   }
 

@@ -26,16 +26,8 @@
     <link rel="stylesheet" href="../assets/css/sitio.css" />
     <link rel="stylesheet" href="../assets/css/tesis.css" />
     <script>
-      (function () {
-        var d = document.documentElement;
-        d.classList.add("js");
-        var t = null;
-        try {
-          t = localStorage.getItem("theme");
-        } catch (e) {}
-        // Oscuro por defecto; claro solo si la persona lo eligió
-        if (t !== "light") d.classList.add("dark");
-      })();
+      // El portafolio es siempre oscuro, aunque las clases estén en claro
+      document.documentElement.classList.add("js", "dark");
     </script>
   </head>
   <body>
@@ -67,7 +59,7 @@
         <div>
           <p class="case-kicker"><span class="t-meta">Investigación · Tesis de Ingeniería Civil Matemática, UdeC · 2024</span></p>
           <h1 class="case-title t-h1">Tesis de sedimentación</h1>
-          <p class="case-lede t-lead">En la minería y en las plantas de aguas servidas, el agua se recupera dejando que el sólido decante. Para diseñar esos tanques se elige un modelo de cómo sedimenta cada material. En mi tesis quise saber si esos modelos, una vez ajustados, son capaces de reproducir los datos de ensayos&nbsp;reales.</p>
+          <p class="case-lede t-lead">En la minería y en las plantas de aguas servidas, el agua se recupera dejando que el sólido decante. Para predecir cómo se comporta cada material se usa un modelo de sedimentación. En mi tesis quise saber si esos modelos, una vez ajustados, son capaces de reproducir los datos de ensayos&nbsp;reales.</p>
           <div class="case-actions">
             <a class="btn btn-primary" href="#simulacion">Probar el simulador</a>
             <a class="btn btn-ghost" href="../assets/portafolio/tesis/tesis-jaime-luckmann.pdf" target="_blank" rel="noopener">Leer la tesis<span class="btn-meta">PDF<span class="btn-size"> · 8&nbsp;MB</span></span><span class="visually-hidden"> (se abre en otra pestaña)</span></a>

@@ -2,14 +2,12 @@
    Signo Ninja en la portada: una escena que se juega sola
    --------------------------------------------------------------------------
    Cuando la escena entra en pantalla al bajar, se ve una jugada completa con
-   las animaciones y los sonidos de Signo Ninja (Juegos de matemática/
+   las animaciones de Signo Ninja (Juegos de matemática/
    signo-ninja.html): llega la hoja, se ilumina el número que manda el signo,
    se escribe la respuesta, el ninja se asoma y lanza un shuriken, y otro
    ninja cruza corriendo. No se puede tocar ni jugar: es solo una muestra.
 
-   Sonido: los navegadores no dejan sonar nada hasta que la persona toca o
-   hace clic en la página (bajar no cuenta). Antes de eso la escena corre en
-   silencio; después, con el sonido del juego.
+   Corre en silencio: el sonido del juego molestaba en el portafolio.
 
    Vuelve a jugarse cada vez que la escena sale de la pantalla y entra de
    nuevo. Con «reducir movimiento» se muestra quieta, ya resuelta.
@@ -21,98 +19,6 @@
   if (!host || !("IntersectionObserver" in window) || !document.body.animate) return;
 
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
-
-  /* Sonido sintetizado, tal como en el juego ----------------------------- */
-
-  var ac = null, master = null;
-  function puedeSonar() {
-    var ua = navigator.userActivation;
-    return ua ? ua.hasBeenActive : !!ac;
-  }
-  function ctxA() {
-    if (!puedeSonar()) return null;
-    if (!ac) {
-      try {
-        ac = new (window.AudioContext || window.webkitAudioContext)();
-        master = ac.createGain();
-        master.gain.value = 0.7;
-        master.connect(ac.destination);
-      } catch (e) {
-        return null;
-      }
-    }
-    if (ac.state === "suspended") ac.resume();
-    return ac;
-  }
-  // Con el primer toque o clic en cualquier parte, el audio queda listo
-  function desbloquear() {
-    ctxA();
-    window.removeEventListener("pointerdown", desbloquear);
-    window.removeEventListener("keydown", desbloquear);
-  }
-  window.addEventListener("pointerdown", desbloquear, { passive: true });
-  window.addEventListener("keydown", desbloquear);
-
-  function osc(f, t0, dur, tipo, vol, f2) {
-    var c = ctxA(); if (!c) return;
-    var o = c.createOscillator(), g = c.createGain(), t = c.currentTime + t0;
-    o.type = tipo; o.frequency.setValueAtTime(f, t);
-    if (f2) o.frequency.exponentialRampToValueAtTime(f2, t + dur);
-    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + 0.008); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
-    o.connect(g); g.connect(master); o.start(t); o.stop(t + dur + 0.03);
-  }
-  function ruido(t0, dur, f1, f2, vol, tipo) {
-    var c = ctxA(); if (!c) return;
-    var n = Math.max(1, Math.floor(c.sampleRate * dur)), buf = c.createBuffer(1, n, c.sampleRate), d = buf.getChannelData(0);
-    for (var i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / n, 2);
-    var s = c.createBufferSource(); s.buffer = buf;
-    var f = c.createBiquadFilter(); f.type = tipo || "bandpass"; f.Q.value = 1.2;
-    var t = c.currentTime + t0;
-    f.frequency.setValueAtTime(f1, t); f.frequency.exponentialRampToValueAtTime(f2, t + dur);
-    var g = c.createGain(); g.gain.value = vol;
-    s.connect(f); f.connect(g); g.connect(master); s.start(t);
-  }
-  // koto: cuerda pulsada, escala hirajoshi
-  var ESCALA = [293.7, 329.6, 349.2, 440, 466.2, 587.3, 659.3, 698.5, 880, 932.3, 1174.7, 1318.5];
-  function koto(i, t0, vol) {
-    var c = ctxA(); if (!c) return;
-    var f = ESCALA[Math.max(0, Math.min(ESCALA.length - 1, i))], t = c.currentTime + (t0 || 0);
-    var o = c.createOscillator(), o2 = c.createOscillator(), lp = c.createBiquadFilter(), g = c.createGain();
-    o.type = "sawtooth"; o2.type = "triangle"; o.frequency.value = f; o2.frequency.value = f * 2.005;
-    lp.type = "lowpass"; lp.frequency.setValueAtTime(f * 6, t); lp.frequency.exponentialRampToValueAtTime(f * 1.2, t + 0.5);
-    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol || 0.09, t + 0.004); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.9);
-    o.connect(lp); o2.connect(lp); lp.connect(g); g.connect(master);
-    o.start(t); o2.start(t); o.stop(t + 1); o2.stop(t + 1);
-  }
-  // shakuhachi: seno con vibrato y soplido
-  function flauta(f, t0, dur, vol) {
-    var c = ctxA(); if (!c) return;
-    var t = c.currentTime + t0, o = c.createOscillator(), g = c.createGain(), lfo = c.createOscillator(), lg = c.createGain();
-    o.type = "sine"; o.frequency.setValueAtTime(f * 0.94, t); o.frequency.exponentialRampToValueAtTime(f, t + 0.12);
-    lfo.frequency.value = 5.2; lg.gain.setValueAtTime(0, t); lg.gain.linearRampToValueAtTime(f * 0.014, t + dur * 0.6);
-    lfo.connect(lg); lg.connect(o.frequency);
-    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + 0.09); g.gain.setValueAtTime(vol, t + dur * 0.7); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
-    o.connect(g); g.connect(master); o.start(t); lfo.start(t); o.stop(t + dur + 0.05); lfo.stop(t + dur + 0.05);
-    ruido(t0, Math.min(0.25, dur), f * 2.2, f * 1.6, vol * 1.4);
-  }
-  var sfx = {
-    hyoshigi: function () { [0, 0.17].forEach(function (t, i) { osc(2050 - i * 140, t, 0.06, "square", 0.045); ruido(t, 0.05, 3600, 2600, 0.45); }); },
-    rin: function () { [1318, 3295, 5420].forEach(function (f, i) { osc(f, 0, 2.2 - i * 0.6, "sine", 0.05 / (i + 1)); }); },
-    maquina: function () { ruido(0, 0.022, 3400, 2200, 0.1); osc(1900 + Math.random() * 240 - 120, 0, 0.012, "triangle", 0.012); },
-    fwip: function () { ruido(0, 0.1, 2000, 700, 0.12); },
-    silbido: function () { ruido(0, 0.22, 900, 5200, 0.5); },
-    silbidoCorto: function () { ruido(0, 0.14, 1400, 6000, 0.4); },
-    clavo: function () { [2350, 3720, 5100].forEach(function (f, i) { osc(f, 0, 0.35 - i * 0.08, "sine", 0.05 / (i + 1)); }); osc(140, 0, 0.25, "sine", 0.35, 55); ruido(0, 0.08, 300, 120, 0.5, "lowpass"); },
-    bien: function () {
-      [0, 2, 4, 5].forEach(function (d, i, m) { koto(2 + d, 0.02 + i * 0.08, i === m.length - 1 ? 0.07 : 0.09); });
-      osc(110, 0, 0.35, "sine", 0.35, 48); ruido(0, 0.06, 400, 120, 0.3, "lowpass");
-      var t0 = 0.36, n = 5;
-      for (var i = 0; i < n; i++) koto(ESCALA.length - n + i, t0 + i * 0.065, 0.075);
-      var t1 = t0 + (n - 1) * 0.065;
-      osc(2637, t1, 1.1, "sine", 0.032); osc(3520, t1 + 0.04, 0.9, "sine", 0.02); osc(5274, t1 + 0.08, 0.6, "sine", 0.01);
-    },
-    frase: function () { [587, 659, 880].forEach(function (f, i, L) { flauta(f, i * 0.26, i === L.length - 1 ? 0.9 : 0.32, 0.07); }); }
-  };
 
   /* El ninja, dibujado como en el juego ---------------------------------- */
 
@@ -236,7 +142,7 @@
       { transform: "translate(" + b.x + "px," + b.y + "px) rotate(900deg) scale(1)" }
     ], { duration: 340, easing: "cubic-bezier(.3,.1,.6,1)", fill: "forwards" });
     k.onfinish = function () {
-      alLlegar();
+      if (alLlegar) alLlegar();
       s.animate([
         { opacity: 1, transform: "translate(" + b.x + "px," + b.y + "px) rotate(900deg) scale(1)" },
         { opacity: 0, transform: "translate(" + b.x + "px," + (b.y + 14) + "px) rotate(960deg) scale(.6)" }
@@ -282,42 +188,35 @@
     // 1. Llega la hoja, con las tablillas que abren cada ronda
     hoja.style.opacity = "1";
     hoja.animate([{ opacity: 0, transform: "translateX(8%)" }, { opacity: 1, transform: "none" }], { duration: 420, easing: "cubic-bezier(.2,.9,.25,1)" });
-    sfx.hyoshigi();
 
     // 2. Se ilumina el número que manda el signo
     luego(650, function () {
       num.classList.add("fija");
       num.animate([{ transform: "scale(1)" }, { transform: "scale(1.14)", boxShadow: "0 0 0 .2em #ffd34d" }, { transform: "scale(1)" }], { duration: 700, iterations: 2, easing: "ease-in-out" });
-      sfx.rin();
     });
 
     // 3. Se escribe la respuesta, tecla por tecla
     luego(1900, function () { box.classList.add("activa"); });
-    luego(2250, function () { val.textContent = "−"; sfx.maquina(); });
-    luego(2500, function () { val.textContent = "−5"; sfx.maquina(); });
+    luego(2250, function () { val.textContent = "−"; });
+    luego(2500, function () { val.textContent = "−5"; });
 
     // 4. Correcta: el ninja se asoma y lanza el shuriken
     luego(2800, function () {
       box.classList.remove("activa");
       box.classList.add("hecha");
-      sfx.fwip();
       animar(peek, 100, 0, function (y) { return "translateY(" + y + "%)"; }, 0.62, 0.38);
     });
     // Dos shuriken seguidos, en cruz (una de las celebraciones del juego)
     luego(3000, function () {
-      sfx.silbidoCorto();
       brazo.animate([{ transform: "rotate(0)" }, { transform: "rotate(-70deg)" }, { transform: "rotate(30deg)" }, { transform: "rotate(-70deg)" }, { transform: "rotate(30deg)" }, { transform: "rotate(0)" }], { duration: 420, easing: "ease-out" });
-      lanzarShuriken(function () { sfx.clavo(); }, { x: -0.18, y: -0.14 });
+      lanzarShuriken(null, { x: -0.18, y: -0.14 });
     });
     luego(3130, function () {
-      sfx.silbidoCorto();
       lanzarShuriken(function () {
         box.classList.remove("corte");
         void box.offsetWidth;
         box.classList.add("corte");
         box.animate([{ transform: "scale(1)" }, { transform: "scale(1.18)", offset: 0.4 }, { transform: "scale(1)" }], { duration: 400, easing: "cubic-bezier(.2,.9,.25,1)" });
-        sfx.clavo();
-        sfx.bien();
       }, { x: 0.18, y: 0.14 });
     });
 
@@ -325,7 +224,6 @@
     luego(4100, function () {
       ninjaCorre();
       sakura(12);
-      sfx.frase();
     });
 
     // 6. Queda asomado y parpadea

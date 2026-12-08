@@ -22,16 +22,8 @@
     <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&family=Geist:wght@400..700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="assets/css/sitio.css" />
     <script>
-      (function () {
-        var d = document.documentElement;
-        d.classList.add("js");
-        var t = null;
-        try {
-          t = localStorage.getItem("theme");
-        } catch (e) {}
-        // Oscuro por defecto; claro solo si la persona lo eligió
-        if (t !== "light") d.classList.add("dark");
-      })();
+      // El portafolio es siempre oscuro, aunque las clases estén en claro
+      document.documentElement.classList.add("js", "dark");
     </script>
   </head>
   <body>
@@ -120,9 +112,9 @@
             <li class="job">
               <a class="browser job-shot" href="proyectos/symo.html" tabindex="-1" aria-hidden="true"><img src="assets/portafolio/symo/panel-960.webp" alt="" width="960" height="648" loading="lazy" decoding="async" /></a>
               <div class="job-text">
-                <p class="job-kicker">Por encargo · Prototipo</p>
+                <p class="job-kicker">Por encargo</p>
                 <h4 class="job-name"><a href="proyectos/symo.html">SYMO<svg class="go-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9.5M8.5 4l4 4-4 4" /></svg></a></h4>
-                <p class="job-line">Un panel que avisa cuando un trabajador pasa el límite de ruido en una obra. Lo hice para la tesis de un&nbsp;cliente.</p>
+                <p class="job-line">El panel donde el prevencionista ve en tiempo real cuánto ruido recibe cada trabajador. Lo hice para la tesis de un estudiante de Prevención de&nbsp;Riesgos.</p>
                 <p class="tags"><span>Django</span><span>Chart.js</span></p>
               </div>
             </li>
@@ -162,7 +154,7 @@
           <ul class="points role-points">
             <li>Desarrollé algoritmos de procesamiento y análisis de datos para los ensayos de&nbsp;laboratorio.</li>
             <li>Modelé procesos de tratamiento de aguas y validé los modelos con datos&nbsp;experimentales.</li>
-            <li>Hice cotizadores para pymes y el sitio web de la&nbsp;empresa.</li>
+            <li>Hice cotizadores para pymes y maqueté el sitio web de la&nbsp;empresa.</li>
           </ul>
           <p class="tags"><span>Python</span><span>Django</span><span>JavaScript</span></p>
           <p class="role-go"><a class="go go--quiet" href="proyectos/tesis.html">Mi tesis, con ensayos medidos en Hibring<svg class="go-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9.5M8.5 4l4 4-4 4" /></svg></a></p>
@@ -179,17 +171,17 @@
         <p class="ia-lead">Uso Claude y Codex para programar, diseñar, hacer videos y preparar material de&nbsp;clases.</p>
         <figure class="flow" aria-label="Cómo trabajo con agentes de IA">
           <ol>
-            <li class="is-mine"><span class="flow-k">Mi parte</span><b>Defino qué se hace</b><small>el problema, el diseño y los criterios</small></li>
-            <li><span class="flow-k">Agentes de IA</span><b>Construyen</b><small>código, videos o material</small></li>
-            <li class="is-mine"><span class="flow-k">Mi parte</span><b>Pruebo y decido qué queda</b><small>a veces con un segundo agente que revisa al primero</small></li>
+            <li class="is-mine"><span class="flow-k">Mi parte</span><b>Defino el problema</b><small>objetivo, diseño y criterios de calidad</small></li>
+            <li><span class="flow-k">Agentes de IA</span><b>Desarrollan</b><small>código, videos o material</small></li>
+            <li class="is-mine"><span class="flow-k">Mi parte</span><b>Reviso y valido</b><small>pruebo cada resultado contra esos criterios y corrijo lo que no cumple</small></li>
           </ol>
         </figure>
         <div class="ia">
           <!-- En celular cada uso se abre al tocarlo; en escritorio van abiertos
                (sitio.js, data-fold) -->
           <ul class="ia-list">
-            <li><details class="ia-item" data-fold open><summary class="ia-k">Aplicaciones</summary><p class="ia-line"><a class="link" href="proyectos/wurlitzer.html">Wurlitzer</a>: orquesté a los agentes que escribieron el código. Hago plataformas web desde antes de la IA, así que entiendo lo que construyen y sé cuándo algo no está bien&nbsp;hecho.</p></details></li>
-            <li><details class="ia-item" data-fold open><summary class="ia-k">Juegos educativos</summary><p class="ia-line"><a class="link" href="proyectos/juegos-de-matematica.html">Juegos de matemática</a>: diseñé qué practica cada etapa y qué pista aparece; el código lo generaron&nbsp;agentes.</p></details></li>
+            <li><details class="ia-item" data-fold open><summary class="ia-k">Aplicaciones</summary><p class="ia-line"><a class="link" href="proyectos/wurlitzer.html">Wurlitzer</a>: orquesté a los agentes que escribieron el código. Hago plataformas web desde antes de la IA, así que reviso su trabajo con la experiencia de haberlo hecho yo&nbsp;mismo.</p></details></li>
+            <li><details class="ia-item" data-fold open><summary class="ia-k">Juegos educativos</summary><p class="ia-line"><a class="link" href="proyectos/juegos-de-matematica.html">Juegos de matemática</a>: dirigí a los agentes con lo que aprendí en años de clases, para que cualquier persona que quiera o necesite aprender matemática pueda avanzar&nbsp;jugando.</p></details></li>
             <li><details class="ia-item" data-fold open><summary class="ia-k">Video</summary><p class="ia-line">Hago y edito videos con IA, como los de presentación de Wurlitzer y Cuentas&nbsp;Claras.</p></details></li>
             <li><details class="ia-item" data-fold open><summary class="ia-k">Clases y contenido</summary><p class="ia-line">Preparo buena parte de mi material y de mis clases apoyándome en IA, y también publicaciones para&nbsp;redes.</p></details></li>
             <li><details class="ia-item" data-fold open><summary class="ia-k">Este sitio</summary><p class="ia-line">Diseño, textos y código, hechos con Claude y Codex bajo mi&nbsp;dirección.</p></details></li>

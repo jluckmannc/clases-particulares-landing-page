@@ -12,28 +12,40 @@
     <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&family=Geist:wght@400..700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="/assets/css/sitio.css" />
     <script>
-      (function () {
-        var d = document.documentElement;
-        d.classList.add("js");
-        var t = null;
-        try {
-          t = localStorage.getItem("theme");
-        } catch (e) {}
-        // Oscuro por defecto; claro solo si la persona lo eligió
-        if (t !== "light") d.classList.add("dark");
-      })();
+      // El portafolio es siempre oscuro, aunque las clases estén en claro
+      document.documentElement.classList.add("js", "dark");
     </script>
   </head>
   <body>
-    <main class="wrap notfound">
+    <header class="nav" id="nav">
+      <div class="wrap nav-inner">
+        <a class="nav-brand" href="/">Jaime Luckmann</a>
+        <nav class="nav-links" aria-label="Principal">
+          <a href="/">Inicio</a>
+          <a href="/#proyectos">Proyectos</a>
+          <a href="/experiencia.html">Experiencia y formación</a>
+          <a href="/#contacto">Contacto</a>
+        </nav>
+        <button class="nav-menu-btn" type="button" aria-expanded="false" aria-controls="nav-sheet" aria-label="Abrir menú">Menú<svg viewBox="0 0 24 24" aria-hidden="true"><path class="l1" d="M5 8h14" /><path class="l2" d="M5 16h14" /></svg></button>
+      </div>
+    </header>
+    <nav class="nav-sheet" id="nav-sheet" aria-label="Menú">
+      <a href="/">Inicio</a>
+      <a href="/#proyectos">Proyectos</a>
+      <a href="/experiencia.html">Experiencia y formación</a>
+      <a href="/#contacto">Contacto</a>
+    </nav>
+
+    <main id="contenido" class="wrap notfound">
       <span class="t-label">Error 404</span>
       <h1 class="t-h1">Esta página no existe</h1>
-      <p class="t-lead">Puede que el enlace haya cambiado. Los proyectos ahora tienen cada uno su propia&nbsp;página.</p>
+      <p class="t-lead">Puede que el enlace esté mal escrito o que la página se haya&nbsp;movido.</p>
       <div class="intro-actions">
         <a class="btn btn-primary" href="/#proyectos">Ver los proyectos</a>
         <a class="btn btn-ghost" href="/experiencia.html">Experiencia y formación</a>
       </div>
       <p class="notfound-more"><a class="link" href="/clases.html">¿Buscabas las clases particulares?</a></p>
     </main>
+    <script src="/assets/js/sitio.js" defer></script>
   </body>
 </html>

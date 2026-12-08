@@ -15,8 +15,8 @@
 
 /* 1. Tokens ---------------------------------------------------------------- */
 
-/* Claro: blanco roto. Se usa solo si la persona lo eligió; el sitio es
-   oscuro por defecto. */
+/* Claro: blanco roto. El portafolio ya no lo usa (siempre va en oscuro);
+   queda como base de los tokens. */
 :root {
   --paper: #f6f6f3;
   --surface: #eeeeea;
@@ -389,6 +389,16 @@ ul {
   text-decoration: none;
   white-space: nowrap;
 }
+/* En la portada, mientras se ve el nombre grande, la barra no lo repite */
+.nav-brand {
+  transition: opacity 0.35s ease, transform 0.35s var(--spring), visibility 0s linear 0s;
+}
+.js .nav.is-home-top .nav-brand {
+  opacity: 0;
+  transform: translateY(0.35rem);
+  visibility: hidden;
+  transition: opacity 0.25s ease, transform 0.25s ease, visibility 0s linear 0.25s;
+}
 .nav-links {
   display: flex;
   align-items: center;
@@ -563,8 +573,8 @@ ul {
   }
 }
 /* Con el lienzo activo el texto sigue ahí (se lee y se selecciona), pero
-   transparente: lo que se ve son las partículas. Cuando decantan, el texto
-   vuelve nítido y el lienzo se apaga. */
+   transparente: lo que se ve son las partículas, también cuando ya
+   decantaron. Sin lienzo (movimiento reducido), se ve el texto real. */
 .name.is-live .name-text {
   opacity: 1;
   animation: none;
@@ -586,9 +596,6 @@ ul {
   z-index: -1;
   pointer-events: none;
   transition: opacity 0.7s ease;
-}
-.name.is-settled .name-canvas {
-  opacity: 0;
 }
 
 /* Título, áreas y herramientas */
@@ -911,15 +918,17 @@ ul {
   .story-body {
     order: 3;
   }
-  .story-meta {
-    order: 4;
-  }
   .story-media {
     order: 5;
   }
   .story-go {
     order: 6;
     margin-top: 1.25rem;
+  }
+  /* El rol cierra el caso, debajo de los enlaces, como una nota al pie */
+  .story-meta {
+    order: 7;
+    margin-top: 1.5rem;
   }
 }
 
@@ -1254,15 +1263,27 @@ ul {
   }
 }
 
-/* SYMO acompaña: una línea con imagen chica, sin competir con Paz */
+/* SYMO acompaña: una línea con imagen chica, sin competir con Paz.
+   En celular, la imagen y el título van lado a lado y el párrafo debajo, a
+   todo el ancho; en escritorio, todo el texto a la derecha de la imagen. */
 .aside-case {
   display: grid;
   grid-template-columns: minmax(0, 9fr) minmax(0, 11fr);
-  align-items: start;
-  gap: 1rem;
+  grid-template-areas:
+    "media head"
+    "body body"
+    "more more";
+  align-items: center;
+  gap: 0.85rem 1rem;
   margin-top: clamp(3rem, 7vw, 5rem);
   padding-top: 1.25rem;
   border-top: 1px solid var(--hair);
+}
+.aside-media {
+  grid-area: media;
+}
+.aside-head {
+  grid-area: head;
 }
 .aside-media .browser {
   box-shadow: 0 0 0 1px var(--hair);
@@ -1281,7 +1302,8 @@ ul {
   text-wrap: pretty;
 }
 .aside-body {
-  margin-top: 0.4rem;
+  grid-area: body;
+  margin-top: 0;
   color: var(--ink-2);
   font-size: 0.9rem;
   line-height: 1.5;
@@ -1290,18 +1312,12 @@ ul {
 /* Enlaces del bloque: en celular, a todo el ancho bajo la imagen y el texto;
    en escritorio, bajo el texto */
 .aside-more {
+  grid-area: more;
   display: flex;
   flex-wrap: wrap;
   gap: 0 1.5rem;
-  grid-column: 1 / -1;
   margin-top: -0.4rem;
   margin-bottom: -0.5rem;
-}
-@media (min-width: 60rem) {
-  .aside-more {
-    grid-column: 2;
-    margin-top: -1.6rem;
-  }
 }
 .aside-more .go {
   font-size: 0.9375rem;
@@ -1336,8 +1352,17 @@ ul {
 @media (min-width: 60rem) {
   .aside-case {
     grid-template-columns: 17rem minmax(0, 28rem);
-    gap: 1.75rem;
-    align-items: center;
+    grid-template-rows: 1fr auto auto auto 1fr;
+    grid-template-areas:
+      "media ."
+      "media head"
+      "media body"
+      "media more"
+      "media .";
+    gap: 0.4rem 1.75rem;
+  }
+  .aside-more {
+    margin-top: 0.2rem;
   }
 }
 
@@ -1619,6 +1644,28 @@ ul {
   .wz-stage .wz-film {
     width: 58%;
   }
+}
+/* En el celular, Wurlitzer ocupa menos alto */
+@media (max-width: 59.99rem) {
+  .story--wz {
+    margin-top: 3rem;
+  }
+  .wz-stage {
+    padding-block: 1.25rem;
+  }
+  .wz-stage .wz-film {
+    width: 44%;
+  }
+}
+/* La etiqueta del video, centrada abajo como en Cuentas Claras */
+.wz-film .film-badge {
+  right: 0;
+  left: 0;
+  width: max-content;
+  margin-inline: auto;
+  padding: 0.5em 0.85em 0.5em 0.75em;
+  font-size: clamp(0.75rem, 6.2cqi, 0.9375rem);
+  white-space: nowrap;
 }
 @media (min-width: 60rem) {
   .story--wz {
@@ -3692,20 +3739,21 @@ html.film-open {
 }
 
 /* Hibring: sin material de la empresa, un esquema dice qué parte fue mía.
-   Tres pasos en una fila, con una flecha entre ellos; en celular, más chicos. */
+   En celular, los tres pasos van uno debajo de otro con una flecha hacia
+   abajo; desde 40rem, en una fila con una flecha entre ellos. */
 .flow {
   max-width: 46rem;
   margin-top: clamp(1.25rem, 3.5vw, 2rem);
 }
 .flow ol {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: minmax(0, 1fr);
   gap: 1.1rem;
 }
 .flow li {
   position: relative;
-  padding: 0.6rem 0.65rem 0.7rem;
-  border-radius: 0.65rem;
+  padding: 0.75rem 0.95rem 0.8rem;
+  border-radius: 0.7rem;
   background: var(--surface);
   box-shadow: inset 0 0 0 1px var(--hair);
 }
@@ -3716,19 +3764,19 @@ html.film-open {
 .flow li + li::before {
   content: "";
   position: absolute;
-  top: 50%;
-  left: -0.8rem;
+  top: -0.62rem;
+  left: 1.25rem;
   width: 0.4rem;
   height: 0.4rem;
   border-top: 1.5px solid var(--ink-3);
   border-right: 1.5px solid var(--ink-3);
-  transform: translateY(-50%) rotate(45deg);
+  transform: translateY(-50%) rotate(135deg);
 }
 .flow-k {
   display: block;
   color: var(--ink-3);
   font-family: var(--mono);
-  font-size: 0.625rem;
+  font-size: 0.6875rem;
   line-height: 1.3;
 }
 .flow .is-mine .flow-k {
@@ -3738,21 +3786,21 @@ html.film-open {
   display: block;
   margin-top: 0.25rem;
   color: var(--ink);
-  font-size: 0.8125rem;
+  font-size: 0.9375rem;
   font-weight: 550;
   letter-spacing: -0.01em;
-  line-height: 1.25;
-  hyphens: auto;
+  line-height: 1.3;
 }
 .flow small {
   display: block;
   margin-top: 0.15rem;
   color: var(--ink-2);
-  font-size: 0.71875rem;
-  line-height: 1.3;
+  font-size: 0.8125rem;
+  line-height: 1.4;
 }
 @media (min-width: 40rem) {
   .flow ol {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 1.75rem;
   }
   .flow li {
@@ -3760,20 +3808,13 @@ html.film-open {
     border-radius: 0.75rem;
   }
   .flow li + li::before {
+    top: 50%;
     left: -1.15rem;
     width: 0.5rem;
     height: 0.5rem;
-  }
-  .flow-k {
-    font-size: 0.6875rem;
-  }
-  .flow b {
-    font-size: 0.9375rem;
-    line-height: 1.3;
-    hyphens: manual;
+    transform: translateY(-50%) rotate(45deg);
   }
   .flow small {
-    font-size: 0.8125rem;
     line-height: 1.35;
   }
 }
@@ -4216,9 +4257,15 @@ html.film-open {
 }
 
 /* Página 404 */
+/* Centrada en la pantalla, bajo la barra, para que no quede un vacío abajo */
 .notfound {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  min-height: calc(100svh - var(--nav-h));
   max-width: 34rem;
-  padding-block: clamp(4rem, 12vw, 8rem);
+  padding-block: 3rem 5rem;
 }
 .notfound .t-lead {
   margin-top: 0.75rem;

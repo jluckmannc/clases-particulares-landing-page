@@ -1,0 +1,396 @@
+/* ==========================================================================
+   SYMO: el panel en vivo (proyectos/symo.html)
+   --------------------------------------------------------------------------
+   Copia del panel de SYMO (Django + Tailwind + Chart.js) dibujada a mano, a
+   1280 × 864 px, el mismo tamaño de la captura. symo-panel.js la escala al
+   ancho del marco y la mueve con datos simulados, como el original.
+   Las medidas y los colores son los de Tailwind que usa el proyecto real.
+   ========================================================================== */
+
+.symo-live {
+  position: relative;
+  aspect-ratio: 1280 / 864;
+  overflow: hidden;
+  background: #f7f9fb;
+}
+
+.sy {
+  --sy-blue: #2473bc;
+  --sy-steel: #005b9f;
+  --sy-warn: #ffd248;
+  --sy-text: #333333;
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: flex;
+  width: 1280px;
+  height: 864px;
+  transform-origin: 0 0;
+  transform: scale(var(--sy-k, 1));
+  overflow: hidden;
+  background: #f7f9fb;
+  color: var(--sy-text);
+  color-scheme: light;
+  font-family: ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
+  font-size: 16px;
+  line-height: 1.5;
+  letter-spacing: normal;
+  text-align: left;
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+  -webkit-user-select: none;
+  pointer-events: none;
+}
+.sy svg {
+  display: block;
+  max-width: none;
+}
+
+/* Barra lateral ----------------------------------------------------------- */
+
+.sy-side {
+  display: flex;
+  flex-direction: column;
+  flex: none;
+  width: 256px;
+  height: 100%;
+  color: #fff;
+  background: linear-gradient(180deg, #0f2747 0%, #0b3a6b 60%, #005b9f 120%);
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+}
+.sy-brand {
+  display: flex;
+  align-items: center;
+  padding: 20px 24px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+.sy-brand img {
+  width: auto;
+  height: 40px;
+}
+.sy-brand span {
+  margin-left: 8px;
+  font-size: 36px;
+  line-height: 40px;
+  font-weight: 600;
+  letter-spacing: 0.025em;
+}
+.sy-nav {
+  flex: 1;
+  padding: 16px 12px;
+}
+.sy-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 12px;
+  border-radius: 12px;
+}
+.sy-item.is-on {
+  background: rgba(255, 255, 255, 0.12);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+}
+.sy-item svg {
+  width: 24px;
+  height: 24px;
+  opacity: 0.95;
+}
+.sy-badge {
+  margin-left: auto;
+  padding: 0.28rem 0.6rem;
+  border-radius: 0.6rem;
+  background: rgba(255, 255, 255, 0.067);
+  font-size: 0.8rem;
+  line-height: 1.5;
+}
+.sy-side-foot {
+  padding: 16px 24px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  font-size: 12px;
+  line-height: 16px;
+  color: rgba(255, 255, 255, 0.8);
+}
+.sy-side-foot p + p {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+/* Cabecera ---------------------------------------------------------------- */
+
+.sy-main {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+}
+.sy-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 32px;
+  border-bottom: 1px solid #e5e7eb;
+  background: rgba(255, 255, 255, 0.8);
+}
+.sy-title {
+  font-size: 18px;
+  line-height: 24px;
+  font-weight: 600;
+  color: var(--sy-steel);
+}
+.sy-sub {
+  margin-top: 2px;
+  font-size: 12px;
+  line-height: 16px;
+  color: #6b7280;
+}
+.sy-tools {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 14px;
+  line-height: 20px;
+}
+.sy-select {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  padding: 6px 10px 6px 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.9);
+  color: #111827;
+}
+.sy-select svg {
+  width: 12px;
+  height: 12px;
+}
+.sy-auto {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #4b5563;
+}
+.sy-check {
+  display: grid;
+  place-items: center;
+  width: 16px;
+  height: 16px;
+  border-radius: 3px;
+  background: var(--sy-blue);
+}
+.sy-check svg {
+  width: 12px;
+  height: 12px;
+}
+.sy-refresh {
+  padding: 8px;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  color: #4b5563;
+}
+.sy-refresh svg {
+  width: 20px;
+  height: 20px;
+}
+.sy-updated {
+  padding: 4px 8px;
+  border-radius: 6px;
+  background: #f3f4f6;
+  font-size: 12px;
+  line-height: 16px;
+  color: #6b7280;
+  font-variant-numeric: tabular-nums;
+}
+.sy-avatar {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  margin-left: 4px;
+  border-radius: 50%;
+  background: rgba(36, 115, 188, 0.1);
+  color: var(--sy-blue);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* Contenido --------------------------------------------------------------- */
+
+.sy-body {
+  display: grid;
+  gap: 24px;
+  align-content: start;
+  padding: 24px;
+}
+.sy-card {
+  padding: 16px;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06);
+}
+.sy-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
+}
+.sy-stat-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+.sy-label {
+  font-size: 12px;
+  line-height: 16px;
+  text-transform: uppercase;
+  letter-spacing: 0.025em;
+  color: rgba(0, 91, 159, 0.8);
+}
+.sy-ico {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: rgba(36, 115, 188, 0.1);
+  color: var(--sy-blue);
+}
+.sy-ico--warn {
+  background: rgba(255, 210, 72, 0.15);
+  color: var(--sy-warn);
+}
+.sy-ico svg {
+  width: 20px;
+  height: 20px;
+}
+.sy-value {
+  display: block;
+  margin-top: 8px;
+  font-size: 30px;
+  line-height: 1;
+  font-weight: 700;
+}
+.sy-value--blue {
+  color: var(--sy-blue);
+}
+.sy-detail {
+  margin-top: 4px;
+  font-size: 14px;
+  line-height: 20px;
+  color: rgba(51, 51, 51, 0.8);
+}
+
+.sy-charts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+.sy-charts > :first-child {
+  grid-column: span 2;
+}
+.sy-card h3 {
+  margin-bottom: 12px;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 500;
+  color: var(--sy-steel);
+}
+.sy-charts > :last-child h3,
+.sy-feed-card h3 {
+  font-weight: 600;
+}
+.sy-plot {
+  position: relative;
+  height: 256px;
+}
+.sy-plot svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.sy-axis {
+  font-size: 12px;
+  fill: var(--sy-text);
+}
+.sy-legend {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 9px;
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  font-size: 12px;
+  line-height: 16px;
+}
+.sy-legend span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.sy-legend i {
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+}
+
+/* Actividad reciente ------------------------------------------------------ */
+
+.sy-feed-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.sy-feed-head h3 {
+  margin: 0;
+}
+.sy-feed {
+  position: relative;
+  height: 178px;
+  margin-top: 12px;
+  overflow: hidden;
+}
+.sy-ev {
+  position: absolute;
+  left: 0;
+  right: 0;
+  display: flex;
+  align-items: flex-start;
+  padding: 8px 12px 8px 16px;
+  border-left: 4px solid;
+  border-radius: 6px;
+}
+.sy-ev p {
+  font-size: 14px;
+  line-height: 20px;
+  color: #1e293b;
+}
+.sy-ev p + p {
+  margin-top: 2px;
+  font-size: 12px;
+  line-height: 16px;
+  color: #64748b;
+}
+.sy-ev strong {
+  font-weight: 700;
+}
+.sy-ev b {
+  font-weight: 500;
+}
+.sy-sev {
+  display: inline-flex;
+  align-items: center;
+  margin-left: 8px;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+  vertical-align: 1px;
+}
+.sy-ev--hi { border-left-color: #f87171; }
+.sy-ev--mid { border-left-color: #fcd34d; }
+.sy-ev--lo { border-left-color: #7dd3fc; }
+.sy-ev--info { border-left-color: #93c5fd; }
+.sy-sev--hi { background: #fef2f2; color: #dc2626; }
+.sy-sev--mid { background: #fffbeb; color: #b45309; }
+.sy-sev--lo { background: #f0f9ff; color: #0369a1; }
