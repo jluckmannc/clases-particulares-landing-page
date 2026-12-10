@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Deja tu opinión · Jaime Luckmann</title>
+    <!-- Página privada: solo la ve quien recibe el enlace (jluckmann.netlify.app/opinion?p=paz-moreno) -->
+    <meta name="robots" content="noindex" />
+    <meta name="description" content="Si trabajamos juntos, aquí puedes contar cómo fue." />
+    <meta property="og:title" content="Deja tu opinión · Jaime Luckmann" />
+    <meta property="og:description" content="Si trabajamos juntos, aquí puedes contar cómo fue." />
+    <meta name="theme-color" content="#0d0d0d" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/portafolio/favicon-32.png" />
+    <link rel="apple-touch-icon" href="/assets/portafolio/apple-touch-icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&family=Geist:wght@400..700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/assets/css/sitio.css" />
+    <script>
+      // El portafolio es siempre oscuro, aunque las clases estén en claro
+      document.documentElement.classList.add("js", "dark");
+    </script>
+    <style>
+      /* Formulario de opinión: solo esta página lo usa */
+      .op {
+        position: relative;
+        max-width: 42rem;
+        padding-block: clamp(2.5rem, 7vw, 5rem) clamp(3rem, 8vw, 6rem);
+      }
+      /* Un resplandor tenue del acento detrás del título */
+      .op::before {
+        content: "";
+        position: absolute;
+        inset: -4rem 0 auto;
+        height: 26rem;
+        background: radial-gradient(closest-side, color-mix(in srgb, var(--accent) 13%, transparent), transparent);
+        filter: blur(10px);
+        opacity: 0.8;
+        pointer-events: none;
+        z-index: -1;
+      }
+      .op-intro .t-h1 em {
+        font-style: italic;
+        font-weight: 400;
+        color: var(--accent);
+      }
+      .op-intro .t-lead {
+        max-width: 32rem;
+        margin-top: 1rem;
+      }
+
+      /* La tarjeta del formulario */
+      .op-form,
+      .op-done {
+        position: relative;
+        margin-top: clamp(2rem, 5vw, 2.75rem);
+        padding: clamp(1.25rem, 4vw, 2.25rem);
+        border-radius: 1.125rem;
+        background: linear-gradient(180deg, color-mix(in srgb, var(--elev) 92%, transparent), var(--surface));
+        box-shadow:
+          inset 0 0 0 1px var(--hair),
+          inset 0 1px 0 color-mix(in srgb, var(--ink) 7%, transparent),
+          0 30px 60px -30px rgba(0, 0, 0, 0.7);
+      }
+      .op-form {
+        display: grid;
+        gap: 1.5rem;
+      }
+      .op-row {
+        display: grid;
+        gap: 1.5rem;
+      }
+      @media (min-width: 40rem) {
+        .op-row {
+          grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        }
+      }
+      .op-field {
+        display: grid;
+        gap: 0.55rem;
+      }
+      .op-field label {
+        font-size: 0.9375rem;
+        font-weight: 560;
+        color: var(--ink);
+      }
+      .op-field label span {
+        font-weight: 400;
+        color: var(--ink-3);
+      }
+      .op-field input,
+      .op-field textarea {
+        width: 100%;
+        padding: 0.85rem 0.95rem;
+        border: 0;
+        border-radius: 0.75rem;
+        background: color-mix(in srgb, var(--sunk) 70%, var(--paper));
+        box-shadow: inset 0 0 0 1px var(--hair-2), inset 0 1px 2px rgba(0, 0, 0, 0.35);
+        /* Igual que los párrafos de la página: letras algo más juntas y un
+           blanco más suave que el de los títulos */
+        color: color-mix(in srgb, var(--ink) 78%, var(--ink-2));
+        font: inherit;
+        font-size: 1rem;
+        line-height: 1.55;
+        letter-spacing: -0.01em;
+        text-rendering: optimizeLegibility;
+        transition: box-shadow 0.2s ease, background-color 0.2s ease;
+      }
+      .op-field input:hover,
+      .op-field textarea:hover {
+        box-shadow: inset 0 0 0 1px var(--hair), inset 0 1px 2px rgba(0, 0, 0, 0.35);
+      }
+      .op-field input::placeholder,
+      .op-field textarea::placeholder {
+        color: var(--ink-3);
+        opacity: 0.8;
+      }
+      .op-field input:focus,
+      .op-field textarea:focus {
+        outline: none;
+        background: var(--sunk);
+        box-shadow: inset 0 0 0 1.5px var(--accent), 0 0 0 4px color-mix(in srgb, var(--accent) 16%, transparent);
+      }
+      .op-hint {
+        color: var(--ink-2);
+        font-size: 0.9375rem;
+      }
+
+      /* Las ideas: numeradas como un índice, en cursiva */
+      .op-ideas {
+        margin: 0.1rem 0 0.4rem;
+        padding: 0;
+        list-style: none;
+        counter-reset: idea;
+      }
+      .op-ideas li {
+        display: grid;
+        grid-template-columns: 2rem minmax(0, 1fr);
+        align-items: baseline;
+        padding: 0.6rem 0;
+        border-top: 1px solid var(--hair-2);
+        font-family: var(--serif);
+        font-style: italic;
+        font-size: clamp(1rem, 1.6vw, 1.0625rem);
+        line-height: 1.35;
+        color: color-mix(in srgb, var(--ink) 85%, var(--ink-2));
+        counter-increment: idea;
+      }
+      .op-ideas li:last-child {
+        border-bottom: 1px solid var(--hair-2);
+      }
+      .op-ideas li::before {
+        content: counter(idea, decimal-leading-zero);
+        font-family: var(--mono);
+        font-style: normal;
+        font-size: 0.75rem;
+        color: var(--accent);
+      }
+
+      /* El contador vive dentro del cuadro de texto */
+      .op-area {
+        position: relative;
+      }
+      .op-field textarea {
+        display: block;
+        min-height: 12rem;
+        padding-bottom: 2rem;
+        resize: vertical;
+      }
+      .op-count {
+        position: absolute;
+        right: 0.85rem;
+        bottom: 0.5rem;
+        padding: 0.1rem 0.4rem;
+        border-radius: 0.375rem;
+        background: var(--sunk);
+        font-family: var(--mono);
+        font-size: 0.75rem;
+        color: var(--ink-3);
+        font-variant-numeric: tabular-nums;
+        pointer-events: none;
+        transition: color 0.2s ease;
+      }
+      .op-count.is-near {
+        color: var(--accent);
+      }
+
+      /* Casilla propia, con el visto dibujado */
+      .op-check {
+        display: grid;
+        grid-template-columns: auto minmax(0, 1fr);
+        gap: 0.8rem;
+        align-items: start;
+        padding: 0.95rem 1rem;
+        border-radius: 0.75rem;
+        background: color-mix(in srgb, var(--paper) 55%, transparent);
+        box-shadow: inset 0 0 0 1px var(--hair-2);
+        color: var(--ink-2);
+        font-size: 0.9375rem;
+        cursor: pointer;
+        transition: box-shadow 0.2s ease;
+      }
+      .op-check:hover {
+        box-shadow: inset 0 0 0 1px var(--hair);
+      }
+      .op-check:has(input:checked) {
+        box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 45%, transparent);
+      }
+      .op-check input {
+        appearance: none;
+        display: grid;
+        place-items: center;
+        width: 1.25rem;
+        height: 1.25rem;
+        margin: 0.05rem 0 0;
+        border-radius: 0.375rem;
+        background: var(--sunk);
+        box-shadow: inset 0 0 0 1.5px var(--ink-3);
+        cursor: pointer;
+        transition: background-color 0.2s ease, box-shadow 0.2s ease, transform 0.35s var(--spring);
+      }
+      .op-check input::after {
+        content: "";
+        width: 0.7rem;
+        height: 0.7rem;
+        background: var(--accent-ink);
+        clip-path: polygon(14% 52%, 0 66%, 38% 100%, 100% 24%, 86% 10%, 38% 72%);
+        transform: scale(0);
+        transition: transform 0.35s var(--spring);
+      }
+      .op-check input:checked {
+        background: var(--accent);
+        box-shadow: none;
+      }
+      .op-check input:checked::after {
+        transform: scale(1);
+      }
+      .op-check input:active {
+        transform: scale(0.9);
+      }
+      .op-check input:focus-visible {
+        outline: 2px solid var(--focus);
+        outline-offset: 3px;
+      }
+
+      .op-send {
+        justify-self: start;
+        min-height: 3rem;
+        padding-inline: 1.25rem 1.1rem;
+        border-radius: 999px;
+        box-shadow: 0 10px 30px -12px color-mix(in srgb, var(--accent) 70%, transparent);
+      }
+      .op-send svg {
+        transition: transform 0.35s var(--spring);
+      }
+      .op-send:hover svg {
+        transform: translateX(3px);
+      }
+      .op-send[disabled] {
+        opacity: 0.6;
+        pointer-events: none;
+      }
+      @media (max-width: 39.99rem) {
+        .op-send {
+          justify-self: stretch;
+        }
+      }
+      .op-msg {
+        padding: 0.85rem 1rem;
+        border-radius: 0.75rem;
+        font-size: 0.9375rem;
+      }
+      .op-msg[hidden],
+      .op-bot,
+      .op-done[hidden],
+      .op-form[hidden] {
+        display: none;
+      }
+      .op-msg--error {
+        background: color-mix(in srgb, var(--accent) 14%, transparent);
+        box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 35%, transparent);
+        color: var(--ink);
+      }
+
+      /* Gracias: un círculo que se dibuja */
+      .op-done {
+        display: grid;
+        justify-items: center;
+        padding-block: clamp(2.5rem, 7vw, 3.75rem);
+        text-align: center;
+        outline: none;
+      }
+      .op-done svg {
+        width: 3.5rem;
+        height: 3.5rem;
+        margin-bottom: 1.25rem;
+        fill: none;
+        stroke: var(--accent);
+        stroke-width: 1.6;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      .op-done circle {
+        stroke-dasharray: 151;
+        stroke-dashoffset: 151;
+        animation: op-traza 0.7s cubic-bezier(0.65, 0, 0.35, 1) 0.1s forwards;
+      }
+      .op-done path {
+        stroke-dasharray: 30;
+        stroke-dashoffset: 30;
+        animation: op-traza 0.4s cubic-bezier(0.65, 0, 0.35, 1) 0.7s forwards;
+      }
+      .op-done .t-h2 {
+        font-style: italic;
+        font-weight: 400;
+      }
+      .op-done .t-body {
+        margin-top: 0.75rem;
+      }
+      @keyframes op-traza {
+        to {
+          stroke-dashoffset: 0;
+        }
+      }
+
+      /* Entrada suave al cargar */
+      @media (prefers-reduced-motion: no-preference) {
+        .op-intro,
+        .op-form {
+          animation: op-sube 0.8s var(--spring) both;
+        }
+        .op-form {
+          animation-delay: 0.08s;
+        }
+        @keyframes op-sube {
+          from {
+            opacity: 0;
+            transform: translateY(14px);
+          }
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .op-done circle,
+        .op-done path {
+          animation: none;
+          stroke-dashoffset: 0;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="nav" id="nav">
+      <div class="wrap nav-inner">
+        <a class="nav-brand" href="/">Jaime Luckmann</a>
+      </div>
+    </header>
+
+    <main id="contenido" class="wrap op">
+      <div class="op-intro">
+        <h1 class="t-h1">Deja tu <em>opinión</em></h1>
+        <p class="t-lead">Gracias por tomarte este tiempo. Cuéntame con tus palabras cómo fue trabajar&nbsp;juntos.</p>
+      </div>
+
+      <form class="op-form" id="op-form" name="opiniones-proyectos" method="POST" data-netlify="true" netlify-honeypot="bot-field" novalidate>
+        <input type="hidden" name="form-name" value="opiniones-proyectos" />
+        <!-- De qué proyecto viene: lo trae el enlace (?p=paz-moreno), sin mostrarlo -->
+        <input type="hidden" name="proyecto" id="op-proyecto" value="" />
+        <p class="op-bot" aria-hidden="true"><label>No llenar este campo: <input name="bot-field" tabindex="-1" autocomplete="off" /></label></p>
+        <div class="op-row">
+          <div class="op-field">
+            <label for="op-nombre">Nombre</label>
+            <input id="op-nombre" name="nombre" type="text" autocomplete="name" required placeholder="Nombre y apellido" />
+          </div>
+          <div class="op-field">
+            <label for="op-rol">Cargo y organización <span>(opcional)</span></label>
+            <input id="op-rol" name="rol" type="text" autocomplete="organization-title" placeholder="Ej: Analista, Empresa S.A." />
+          </div>
+        </div>
+        <div class="op-field">
+          <label for="op-texto">Tu experiencia</label>
+          <p class="op-hint" id="op-hint">Puedes escribir libremente. Si te ayuda, puedes inspirarte en estas&nbsp;ideas:</p>
+          <ul class="op-ideas" aria-label="Ideas para escribir">
+            <li>¿Cómo fue trabajar conmigo?</li>
+            <li>¿Qué destacarías de mi trabajo?</li>
+            <li>¿Qué le dirías a alguien que está pensando en trabajar conmigo?</li>
+          </ul>
+          <div class="op-area">
+            <textarea id="op-texto" name="opinion" aria-describedby="op-hint" required maxlength="1500" placeholder="No tiene que ser largo ni formal"></textarea>
+            <span class="op-count" id="op-count" aria-live="polite">0 / 1500</span>
+          </div>
+        </div>
+
+        <label class="op-check">
+          <input type="checkbox" name="autorizacion" value="si" required />
+          <span>Autorizo publicar este comentario con mi nombre y cargo en el sitio web de Jaime Luckmann.</span>
+        </label>
+
+        <p class="op-msg op-msg--error" id="op-msg" role="alert" hidden></p>
+
+        <button class="btn btn-primary op-send" type="submit"><span>Enviar mi opinión</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" /></svg></button>
+      </form>
+
+      <div class="op-done" id="op-done" hidden tabindex="-1">
+        <svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24" /><path d="m16 27 7 7 13-15" /></svg>
+        <h2 class="t-h2">¡Gracias!</h2>
+        <p class="t-body">Tu opinión me llegó. Te aviso cuando esté publicada.</p>
+      </div>
+    </main>
+
+    <script>
+      (function () {
+        "use strict";
+        var form = document.getElementById("op-form");
+        var msg = document.getElementById("op-msg");
+        var texto = document.getElementById("op-texto");
+        var cuenta = document.getElementById("op-count");
+        var enviar = form.querySelector(".op-send");
+        var rotulo = enviar.querySelector("span");
+
+        // El enlace trae el proyecto (/opinion?p=paz-moreno); va oculto en el envío
+        var p = new URLSearchParams(location.search).get("p");
+        if (p) document.getElementById("op-proyecto").value = p.slice(0, 60);
+        function contar() {
+          cuenta.textContent = texto.value.length + " / 1500";
+          cuenta.classList.toggle("is-near", texto.value.length > 1350);
+        }
+        texto.addEventListener("input", contar);
+        contar();
+
+        function error(t, campo) {
+          msg.textContent = t;
+          msg.hidden = false;
+          if (campo) campo.focus();
+        }
+
+        form.addEventListener("submit", function (e) {
+          e.preventDefault();
+          msg.hidden = true;
+          if (!form.nombre.value.trim()) return error("Falta tu nombre.", form.nombre);
+          if (texto.value.trim().length < 20) return error("Escribe al menos unas palabras sobre tu experiencia.", texto);
+          if (!form.autorizacion.checked) return error("Para publicarlo necesito tu autorización.", form.autorizacion);
+
+          enviar.disabled = true;
+          rotulo.textContent = "Enviando…";
+          fetch("/", {
+            method: "POST",
+            headers: { "Content-Type": "application/x-www-form-urlencoded" },
+            body: new URLSearchParams(new FormData(form)).toString()
+          })
+            .then(function (r) {
+              if (!r.ok) throw new Error(r.status);
+              form.hidden = true;
+              var listo = document.getElementById("op-done");
+              listo.hidden = false;
+              listo.focus();
+            })
+            .catch(function () {
+              error("No se pudo enviar. Intenta de nuevo en unos minutos.");
+            })
+            .then(function () {
+              enviar.disabled = false;
+              rotulo.textContent = "Enviar mi opinión";
+            });
+        });
+      })();
+    </script>
+  </body>
+</html>

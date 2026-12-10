@@ -15,6 +15,9 @@
 /proyectos        /#proyectos                           301
 /proyectos/       /#proyectos                           301
 
+# Formulario privado para pedir opiniones de proyectos (/opinion?p=paz-moreno)
+/opinion          /opinion.html                         200
+
 # Archivos de trabajo que no deben quedar públicos
 /.claude/*                   /404.html  404!
 /desktop.ini                 /404.html  404!
